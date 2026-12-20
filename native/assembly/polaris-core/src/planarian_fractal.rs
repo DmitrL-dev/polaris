@@ -672,7 +672,7 @@ mod tests {
     #[test]
     fn shards_inconsistent_when_anchor_differs() {
         let r = ShardReconstructor::new();
-        let mut s1 = mk_shard();
+        let s1 = mk_shard();
         let mut s2 = mk_shard();
         s2.soul_anchor_hash = "DIFFERENT".into();
         let result = r.verify_shards_consistent(&[s1, s2]);

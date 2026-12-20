@@ -128,6 +128,7 @@ impl<'a> CognitionSources<'a> {
 #[derive(Serialize, Deserialize, Default, Clone)]
 pub struct ParallelCognition {
     /// Assignment: organism_id → CognitionStream.
+    #[cfg_attr(all(test,feature="astra-continuity-proof",not(feature="c1-replay-v1")), serde(serialize_with="crate::body_replay::assignment"))]
     pub assignment: HashMap<u32, CognitionStream>,
     /// Recent fragments accumulated this cycle (drained at end).
     pub recent_fragments: Vec<StreamFragment>,

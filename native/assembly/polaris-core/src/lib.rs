@@ -356,3 +356,6 @@ impl Default for PolarisConfig {
 }
 
 mod bounded_cbor;
+
+#[cfg(all(test,feature="astra-continuity-proof",not(feature="c1-replay-v1")))]
+mod body_replay;

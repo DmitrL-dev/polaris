@@ -20,9 +20,19 @@ fn cenv_qualification_ctx(kind:&str)->Result<Ctx,String>{
     require(matches!(kind,"astra1"|"lg2"),"qualification kind")?;
     require(!Path::new("/nonexistent/polaris-fixtures").exists() && !Path::new("/Users").exists(),"qualification requires private filesystem")?;
     let mut ctx=Ctx::new(kind)?;
-    let historical_identity=ctx.identity();
     ctx.root=PathBuf::from(format!("/work/owners/{kind}"));
     require(fs::canonicalize(&ctx.root).map_err(|e|e.to_string())?==ctx.root,"qualification canonical root")?;
+    // The export changes the fixture path. Bind history to the original seed
+    // metadata before opening any test lease under the isolated root.
+    let seed=read(&ctx.root.join("SEED.json"),4096)?;
+    let expected=match kind {
+        "lg2"=>"ad30f38246f92fc8d24a35f04d735f857e99dc0faa55c0eb0202a6d2edf82ae6",
+        "astra1"=>"b3a9dbff030cce84f58b62c3065f071991ce14163688a84d1d9cc18aa09e9f9d",
+        _=>return Err("qualification kind".into()),
+    };
+    require(hex(&digest(&seed))==expected,"qualification seed metadata")?;
+    let meta:Value=serde_json::from_slice(&seed).map_err(|e|e.to_string())?;
+    let historical_identity=unhex(meta["identity"].as_str().ok_or("seed identity")?)?;
     let authority_identity=digest(format!("CENV1-QUALIFICATION-LEASE-v1|{}|{}",ctx.root.display(),hex(&historical_identity)).as_bytes());
     require(authority_identity!=historical_identity,"qualification authority separation")?;
     ctx.qualification=Some(CenvQualificationCtx{historical_identity,authority_identity});Ok(ctx)

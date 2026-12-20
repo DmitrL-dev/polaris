@@ -49,7 +49,7 @@ pub(super) struct DispatchAttempt {
 impl GraphLife {
     // Only an in-process admission boundary. Caller must durably journal actual
     // dispatch/settlement before using this interface in a crash-recoverable owner.
-    pub(super) fn cycle_admitted(&mut self,
+    fn cycle_admitted(&mut self,
         gate: &mut dyn FnMut(Action) -> Result<(), String>) -> (GraphStep, Option<DispatchAttempt>) {
         assert!(self.environment_v1.is_none(), "CENV1 requires physical context");
         let mut attempt = None;

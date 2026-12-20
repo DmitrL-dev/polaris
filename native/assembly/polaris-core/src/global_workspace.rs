@@ -191,6 +191,7 @@ pub struct WorkspaceArbiter {
     pub total_arbitrations: u64,
     pub total_submissions: u64,
     /// Per-source winning count.
+    #[cfg_attr(all(test,feature="astra-continuity-proof",not(feature="c1-replay-v1")), serde(serialize_with="crate::body_replay::winners_by_source"))]
     pub winners_by_source: std::collections::HashMap<String, u64>,
     /// **Sprint #63 P2.3** — sliding window of recent winner contents для
     /// boredom penalty calculation. FIFO bounded к RECENT_WINNERS_WINDOW.

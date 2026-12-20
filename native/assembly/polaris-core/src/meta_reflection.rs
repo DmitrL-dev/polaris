@@ -41,6 +41,7 @@ impl PatternStats {
 #[derive(Serialize, Deserialize, Clone, Debug, Default)]
 pub struct MetaReflection {
     pub traces: VecDeque<ReasoningTrace>,
+    #[cfg_attr(all(test,feature="astra-continuity-proof",not(feature="c1-replay-v1")), serde(serialize_with="crate::body_replay::stats"))]
     pub stats: HashMap<String, PatternStats>,
     pub max_traces: usize,
     pub intervention_threshold: f32,

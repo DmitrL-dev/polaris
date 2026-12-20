@@ -1705,7 +1705,7 @@ mod source_contract_fixtures {
         let before = session.data.clone();
         assert_eq!(session.observe_owned_goal_forward(&owner, &binding, &request, &substituted_seed, &input()).unwrap_err(), ActionSessionError::ObservationMismatch);
         assert_eq!(session.data, before);
-        let mut other = ActionSession::new_experience(&owner, binding, ActionSessionConfig::default()).unwrap();
+        let other = ActionSession::new_experience(&owner, binding, ActionSessionConfig::default()).unwrap();
         assert_eq!(other.validate_owned_goal_observation(&owner, &binding, &request, request.seed()), Err(ActionSessionError::ForeignReceipt));
         // A generic frame, despite identical data, has no sealed observation link.
         let generic = session.observe_actual_forward(&owner, &binding, &input()).unwrap();

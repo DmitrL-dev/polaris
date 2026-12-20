@@ -182,3 +182,14 @@ pub(super) fn probe(session: &StakesLifeSession<'_>) -> Result<(Vec<u8>, serde_j
         "live_resume":false,"full_future_trajectory_equivalence":false});
     Ok((bytes, report))
 }
+
+#[cfg(test)]
+#[test]
+fn restart_component_contracts() -> Result<(), String> {
+    wire::fixtures()?;
+    crate::substrate_sensor::restart_fixtures()?;
+    crate::synaptic_tagging::restart_fixtures()?;
+    crate::field_cognition::restart::fixtures()?;
+    crate::lifecycle::restart::fixtures()?;
+    Ok(())
+}

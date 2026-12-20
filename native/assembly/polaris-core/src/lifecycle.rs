@@ -10205,7 +10205,7 @@ impl Organism {
     where
         F: Fn(&Array1<f32>) -> EvalResult,
     {
-        { self.run_cycle_impl(input, evaluate, #[cfg(feature="c1-replay-v1")] None) }
+        self.run_cycle_impl(input, evaluate, #[cfg(feature="c1-replay-v1")] None)
     }
 
     fn run_cycle_impl<F>(
@@ -10272,9 +10272,6 @@ impl Organism {
         let cort_src_c0 = self.metabolism.hormones.cortisol;
         let mut cort_src_thermo = cort_src_c0;
         let mut cort_src_intero = cort_src_c0;
-        let mut cort_src_premetab = cort_src_c0;
-        let mut cort_src_postmetab = cort_src_c0;
-        let mut cort_src_postconsc = cort_src_c0;
 
         // ─── PERF — phase profile: which phase eats the cycle (the 13s culprit) ──────
         if self.cycle % 50 == 0 {
@@ -12750,7 +12747,7 @@ impl Organism {
         // and its output is immediately overwritten by the field readout. Dense code removed in Ф4.
         let cut_on = self.field_heart.is_some();
         #[cfg(feature = "gpu")]
-        let (mut h_new, mut prediction_error) = if cut_on {
+        let (mut h_new, _dense_error) = if cut_on {
             // Dead GPU dense forward (fused_multi_cycle) gated off — field is the cognition.
             (self.cell.h.clone(), 0.0_f32)
         } else if self.gpu_cell.is_none() {
@@ -12848,7 +12845,7 @@ impl Organism {
         // it batches 32 cycles via fused_multi_cycle, so per-phase
         // timing is meaningless there.
         #[cfg(not(feature = "gpu"))]
-        let (mut h_new, mut prediction_error) = if cut_on {
+        let (mut h_new, _dense_error) = if cut_on {
             // Dead CPU dense forward (cell.forward) gated off — field is the cognition.
             (self.cell.h.clone(), 0.0_f32)
         } else {
@@ -12875,6 +12872,7 @@ impl Organism {
         // Reversible until the field proves it carries cognition (whole-test green).
         // THE CUT (Ф2): field cognition is PERMANENT — this block always runs (borns the field
         // if absent, then thinks the percept). No env gate.
+        let prediction_error;
         let field_percept_receipt;
         {
             let d = self.cell.d_model;
@@ -14928,9 +14926,9 @@ impl Organism {
         } else {
             novelty_error
         };
-        cort_src_premetab = self.metabolism.hormones.cortisol; // [CORT-SRC] before metabolism.tick
+        let cort_src_premetab = self.metabolism.hormones.cortisol; // [CORT-SRC] before metabolism.tick
         self.metabolism.tick(endocrine_pred_err, tick_reward);
-        cort_src_postmetab = self.metabolism.hormones.cortisol; // [CORT-SRC] after metabolism.tick (decay + reward + rhythm-cort)
+        let cort_src_postmetab = self.metabolism.hormones.cortisol; // [CORT-SRC] after metabolism.tick (decay + reward + rhythm-cort)
 
         // ── TIER 2.D — 5-neuromodulator palette wiring ────────────────────
         // Активно только за feature `full_neuromodulator_palette`. Без фичи
@@ -15286,7 +15284,7 @@ impl Organism {
                     }
                 }
             }
-            cort_src_postconsc = self.metabolism.hormones.cortisol; // [CORT-SRC] after conscience bump
+            let cort_src_postconsc = self.metabolism.hormones.cortisol; // [CORT-SRC] after conscience bump
 
             // [CORT-SRC] per-writer cortisol attribution. Emits ~every 25 cycles the
             // delta each known writer added this cycle, so the trace pins WHICH writer
@@ -15430,6 +15428,9 @@ impl Organism {
                     // family but applied at trace level не synapse level.
                     let lr: f32 = 0.05;
                     let mut consolidated_count = 0usize;
+                    #[cfg(not(feature = "cuda-kernels"))]
+                    let gpu_path_taken = 0usize;
+                    #[cfg(feature = "cuda-kernels")]
                     let mut gpu_path_taken = 0usize;
                     let mut cpu_path_taken = 0usize;
 
@@ -17015,6 +17016,8 @@ impl Organism {
             .duration_since(std::time::UNIX_EPOCH)
             .unwrap_or_default()
             .as_secs();
+            #[cfg(all(test,feature="astra-continuity-proof",not(feature="c1-replay-v1")))]
+            let now = crate::body_replay::timestamp(self.cycle as u64, now);
         self.continuity.store_frame(ContextFrame {
             cycle: self.cycle,
             h_hash: Self::hash_state(&h_new),
@@ -17800,8 +17803,10 @@ mod tests {
         // ─── Build a LIVE field + a boot-trained decoder (the Speak body's inputs) ───
         // A field at the deployment readout width, settled on a grounded percept so
         // read_output() carries a real thought (not all-zeros).
-        let mut fh = crate::field_cognition::FieldCognition::new(12, 32, 0.5);
-        let (decoder, top1, cosine) = crate::field_decoder::FieldDecoder::train_grounded(&fh, 1e-2);
+        assert!(org.init_field_heart_if_needed());
+        assert!(org.observe_field_rule_provenance().is_current());
+        let fh = org.field_heart.as_mut().unwrap();
+        let (decoder, top1, cosine) = crate::field_decoder::FieldDecoder::train_grounded(fh, 1e-2);
         assert!(
             top1 > 0.5,
             "boot-train must name her concepts (top1={top1:.3})"
@@ -17831,7 +17836,7 @@ mod tests {
             };
             let _ = fh.forward(&p0, &mut rng);
         }
-        org.field_heart = Some(fh);
+        assert!(org.observe_field_rule_provenance().is_current());
         org.field_decoder = Some(decoder);
 
         // ─── (3) Master gate OFF → NoOp (build-agnostic, no side effects) ────────────
@@ -17901,7 +17906,7 @@ mod tests {
             );
 
             // ─── (2) Decoder None → veto "decoder-untrained" (no fabricated word) ─────
-            org.field_decoder = None;
+            let trained = org.field_decoder.take().unwrap();
             let untrained =
                 org.dispatch_effector(EffectorRequest::new(Effector::Speak, 2, org.cycle));
             assert!(!untrained.fired, "Speak with no decoder must not fire");
@@ -17909,13 +17914,7 @@ mod tests {
 
             // Sub-flag OFF (master still on) → veto "speak-subflag-off".
             std::env::remove_var(crate::efferent::ENV_SPEAK);
-            org.field_decoder = Some(
-                crate::field_decoder::FieldDecoder::train_grounded(
-                    org.field_heart.as_ref().unwrap(),
-                    1e-2,
-                )
-                .0,
-            );
+            org.field_decoder = Some(trained);
             let subflag_off =
                 org.dispatch_effector(EffectorRequest::new(Effector::Speak, 2, org.cycle));
             assert!(!subflag_off.fired, "Speak sub-flag off must not fire");

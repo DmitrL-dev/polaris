@@ -68,7 +68,10 @@ byte for byte in four controlled checks. The last one used eight fixture
 files with the original data directory masked. Removing the predecessor
 event stopped verification before a report could be written.
 
-Full-body replay remains an open research question. See the [release checklist](REVIEW.md).
+A private [single-step check](BODY_AUDIT.md#reconstructing-tick-654) reproduced
+the complete body at tick 654 using recorded clock readings and map order.
+The public fixture tests the graph decision. It excludes the private body
+and replay inputs. See the [release checklist](REVIEW.md).
 
 ## License
 

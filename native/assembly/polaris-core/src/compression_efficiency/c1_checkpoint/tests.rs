@@ -165,3 +165,18 @@ fn native_clone_has_new_contiguous_storage_and_no_original_authority() {
     assert!(matches!(baseline.verify_c93(&cloned, 93), Err(C1CepFault::Owner)));
     capture(&cloned).verify_c93(&cloned, 93).unwrap();
 }
+
+#[test]
+fn checkpoint_accounts_for_staged_history_and_wire_bytes() {
+    let live = wrapped();
+    let needs = checkpoint_needs(&live).unwrap();
+    let checkpoint = capture(&live);
+    assert_eq!(needs.heap_request, checkpoint.heap_request());
+    assert!(scratch_inline_bytes().unwrap() > 0);
+    let mut buffer = vec![0; needs.image_bytes];
+    let image = checkpoint.canonical_bytes(&mut buffer).unwrap();
+    assert_eq!(image, &checkpoint.bytes);
+    let grant = heap(&live.history).unwrap();
+    let staged = checkpoint.prepare_restore(image, grant).unwrap();
+    assert_eq!(staged.retained_heap_bound(), grant);
+}

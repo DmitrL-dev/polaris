@@ -820,13 +820,13 @@ mod tests {
                 (n, n),
                 |(i, j)| {
                     if i == j {
-                        (i as f32 + 1.0)
+                        i as f32 + 1.0
                     } else {
                         0.0
                     }
                 },
             );
-        let full_eigs = Array1::from_vec((0..n).map(|i| (i as f32 + 1.0)).collect());
+        let full_eigs = Array1::from_vec((0..n).map(|i| i as f32 + 1.0).collect());
         let full_h = spectral_entropy(&full_eigs);
         let lanczos_h = spectral_entropy_lanczos(&diag, n);
         // Within 30% — Lanczos approximate but ordering-preserving.

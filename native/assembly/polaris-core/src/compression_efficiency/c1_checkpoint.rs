@@ -1,5 +1,4 @@
-//! Exact CEP values in the retained original; source proposal, native NOT_RUN.
-//! Deque geometry/Clone are conditional on pinned std, not portable authority.
+//! Exact CEP values in the retained original. Check deque geometry before use.
 use super::{CepMeasurement, CompressionEfficiency};
 use std::collections::VecDeque;
 use std::mem::size_of;
@@ -72,10 +71,33 @@ pub(crate) struct C1BoundCepRestore<'a> {
 }
 
 fn platform() -> Result<()> {
-    if !cfg!(all(target_arch = "aarch64", target_pointer_width = "64")) {
+    if !cfg!(all(any(target_arch = "aarch64", target_arch = "x86_64"),
+                 target_pointer_width = "64", target_endian = "little")) {
         return Err(C1CepFault::Platform);
     }
-    Ok(())
+    // as_slices() promises logical order, but the address of an empty slice
+    // and the layout of a clone are implementation details of the standard library.
+    static COMPATIBLE: std::sync::OnceLock<bool> = std::sync::OnceLock::new();
+    let compatible = COMPATIBLE.get_or_init(|| {
+        let mut q = VecDeque::with_capacity(7);
+        if q.capacity() != 7 { return false; }
+        let sample = CepMeasurement {cycle:0,model_bits:0.,prediction_bits:0.,
+            baseline_bits:0.,efficiency:0.,active_synapses:0};
+        for index in 0..7 {
+            q.push_back(sample.clone());
+            if slice_head(&q).ok() != Some(index) { return false; }
+            q.pop_front();
+        }
+        q.extend(std::iter::repeat_n(sample, 7));
+        for index in 0..7 {
+            if slice_head(&q).ok() != Some(index) || slice_head(&q.clone()).ok() != Some(0) {
+                return false;
+            }
+            q.rotate_left(1);
+        }
+        true
+    });
+    if *compatible { Ok(()) } else { Err(C1CepFault::Platform) }
 }
 fn add(a: usize, b: usize) -> Result<usize> {
     a.checked_add(b).filter(|&n| n <= LIMIT).ok_or(C1CepFault::Overflow)
@@ -88,6 +110,9 @@ fn heap(history: &VecDeque<CepMeasurement>) -> Result<usize> {
 }
 fn observed_head(history: &VecDeque<CepMeasurement>) -> Result<usize> {
     platform()?;
+    slice_head(history)
+}
+fn slice_head(history: &VecDeque<CepMeasurement>) -> Result<usize> {
     if history.is_empty() { return Err(C1CepFault::Head); }
     let (first, second) = history.as_slices();
     let offset = (first.as_ptr() as usize).checked_sub(second.as_ptr() as usize)

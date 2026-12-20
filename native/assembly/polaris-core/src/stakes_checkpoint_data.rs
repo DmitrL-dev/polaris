@@ -150,7 +150,7 @@ impl ControllerImage {
                     belief: d.belief.to_bits(), reserve: d.reserve.to_bits(), gain: d.gain.to_bits() }) },
         }
     }
-    fn restore(&self, cycle: usize, expected_lfp_cues: Option<u64>) -> Result<Controller, String> {
+    fn restore(&self, cycle: usize, _expected_lfp_cues: Option<u64>) -> Result<Controller, String> {
         match self {
             Self::ChangeDetect { r, period, active, fails, wait } => {
                 require(*r > 0 && *period > 0 && *wait < *period
@@ -268,7 +268,7 @@ impl ControllerImage {
                 require(eps.is_finite() && (0.0..1.0).contains(&eps), "forgetting rate")?;
                 let cue_q = f64::from_bits(*cue_q);
                 require(cue_q.is_finite() && (0.5..=1.0).contains(&cue_q), "learner sense reliability")?;
-                require(*cue_draws == expected_lfp_cues.unwrap_or(cycle as u64) && *cue_draws <= cycle as u64,
+                require(*cue_draws == _expected_lfp_cues.unwrap_or(cycle as u64) && *cue_draws <= cycle as u64,
                     "cue draws differ from admitted ledger")?;
                 require(cue_rng.key == ChaCha12Rng::seed_from_u64(*cue_seed).get_seed(), "cue seed/key")?;
                 require(b.len() == N_LAWS && w.len() == N_LAWS, "learner law sets")?;

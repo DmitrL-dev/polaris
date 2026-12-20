@@ -1,7 +1,7 @@
 //! Cross-journal admission. No actor, world transition or learner is replayed.
 use super::*;
 use super::records::*;
-use crate::internal_resource_choice::{Action,Receipt,NetEnergy,ticks};
+use crate::internal_resource_choice::{Action,NetEnergy,ticks};
 use super::super::owned_choice::restart::{ActionData,StageData};
 
 fn need(ok:bool,why:&str)->Result<(),String>{if ok {Ok(())}else{Err(why.into())}}

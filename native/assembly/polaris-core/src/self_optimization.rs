@@ -441,8 +441,7 @@ pub struct AcceptedKernel {
     pub ptx_source: String,
     pub reward_at_acceptance: f32,
     pub deployed_at_cycle: u64,
-    /// Measured speedup vs the reference baseline (test_case.cpu_baseline_us
-    /// over evaluate_real_load's elapsed time, clipped to a sane range).
+    /// Relative speedup. Simulated candidates use the neutral value 1.0.
     pub measured_speedup: f32,
 }
 
@@ -475,6 +474,13 @@ impl Default for OptimizationArsenal {
     }
 }
 
+// The simulator times host-side string checks. Only use the quality term
+// and fixed cost for admission. Raw timing stays in the sandbox history.
+fn simulated_admission_score(result: &crate::ptx_sandbox::KernelResult) -> Option<f32> {
+    (result.compiled && result.executed && (0.0..=1.0).contains(&result.correctness))
+        .then_some(result.correctness * 2.0 - 0.1)
+}
+
 impl OptimizationArsenal {
     pub fn new() -> Self {
         Self {
@@ -483,11 +489,7 @@ impl OptimizationArsenal {
             generation_attempts: 0,
             successful_compilations: 0,
             deployed_kernels: 0,
-            // 1.6 — chosen so что the stub kernel's reward sits comfortably
-            // below the bar even when the simulated speedup is generous.
-            // Empirical reference: `ptx_sandbox::evaluate` returns at most
-            // ~2.0 на a perfect-quality kernel; real `evaluate_real_load`
-            // is ~1.5 + speedup-bonus.
+            // The simulated stub scores 1.5, a perfect candidate scores 1.9.
             min_reward_threshold: 1.6,
             current_cycle: 0,
         }
@@ -558,8 +560,7 @@ impl OptimizationArsenal {
 
         // Stage 4 — evaluate. We use the simulation path по default; the
         // real `evaluate_real_load` is gated behind `ptx_runtime` feature.
-        // The simulation evaluator already returns a quality-weighted reward
-        // that is the right shape для acceptance decisions.
+        // Keep the host clock out of the acceptance decision.
         let test_case = crate::ptx_sandbox::KernelTestCase::vector_add(1024);
         let result = sandbox.evaluate(&candidate, &test_case);
 
@@ -567,19 +568,17 @@ impl OptimizationArsenal {
             self.successful_compilations += 1;
         }
 
-        if !result.compiled || result.reward < self.min_reward_threshold {
+        let Some(score) = simulated_admission_score(&result) else { return Ok(false) };
+        if !self.min_reward_threshold.is_finite() || score < self.min_reward_threshold {
             return Ok(false);
         }
 
-        // Stage 5 — commit. Note: we record `measured_speedup` from the
-        // sandbox's reported value, clamped к [0.0, 1000.0] to keep
-        // serialised state files from carrying pathological floats.
-        let speedup = result.speedup.clamp(0.0, 1000.0);
+        // Stage 5 — commit.
         let kernel = AcceptedKernel {
             ptx_source: candidate,
-            reward_at_acceptance: result.reward,
+            reward_at_acceptance: score,
             deployed_at_cycle: self.current_cycle,
-            measured_speedup: speedup,
+            measured_speedup: 1.0,
         };
         self.accepted.insert(key.clone(), kernel);
         self.deployed_kernels += 1;
@@ -849,10 +848,27 @@ mod tests {
     }
 
     #[test]
+    fn simulated_score_ignores_host_latency() {
+        let mut sample = crate::ptx_sandbox::KernelResult {
+            ptx_source: String::new(), valid_syntax: true, compiled: true, executed: true,
+            correctness: 0.8, speedup: 1.0, execution_time_us: 1, reward: 1.6, error_msg: None,
+        };
+        for us in [1, 2, 1000] {
+            sample.execution_time_us = us;
+            sample.speedup = 1.0 / us as f32;
+            sample.reward = sample.correctness * 2.0 + sample.speedup * 0.1 - 0.1;
+            assert_eq!(simulated_admission_score(&sample), Some(1.5));
+        }
+        sample.correctness = f32::NAN;
+        assert_eq!(simulated_admission_score(&sample), None);
+        sample.correctness = 1.0;
+        assert_eq!(simulated_admission_score(&sample), Some(1.9));
+        sample.executed = false;
+        assert_eq!(simulated_admission_score(&sample), None);
+    }
+
+    #[test]
     fn arsenal_rejects_stub_below_threshold() {
-        // The stub kernel is intentionally bland; даже if it passes
-        // validation, its sandbox-reward sits below the conservative
-        // `min_reward_threshold` of 1.6.
         let mut arsenal = OptimizationArsenal::new();
         arsenal.enabled = true;
         let mut sandbox = crate::ptx_sandbox::PtxSandbox::new();

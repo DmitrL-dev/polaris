@@ -81,7 +81,7 @@ pub(in crate::internal_resource_choice) struct OwnedChoiceData {
     pub(in crate::internal_resource_choice) failure:Option<String>,
 }
 impl OwnedChoiceData {
-    pub(in crate::internal_resource_choice) fn capture(choice:&OwnedRepairChoice)->Result<Self,String>{
+    pub(in crate::internal_resource_choice::resource_session::resource_owner_session::paid_repair) fn capture(choice:&OwnedRepairChoice)->Result<Self,String>{
         Ok(Self {decision_id:choice.decision_id,repair_id:choice.repair_id,action_id:choice.action_id,
             owner:choice.owner,world:choice.world,custody:choice.custody,
             damaged_generation:choice.damaged_generation,owner_cycle:choice.owner_cycle,
@@ -92,7 +92,7 @@ impl OwnedChoiceData {
             stage:StageData::capture(choice.stage),
             repair_boundary:choice.repair_boundary.as_ref().map(BoundaryData::capture),failure:choice.failure.clone()})
     }
-    pub(in crate::internal_resource_choice) fn restore(self,permit:&super::super::restart::ResumePermit)
+    pub(in crate::internal_resource_choice::resource_session::resource_owner_session::paid_repair) fn restore(self,permit:&super::super::restart::ResumePermit)
         ->Result<OwnedRepairChoice,String>{
         let repair_boundary=self.repair_boundary.map(|b|b.restore(permit)).transpose()?;
         Ok(OwnedRepairChoice {decision_id:self.decision_id,repair_id:self.repair_id,action_id:self.action_id,

@@ -454,6 +454,8 @@ impl SubstrateSensor {
     }
     /// Every invocation contributes to the pending cycle; absent phases remain zero.
     pub fn record(&mut self, phase: CyclePhase, ns: u64) {
+        #[cfg(all(test,feature="astra-continuity-proof",not(feature="c1-replay-v1")))]
+        let ns = crate::body_replay::phase(phase.index(), ns);
         #[cfg(feature = "c1-replay-v1")]
         if self.c1_record(c1_replay::C1SensorEvent::Phase { phase, ns }) {
             return;
@@ -481,6 +483,8 @@ impl SubstrateSensor {
     /// Manual finalization is deliberately omitted on unwind; begin_cycle discards
     /// any interrupted pending sample. This does not measure independent process CPU.
     pub fn end_cycle_with_wall(&mut self, wall_ns: u64, exit_context: CostContext) {
+        #[cfg(all(test,feature="astra-continuity-proof",not(feature="c1-replay-v1")))]
+        let wall_ns = crate::body_replay::wall(self.total_cycles + 1, wall_ns);
         #[cfg(feature = "c1-replay-v1")]
         if self.c1_record(c1_replay::C1SensorEvent::EndCycleWithWall { wall_ns, exit_context: exit_context.clone() }) {
             return;

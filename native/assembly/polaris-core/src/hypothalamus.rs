@@ -240,6 +240,7 @@ pub struct Hypothalamus {
     pub niche: Niche,
     /// Drive baseline preferences (from niche)
     #[cfg(not(feature = "c1-replay-v1"))]
+    #[cfg_attr(all(test,feature="astra-continuity-proof",not(feature="c1-replay-v1")), serde(serialize_with="crate::body_replay::baseline"))]
     pub baseline: HashMap<Drive, f32>,
     #[cfg(feature = "c1-replay-v1")]
     baseline: HashMap<Drive, f32>,
@@ -258,6 +259,7 @@ pub struct Hypothalamus {
     pub total_cycles: usize,
     /// Counts: how many cycles each drive was dominant
     #[cfg(not(feature = "c1-replay-v1"))]
+    #[cfg_attr(all(test,feature="astra-continuity-proof",not(feature="c1-replay-v1")), serde(serialize_with="crate::body_replay::dominance_counts"))]
     pub dominance_counts: HashMap<String, usize>,
     #[cfg(feature = "c1-replay-v1")]
     dominance_counts: HashMap<String, usize>,
@@ -273,6 +275,7 @@ pub struct Hypothalamus {
     /// current state.
     #[serde(default)]
     #[cfg(not(feature = "c1-replay-v1"))]
+    #[cfg_attr(all(test,feature="astra-continuity-proof",not(feature="c1-replay-v1")), serde(serialize_with="crate::body_replay::deficit"))]
     pub deficit: HashMap<String, f32>,
     #[serde(default)]
     #[cfg(feature = "c1-replay-v1")]

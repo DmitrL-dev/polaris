@@ -217,7 +217,7 @@ impl DeepThinkingObserver<'_> {
     }
 
     fn append_history(&mut self, manager: &mut DeepThinkingManager,
-                      cycle: usize, win: &ThinkingWindow) {
+                      _cycle: usize, win: &ThinkingWindow) {
         match self {
             Self::Native(_) => {
                 if manager.history.len() >= manager.max_history {
@@ -226,7 +226,7 @@ impl DeepThinkingObserver<'_> {
                 manager.history.push_back(win.clone());
             }
             #[cfg(feature = "c1-replay-v1")]
-            Self::C1 { history, .. } => history.append_closed(manager, cycle, win)
+            Self::C1 { history, .. } => history.append_closed(manager, _cycle, win)
                 .unwrap_or_else(|fault| std::panic::panic_any(fault)),
         }
     }

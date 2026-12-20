@@ -922,7 +922,7 @@ mod tests {
             .map(|_| Array1::from_shape_fn(n_state, |_| if rng.gen::<bool>() { 1.0 } else { -1.0 }))
             .collect();
         // a structured percept = normalised sum of 2 random basis vectors + small noise.
-        let mut make = |rng: &mut StdRng| -> Array1<f32> {
+        let make = |rng: &mut StdRng| -> Array1<f32> {
             let i = rng.gen_range(0..4);
             let j = rng.gen_range(0..4);
             let mut v = &basis[i] + &basis[j];

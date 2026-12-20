@@ -10,6 +10,8 @@ for program in cargo rustc sha256sum mktemp; do
     command -v "$program" >/dev/null || { echo "Missing $program" >&2; exit 1; }
 done
 (cd native && sha256sum --quiet -c ../NATIVE.sha256)
+# This launcher always exercises the bundled graph fixture.
+unset DOT_NODE9_FIXTURE DOT_BODY_REPLAY_DIR DOT_BODY_OUTPUT
 export POLARIS_NODE9_FIXTURE="$root/native/fixture/root"
 export DOT_NODE9_CONTEXT="$root/native/fixture/context.json"
 result_dir=$(mktemp -d "${TMPDIR:-/tmp}/polaris-node9.XXXXXXXX")

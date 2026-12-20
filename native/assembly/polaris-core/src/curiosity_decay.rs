@@ -19,6 +19,7 @@ pub struct TopicFamiliarity {
 
 #[derive(Serialize, Deserialize, Clone, Debug, Default)]
 pub struct CuriosityDecay {
+    #[cfg_attr(all(test,feature="astra-continuity-proof",not(feature="c1-replay-v1")), serde(serialize_with="crate::body_replay::topics"))]
     pub topics: HashMap<u64, TopicFamiliarity>,
     pub max_topics: usize,
     pub decay_rate_per_cycle: f32,

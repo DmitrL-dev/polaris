@@ -514,7 +514,7 @@ mod tests {
     fn gac_selection_concentrates_near_mu_with_high_kappa() {
         let mut rng = StdRng::seed_from_u64(17);
         let basis = Array2::from_shape_vec((1, 4), vec![1.0, 0.0, 0.0, 0.0]).unwrap();
-        let mut f = PolarizationFilter::new(basis, 20.0, 1.0); // high kappa
+        let f = PolarizationFilter::new(basis, 20.0, 1.0); // high kappa
         let mu = Array1::from_vec(vec![1.0, 0.0, 0.0, 0.0]);
 
         // Sample multiple, average direction should be close к mu

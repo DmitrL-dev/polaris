@@ -41,7 +41,8 @@ snapshot. Do not use it for live operation or recovery of an existing life.
 
 ## Distinct research questions
 
-Full-body replay remains unresolved. See [body audit](BODY_AUDIT.md) for the
+One historical body was reconstructed using archived timing and key order.
+Multi-step body replay remains unresolved. See [body audit](BODY_AUDIT.md) for the
 timing mechanism and map ordering. The scope of the historical graph test
 does not include a deterministic restart of the whole organism. A six-step
 controlled timing comparison cannot establish invariance over all trajectories.
@@ -59,7 +60,55 @@ The original license template came from the-shop/mitnc, Git blob
 `52c7eee9b8e8f71d992f3824ba33809580a2261d`. The owner selected the notice
 “Polaris contributors”. See [LICENSE](LICENSE) for the complete terms.
 
-## Verification of the source export
+## Changes since the first export
+
+The PTX simulator measures the time spent checking a candidate on the host.
+With the 1 µs reference, a stub scoring 0.8 for quality could reach the 1.6
+acceptance threshold at 1 µs and fall below it at 2 µs. The optimization
+arsenal now uses `2 × quality − 0.1` for simulation admission. Raw timing
+remains in sandbox history. Simulated entries record a neutral 1.0× speedup.
+This changes the acceptance policy for simulated candidates. The host timing
+of a simulation gives no evidence of GPU throughput.
+
+The CEP checkpoint path checks deque layout on little-endian 64-bit x86
+and ARM builds. The release tests exercised x86-64 only. A failed layout
+probe refuses restoration. The voice test now creates its field through
+the owner factory. For isolated runs, set `POLARIS_VOICE_ARTIFACT_PATH`
+to a fresh absolute path in a writable test directory.
+
+## Candidate validation
+
+Linux x86-64, Rust 1.98.1, locked offline library tests with
+`--no-default-features --features astra-continuity-proof`, optimization
+level 1, overflow checks and debug assertions enabled. Each test ran in a
+separate process without network access, including 18 normally ignored tests.
+Some require private historical inputs. The public launcher runs only Node 9.
+
+The inventory contains all 2,943 original names and four new tests. Of
+2,947 executions, 2,944 passed on the full run. The voice test then passed
+with a writable artifact destination. Two `crash_child` helpers aborted as
+requested. Both parent tests verified SIGABRT and successful publication
+on retry. No unexpected failures remained. The recovery qualification
+also interrupted delivery after syncing the temporary event for tick 437
+and verified delivery on reopen. These checks used disposable owner copies
+and fresh test authority directories. The output counts were summarized
+from recorded logs with awk outside Rust and the recorder.
+
+Compiler warnings fell from 58 to 28 in this configuration. All remaining
+warnings are `dead_code`. They cover diagnostic state, optional restart
+and wire helpers, resident execution and research interfaces, and test
+accessors. No blanket warning suppression was added. This build alone
+cannot establish that those paths are unused in other feature combinations.
+
+| Artifact | SHA-256 |
+|---|---|
+| Native file manifest | `6f1dd657cda90c5d97e856ff8072b236c4e450f9299ed4243f37b28f68c2c33f` |
+| Build receipt | `3f32c81c9477f916de7d5147508e1981a1a2293e8455df2809c7b3d999572559` |
+| Full suite receipt | `938f931fa84eb80231f976d4e717bd082f07c1c5f2af27d6a5e35821fedc9e6f` |
+| Voice retry receipt | `d24cfc46e7136951952be819c35dd2ad86b4b9dc14a03c89a27683fc1b68a071` |
+| Body reconstruction on this build | `daa6c8f4f8bc03d73f9198b50865e01c3d768419b7c01e52f5e18b3ae628b7ed` |
+
+## Verification of the initial source export (2aa3ea3)
 
 The Linux x86-64 source check used Rust 1.98.1, a populated offline Cargo
 cache and the supplied launcher. The verifier used a shallow Git base and

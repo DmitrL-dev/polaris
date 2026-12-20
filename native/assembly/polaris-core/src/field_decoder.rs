@@ -917,7 +917,7 @@ mod tests {
     /// + learned pooling + a field-rule fix FIRST.
     #[test]
     fn go_no_go_field_readout_separability_floor() {
-        let mut fc = FieldCognition::new(12, 32, 0.5);
+        let fc = FieldCognition::new(12, 32, 0.5);
         assert!(
             fc.nca.standardize,
             "field must run on the standardize stabilizer"

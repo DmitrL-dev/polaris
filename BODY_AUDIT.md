@@ -47,6 +47,36 @@ remaining 21 pairs with exact f32 comparisons. Summary extraction used jq
 outside Rust and the recorder. The initial debug comparison timed out at
 360 seconds. The same optimized source completed in 102.15 seconds.
 
+## Reconstructing tick 654
+
+A private test restored body 653, advanced the native cycle and applied the
+energy change from the unmodified graph branch. The serialized result matched
+the pinned event for tick 654 at 60,612,392 bytes with SHA-256
+`c5695d5866cac61b32a95d2927ae40a9b4ba16da9155c070a62264138f8aefd7`.
+
+A separate reader extracted the memory timestamp, wall duration, phase samples
+and key permutations from the archived target. The test orders computed
+entries by ranks of encoded keys. It imports no map values. With only the six
+maps from the earlier comparison, the decoded differences were the order of
+two entries in `global_workspace.winners_by_source` and the derived owner
+digest. Recording the seventh permutation resolved both.
+
+Three negative controls failed as expected. Adding one second changed the
+digest at constant length. Swapping the final two-key map order reproduced
+the 60,612,393-byte mismatch. Removing phase 2 stopped the replay at the
+first unexpected call.
+
+The hooks are test-only. This retrospective check covers one CPU cycle with
+at most one sample per phase and no kernel samples. It cannot establish
+reproducibility from the predecessor alone or a complete process restart.
+The live snapshot format is unchanged.
+
+| Private evidence | SHA-256 |
+|---|---|
+| Starting body | `e170bbde081e90bff4fedc446053a84d15a060619a60e3e81001c26135d8abb9` |
+| Replay inputs | `7f39b967dc18569cdc4e06ca587a5bdff11de2838d62628ed7967126ee32cd64` |
+| Reconstruction receipt | `623fe73166c0fdaba59ac05d2138018445495c26bfea0bb69f860ae9b2733290` |
+
 ## What remains before full-body replay
 
 1. Retain per-cycle UTC seconds, phase timings, kernel timings and the whole

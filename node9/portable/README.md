@@ -7,7 +7,7 @@ reading the historical identity. It uses the engine's test-only qualification
 context and checks that its synthetic authority identity is distinct.
 There is no write to a resident journal. The report file must be new.
 
-The private fixture contains eight files. There are three events (652, 653,
+The bundled graph fixture contains eight files. There are three events (652, 653,
 654), two graph manifests, two graph chunks and a JSON file with only the
 environment field. No serialized body or owner approval file is required.
 The fixture is 212 KiB on the reference filesystem. Its event identifiers
