@@ -1,0 +1,15 @@
+{
+  "environment": {
+    "schema": "polaris-cenv1-environment-spec-v2",
+    "purpose": "native",
+    "profile": "geometric_poison_swap_v1",
+    "identity": "87ec074838ea5c29059e2733e8c6ad0f51742900c067bab737ab9e8bd4e868cd",
+    "anchor_event_sha256": "b4974f42327eb658a9c5c7434e60115076546e3a11a14b793b4b2eae34f5db7b",
+    "anchor_body_sha256": "b4ad8921c6bcddbc1f0709deedb410d1ef217ee5b0f6a6aede011dcae061ec1b",
+    "entropy_record_sha256": "b992673088e50b161d209b5dc75ec95e7c927f4a8e9857384fee3f6bd1199409",
+    "activation_id": "44b0f40aa0071a7747f36e53a5e9e1957469d4c0dee4c9e5475f7a8e6999bb3b",
+    "anchor_cycle": 436,
+    "probability_numerator": 1,
+    "probability_denominator": 200
+  }
+}

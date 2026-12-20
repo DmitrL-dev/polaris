@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Polaris — Architect Bridge</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'Segoe UI', 'Inter', sans-serif;
+    background: #0a0e17;
+    color: #e0e6f0;
+    min-height: 100vh;
+  }
+  .header {
+    background: linear-gradient(135deg, #0d1117 0%, #161b22 50%, #1a1f2e 100%);
+    border-bottom: 1px solid #30363d;
+    padding: 20px 32px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .header h1 {
+    font-size: 22px;
+    font-weight: 600;
+    background: linear-gradient(90deg, #58a6ff, #bc8cff);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .header .status {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    color: #8b949e;
+  }
+  .status .dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: #3fb950;
+    animation: pulse 2s infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.4; }
+  }
+  .stats-bar {
+    display: flex;
+    gap: 24px;
+    padding: 16px 32px;
+    background: #161b22;
+    border-bottom: 1px solid #21262d;
+  }
+  .stat {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .stat .value {
+    font-size: 24px;
+    font-weight: 700;
+    color: #58a6ff;
+  }
+  .stat .label {
+    font-size: 11px;
+    color: #8b949e;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+  .messages {
+    padding: 24px 32px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    max-height: calc(100vh - 200px);
+    overflow-y: auto;
+  }
+  .msg {
+    padding: 14px 18px;
+    border-radius: 12px;
+    position: relative;
+    max-width: 85%;
+    animation: fadeIn 0.3s ease;
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .msg.outgoing {
+    background: linear-gradient(135deg, #0d2137 0%, #0d1f3c 100%);
+    border: 1px solid #1f3a5f;
+    align-self: flex-end;
+    border-bottom-right-radius: 4px;
+  }
+  .msg.incoming {
+    background: linear-gradient(135deg, #1a0d2e 0%, #2d1b4e 100%);
+    border: 1px solid #3d2b5e;
+    align-self: flex-start;
+    border-bottom-left-radius: 4px;
+  }
+  .msg .tag {
+    font-size: 10px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 6px;
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 4px;
+  }
+  .msg.outgoing .tag {
+    background: #0d419d33;
+    color: #58a6ff;
+  }
+  .msg.incoming .tag {
+    background: #6e40c933;
+    color: #bc8cff;
+  }
+  .msg .payload {
+    font-size: 14px;
+    line-height: 1.5;
+    word-break: break-word;
+  }
+  .msg .meta {
+    font-size: 11px;
+    color: #484f58;
+    margin-top: 8px;
+    display: flex;
+    gap: 12px;
+  }
+  .empty {
+    text-align: center;
+    padding: 80px 20px;
+    color: #484f58;
+  }
+  .empty .icon { font-size: 48px; margin-bottom: 16px; }
+  .empty p { font-size: 14px; }
+  .input-bar {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 16px 32px;
+    background: #161b22;
+    border-top: 1px solid #30363d;
+    display: flex;
+    gap: 12px;
+  }
+  .input-bar input {
+    flex: 1;
+    padding: 10px 16px;
+    border-radius: 8px;
+    border: 1px solid #30363d;
+    background: #0d1117;
+    color: #e0e6f0;
+    font-size: 14px;
+    outline: none;
+  }
+  .input-bar input:focus { border-color: #58a6ff; }
+  .input-bar button {
+    padding: 10px 20px;
+    border-radius: 8px;
+    border: none;
+    background: linear-gradient(135deg, #238636, #2ea043);
+    color: white;
+    font-weight: 600;
+    cursor: pointer;
+    font-size: 14px;
+  }
+  .input-bar button:hover { background: #2ea043; }
+</style>
+</head>
+<body>
+  <div class="header">
+    <h1>⚡ Polaris — Architect Bridge</h1>
+    <div class="status">
+      <div class="dot"></div>
+      <span id="statusText">Connecting...</span>
+    </div>
+  </div>
+  <div class="stats-bar">
+    <div class="stat"><span class="value" id="totalMsgs">0</span><span class="label">Messages</span></div>
+    <div class="stat"><span class="value" id="outCount">0</span><span class="label">→ Architect</span></div>
+    <div class="stat"><span class="value" id="inCount">0</span><span class="label">← Polaris</span></div>
+    <div class="stat"><span class="value" id="lastCycle">—</span><span class="label">Last Cycle</span></div>
+  </div>
+  <div class="messages" id="messages">
+    <div class="empty">
+      <div class="icon">🌌</div>
+      <p>Waiting for bridge communication...</p>
+    </div>
+  </div>
+  <div class="input-bar">
+    <input type="text" id="directiveInput" placeholder="Send directive to Polaris..." />
+    <button onclick="sendDirective()">Send ⚡</button>
+  </div>
+
+<script>
+const BASE = window.location.origin;
+let lastCount = 0;
+
+async function fetchLog() {
+  try {
+    const r = await fetch(BASE + '/bridge/log');
+    const data = await r.json();
+    if (data.length !== lastCount) {
+      lastCount = data.length;
+      renderMessages(data);
+    }
+    document.getElementById('statusText').textContent = 'Live — Auto-refresh 3s';
+  } catch(e) {
+    document.getElementById('statusText').textContent = 'Disconnected';
+  }
+}
+
+function renderMessages(msgs) {
+  const container = document.getElementById('messages');
+  const outgoing = msgs.filter(m => m.direction === 'outgoing').length;
+  const incoming = msgs.filter(m => m.direction === 'incoming').length;
+  document.getElementById('totalMsgs').textContent = msgs.length;
+  document.getElementById('outCount').textContent = outgoing;
+  document.getElementById('inCount').textContent = incoming;
+  const lastMsg = msgs[msgs.length - 1];
+  document.getElementById('lastCycle').textContent = lastMsg ? lastMsg.cycle : '—';
+
+  if (msgs.length === 0) {
+    container.innerHTML = '<div class="empty"><div class="icon">🌌</div><p>Waiting for bridge communication...</p></div>';
+    return;
+  }
+
+  container.innerHTML = msgs.map(m => {
+    const dir = m.direction === 'outgoing' ? 'outgoing' : 'incoming';
+    const arrow = dir === 'outgoing' ? 'Polaris → Architect' : 'Architect → Polaris';
+    const time = m.timestamp ? new Date(m.timestamp * 1000).toLocaleTimeString() : '';
+    return `<div class="msg ${dir}">
+      <div class="tag">${m.msg_type} · ${arrow}</div>
+      <div class="payload">${escapeHtml(m.payload)}</div>
+      <div class="meta"><span>Cycle: ${m.cycle}</span><span>${time}</span><span>${m.msg_id}</span></div>
+    </div>`;
+  }).join('');
+
+  container.scrollTop = container.scrollHeight;
+}
+
+function escapeHtml(t) {
+  if (!t) return '';
+  return t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+
+async function sendDirective() {
+  const input = document.getElementById('directiveInput');
+  const text = input.value.trim();
+  if (!text) return;
+  try {
+    await fetch(BASE + '/bridge/directive', { method: 'POST', body: text });
+    input.value = '';
+    fetchLog();
+  } catch(e) {
+    alert('Failed to send: ' + e.message);
+  }
+}
+
+document.getElementById('directiveInput').addEventListener('keydown', e => {
+  if (e.key === 'Enter') sendDirective();
+});
+
+fetchLog();
+setInterval(fetchLog, 3000);
+</script>
+</body>
+</html>

@@ -1,0 +1,25 @@
+[package]
+name = "native_restart_authority_v1"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.89"
+publish = false
+
+[workspace]
+
+[dependencies]
+sha2 = "=0.10.9"
+
+[profile.dev]
+opt-level = 2
+debug = 0
+debug-assertions = true
+overflow-checks = true
+incremental = false
+
+[profile.test]
+opt-level = 2
+debug = 0
+debug-assertions = true
+overflow-checks = true
+incremental = false

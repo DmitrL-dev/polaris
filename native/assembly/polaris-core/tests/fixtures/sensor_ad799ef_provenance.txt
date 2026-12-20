@@ -1,0 +1,7 @@
+Direct SubstrateSensor fixture producer: retained ad799efa85ea439662841ec45cdbf932c0cb5e5b rlib.
+Source: audit/cpu-research-v2/baseline/sensor_legacy_serialize_v2.rs
+Generator SHA256: 4e7829dd6c557d4bcf316eac25e7c7b423f09ecf104bf70186ae2995fa130d3a
+Operations: new; record(Forward,10); record(Forward,20); end_cycle.
+JSON SHA256: db51ba5e6d53c44df48137f6518ccdf713876910c4bd388422d07c5c26272fdf
+Bincode SHA256: e96ea00d14b51be3578845eb59cee179237bbfa52b3eb965e79c9eebc12a503f
+Bincode: v2 serde standard configuration. These fixtures test this historical field sequence only.

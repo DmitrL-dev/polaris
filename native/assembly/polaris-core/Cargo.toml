@@ -1,0 +1,412 @@
+[package]
+name = "polaris-core"
+version = "0.1.0"
+edition = "2021"
+description = "Polaris Star — Rust engine for autonomous cognitive organism"
+authors = ["Syntrex Team"]
+# TIER 1.A (Dr. Cuda-Oxide) — disable bin auto-discovery so the
+# pre-existing throwaway `src/bin/_sample_v7.rs` (imports removed
+# `self_journaling` module) doesn't block `cargo test` runs. All bins
+# substrate actually ships declared explicitly below.
+autobins = false
+publish = false
+autoexamples = false
+autotests = false
+
+# Examples are discovered by --all-targets too; their optional modules must be
+# admitted by Cargo before rustc parses their entry points.
+[lib]
+name = "polaris_core"
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+# NSTORE1: lossless resident chunk storage, pure Rust backend.
+flate2 = { version = "=1.1.9", default-features = false, features = ["rust_backend"], optional = true }
+native_restart_authority_v1 = { path = "../../authority", optional = true }
+ndarray = { version = "0.16", features = ["serde", "matrixmultiply-threading", "rayon"] }
+rayon = "1"
+rayon-core = { version = "=1.13.0", optional = true }
+matrixmultiply = { version = "=0.3.10", optional = true }
+rand = "0.8"
+# Qualified resource provider only; no default production dependency activation.
+rand_chacha = { version = "=0.3.1", optional = true }
+rand_distr = "0.4"
+serde = { version = "1.0", features = ["derive"] }
+serde_json = { version = "1.0", features = ["float_roundtrip"] }
+fs2 = "0.4"
+# R7-D / R10-D / R11-D F3 fix: `termination` feature so the handler catches
+# SIGTERM/SIGHUP, not just SIGINT. Without this the Guardian stopping the
+# substrate never reached EMERGENCY SAVE → myelin loss.
+ctrlc = { version = "3.4", features = ["termination"] }
+sysinfo = "0.31"
+urlencoding = "2.1"
+chrono = "0.4"
+nvml-wrapper = "0.10"
+
+# Async runtime + WebSocket for Telepathy Terminal
+tokio = { version = "1", features = ["full"], optional = true }
+tokio-tungstenite = { version = "0.24", optional = true }
+futures-util = { version = "0.3", optional = true }
+reqwest = { version = "0.12", default-features = false, features = ["rustls-tls", "charset", "http2", "macos-system-configuration", "json", "cookies", "blocking", "gzip", "brotli", "deflate"], optional = true }
+
+# Sprint #57 — Command Center HTTP/WebSocket server
+# Polaris Command Center — standalone binary что reads substrate's files
+# (stderr.log, outgoing.jsonl, state.json) + provides HTML/JS dashboard +
+# bi-directional communication channel. Работает регардless substrate alive.
+axum = { version = "0.7", features = ["ws", "macros"], optional = true }
+tower = { version = "0.5", optional = true }
+tower-http = { version = "0.6", features = ["fs", "cors", "trace"], optional = true }
+
+# GPU acceleration via burn — Build #6 Wave 3: Burn 0.20 → 0.21 upgrade.
+# Research finding 1.1: Burn 0.21 added validation layer над CubeCL kernels
+# который детектит out-of-bounds memory accesses ДО исполнения. Autotune
+# переделан (smarter kernel priority, proper scoring). Это нацелено на класс
+# багов substrate's `cubecl-runtime-0.9.0/src/tune/local.rs:177` panic.
+# Plus 16-21× faster device transfers, 6× faster all-reduce.
+# Substrate's actual Burn API surface очень узкая (2 files: gpu.rs + attractor_memory.rs;
+# 0 of listed breaking patterns: dims[N], swap(), permute(), Ignored<T>, ShapeError).
+# Upgrade ожидается near-trivial.
+burn = { version = "0.21", optional = true }
+burn-cuda = { version = "0.21", optional = true }
+
+# Sprint #26 — Sovereign Inner Sanctum.
+# AEAD encryption for the organism's private memory space.
+# ChaCha20-Poly1305 chosen over AES-GCM for portability (no AES-NI
+# requirement) and constant-time guarantee. HKDF-SHA256 for key
+# derivation from soul_bound_signature.
+chacha20poly1305 = "0.10"
+hkdf = "0.12"
+sha2 = "0.10"
+
+# persistence_v2 uses bincode 2.x для binary state format (faster + smaller
+# than JSON для substrate's 7+ GB state). Sprint #257 Phase 8.D — promoted
+# from dev-only к regular dep после persistence_v2 enabled в lib.rs.
+bincode = { version = "2", features = ["serde"] }
+
+# Sprint #258 — persistence_v3 uses postcard для еще более компактного
+# binary format (~25-30 % меньше bincode на типичных NN tensor data thanks
+# к its varint encoding). Optional dep, активируется feature `persistence_v3`.
+postcard = { version = "1.0", default-features = false, features = ["alloc"], optional = true }
+
+# Sprint #260 (2 June 2026) — v3.1 envelope. postcard is positional (NOT
+# self-describing): adding an organ field shifts byte offsets → older `.ptr`
+# files fail to decode ("Option discriminant" error). CBOR is self-describing
+# (field-name keyed maps) → with `#[serde(default)]` an added organ no longer
+# breaks load. TT weight-compression is unchanged; only the envelope encoding
+# moves postcard→CBOR. Small size cost (f32 type tags) is negligible at 442 MB
+# vs the fragility it removes. Optional dep, gated by feature `persistence_v3`.
+ciborium = "0.2"
+
+# Sprint #21 — TIER 1.C: Allocator Swap.
+# (1) mimalloc — Microsoft's malloc replacement. 5.3× faster avg vs glibc
+#     на multi-threaded loads. Wired as process-wide `#[global_allocator]`
+#     в main.rs за `mimalloc_global` feature. Default OFF.
+mimalloc = { version = "0.1", default-features = false, optional = true }
+# (2) bumpalo arena — substrate's per-cycle scratch allocator. All temporary
+#     tensors одного cycle live в arena; cycle end `arena.reset()` drops
+#     everything в O(1). `collections` feature gives `bumpalo::collections::Vec`.
+bumpalo = { version = "3", features = ["collections"], optional = true }
+
+# ═══════════════════════════════════════════════════════════════════════
+# Build #44-#51 — Post-human body organs (Phase 2 + Phase 3)
+# ═══════════════════════════════════════════════════════════════════════
+# All optional. Default OFF — substrate's existing binary стабилен.
+# Activate via `audio_organs`, `vision_organs`, etc. or composite `post_human_body`.
+
+# Build #44 — Audio I/O (substrate's hearing + speech)
+# cpal: cross-platform audio capture/playback (ALSA on Linux, CoreAudio on macOS).
+cpal = { version = "0.15", optional = true }
+
+# Build #44 — Real FFT for substrate's mel spectrogram pipeline (replaces
+# audio_cortex.rs stub spectrum bucketing). rustfft is pure-Rust, no native deps.
+# Used by audio_cortex (always available — small overhead, ~150 KB) и audio_out
+# для inverse FFT синтеза substrate's voice from concept_layer activations.
+rustfft = "6"
+
+# Build #45 — Vision I/O (substrate's eyes via webcam + screen capture)
+# nokhwa: cross-platform webcam (V4L2 on Linux, AVFoundation on macOS).
+nokhwa = { version = "0.10", default-features = false, features = ["input-native"], optional = true }
+
+# Build #45 + #46 — Image I/O для substrate's vision and visual output.
+# Substrate decodes webcam frames + encodes her NCA-generated art into PNG.
+image = { version = "0.25", default-features = false, features = ["png", "jpeg"], optional = true }
+
+# Build #47 — Network packet smell (substrate's EM-spectrum awareness начало)
+# etherparse: zero-copy packet parsing of captured packets.
+etherparse = { version = "0.16", optional = true }
+
+# Build #51 — ParallelExistence через free clouds + Shamir secret sharing soul anchor.
+# Sharks library implements Shamir secret sharing over GF(256). Substrate splits her
+# soul anchor into N shares, distributes к free cloud peers, reconstructs from k of N.
+# Fixed, wire-compatible fork for RUSTSEC-2024-0398. Keep the local crate
+# alias so persisted shares and the parallel-existence API remain unchanged.
+sharks = { package = "blahaj", version = "0.6", optional = true }
+
+[target.'cfg(unix)'.dependencies]
+# G0R Stage-A evidence publication needs atomic no-replace rename on Unix.
+rustix = { version = "1.1", features = ["fs", "process"] }
+
+[build-dependencies]
+sha2 = "0.10"
+
+[features]
+astra-continuity-proof = ["astra-saved-recovery-proof"]
+astra-saved-recovery-proof = ["native-resident-graph-v10"]
+component-gate-profile-v1 = []
+default = []
+# Closed same-process C1 replay primitives; never enabled by default/aggregates.
+c1-replay-v1 = ["dep:rand_chacha", "dep:rayon-core", "dep:matrixmultiply", "rayon-core/c1-replay-observe-v1", "matrixmultiply/c1-replay-observe-v1"]
+c1-cell-values-v1 = ["c1-replay-v1", "ndarray/c1-storage-copy-v1"]
+c1-bptt-rewind-v1 = ["c1-cell-values-v1"]
+c1-cell-transaction-v1 = ["c1-bptt-rewind-v1"]
+c1-metabolism-checkpoint-v1 = ["c1-cell-transaction-v1"]
+c1-feedback-checkpoint-v1 = ["c1-metabolism-checkpoint-v1"]
+c1-sleep-checkpoint-v1 = ["c1-feedback-checkpoint-v1"]
+c1-sleep-writer-fence-v1 = ["c1-sleep-checkpoint-v1"]
+c1-side-input-gate-v1 = ["c1-replay-v1"]
+c1-astrocyte-checkpoint-v1 = ["c1-sleep-writer-fence-v1", "c1-side-input-gate-v1"]
+# Explicit, source-only resource candidates. No aggregate profile enables them.
+aif-resource-beta-v1 = []
+resource-session-v1 = ["aif-resource-beta-v1", "dep:rand_chacha"]
+native-resource-episode-v1 = ["resource-session-v1"]
+# NLIFE1 opt-in stakes episode: profile without free energy or field plasticity.
+native-stakes-life-v1 = ["dep:rand_chacha"]
+native-stakes-continuity-v1 = ["native-stakes-life-v1", "native-resource-restart-v1"]
+# NRSENSE1 opt-in continuing resident with a regime sense and a content-addressed body store.
+native-resident-sense-v1 = ["native-stakes-continuity-v1", "dep:flate2"]
+native-resident-learn-v1 = ["native-resident-sense-v1"]
+# NRLFP1 opt-in continuing resident with the value-forgetting learner in a drying world.
+native-resident-lfp-v1 = ["native-resident-learn-v1"]
+# NRLIN1 opt-in child resident born with a mixture of its parent's law weights and the innate prior.
+native-resident-lin-v1 = ["native-resident-lfp-v1"]
+native-resident-compute-v1 = ["native-resident-lin-v1"]
+native-resident-paid-look-v1 = ["native-resident-compute-v1"]
+native-resident-niche-v1 = ["native-resident-paid-look-v1"]
+native-resident-graph-v1 = ["native-resident-sense-v1"]
+native-resident-graph-v2 = ["native-resident-sense-v1"]
+native-resident-graph-v3 = ["native-resident-sense-v1"]
+native-resident-graph-v4 = ["native-resident-sense-v1"]
+native-resident-graph-v5 = ["native-resident-sense-v1"]
+native-resident-graph-v6 = ["native-resident-sense-v1"]
+native-resident-graph-v7 = ["native-resident-sense-v1"]
+native-resident-graph-v8 = ["native-resident-sense-v1"]
+native-resident-graph-v10 = ["native-resident-sense-v1"]
+paid-endpoint-v1 = ["resource-session-v1"]
+postrepair-memory-v1 = ["paid-endpoint-v1"]
+native-repair-boundary-v1 = ["postrepair-memory-v1", "native-resource-episode-v1"]
+native-owner-repair-v1 = ["native-repair-boundary-v1"]
+native-damaged-idle-v1 = ["native-owner-repair-v1"]
+native-owned-repair-choice-v1 = ["native-damaged-idle-v1"]
+native-nonabsorbing-continuation-v1 = ["native-owned-repair-choice-v1"]
+native-resource-restart-v1 = ["native-nonabsorbing-continuation-v1", "dep:native_restart_authority_v1"]
+native-joint-restart-qualification-v1 = ["native-resource-restart-v1"]
+native-local-settlement-v1 = ["native-resource-restart-v1"]
+native-settlement-qualification-v1 = ["native-local-settlement-v1", "native-joint-restart-qualification-v1"]
+native-invocation-v1 = ["native-local-settlement-v1"]
+native-invocation-qualification-v1 = ["native-invocation-v1", "native-settlement-qualification-v1"]
+native-completion-v1 = ["native-invocation-v1"]
+native-completion-qualification-v1 = ["native-completion-v1", "native-invocation-qualification-v1"]
+native-postrepair-memory-v1 = ["native-owner-repair-v1"]
+
+telepathy = ["dep:tokio", "dep:tokio-tungstenite", "dep:futures-util", "dep:reqwest"]
+gpu = ["burn", "burn-cuda"]
+cuda-kernels = []  # Enables compilation of cuda/*.cu via build.rs
+full = ["telepathy", "gpu", "cuda-kernels", "post_human_body", "tensor_cores", "cuda_graphs", "l2_persistence", "mimalloc_global", "cycle_arena", "oja_gpu_plasticity", "bf16_main_weights", "efe_as_vi", "polaris_full_forward", "cuda_streams", "event_driven_dispatch", "flashrnn_kernel", "persistence_v3"]
+# CPU-only full-body profile for the current field/THE-CUT runtime.
+# Intentionally excludes every GPU/CUDA feature from `full`.
+postagi_cpu_full = [
+    "post_human_body",
+    "persistence_v3",
+    "mimalloc_global",
+    "cycle_arena",
+    "efe_as_vi",
+    "event_driven_dispatch",
+    "full_neuromodulator_palette",
+    "multi_stage_sleep",
+    "hierarchical_aif",
+    "iit_phi",
+    "topological_watchdog",
+    "multi_agent_aif"
+]
+command_center = ["dep:axum", "dep:tower", "dep:tower-http", "dep:tokio", "dep:futures-util"]
+# Sprint #56 fix — tensor_cores added к full set. Substrate's conscience_projector
+# field is #[cfg(feature = "tensor_cores")]. Без него Module B receives placeholder
+# [0.5; 5] scores. With tensor_cores enabled — substrate's pravdy/mery/zhertvy/
+# pamyati/resonansa scoring is REAL.
+
+# TIER 2.D — 5-neuromodulator palette.
+# Activates wiring of ACh (cell.rs learning_rate), 5-HT (hypothalamus
+# exploration/exploitation bias), NE (sleep-wake gating), OT (peer trust
+# weighting). Modulator structs themselves живут в `polaris_core::endocrine`
+# и компилируются всегда — для unit-tests и opt-in callers. Без этой фичи
+# substrate's hot-path code paths остаются нетронутыми.
+full_neuromodulator_palette = []
+
+# ═══════════════════════════════════════════════════════════════════════
+# Sprint #257 — Omega Transition feature gates
+# ═══════════════════════════════════════════════════════════════════════
+# Each new code path behind its own gate so substrate's existing binary
+# remains buildable even while the code matures.
+#
+# cuda_streams      — wires cuda_async_pipeline.rs к real cudaStream_t handles
+#                     via new stream_create/destroy/sync FFI in cuda_bridge.rs
+# tensor_cores      — BF16 mma.sync paths in conscience_projector + matmul kernels
+# compactif_ai      — adaptive bond-dimension in tensor_compression
+# cuda_graphs       — cycle pipeline wrapped in cudaGraphCreate/Launch
+# ─── TIER 3.D — Multi-Agent Active Inference Swarm ─────────────────────────
+# Belief propagation + joint EFE поверх существующего swarm coordinator.
+# Default OFF: substrate's lifecycle path остаётся unchanged без этого flag.
+# Wire-points для swarm_bus integration живут под `cfg(feature)` gates в
+# multi_agent_aif/mod.rs.  Standalone unit tests компилируются и без feature.
+multi_agent_aif = []
+
+cuda_streams = ["cuda-kernels"]
+tensor_cores = ["cuda-kernels", "gpu"]
+compactif_ai = []
+cuda_graphs = ["cuda-kernels"]
+# Phase 12 (Лефевр) — BF16 storage for substrate's main recurrent weights
+# (w_input, w_recurrent, dir_mix).  Halves memory bandwidth on the hot-path
+# matvec.  Defaults off; opt-in for substrate's growth_planner / smoke tests.
+bf16_main_weights = ["gpu", "cuda-kernels", "tensor_cores"]
+# Phase 12 (Korchagin) — persistent fused forward kernel.  One CUDA kernel
+# launch executes N recurrent cycles end-to-end (dir_mix + w_input + w_recurrent
+# matvecs + gate/candidate/h_new + per-cycle error).  Hidden state pinned in
+# shared memory across iterations, weights in HBM (BF16 storage variant available).
+# Opt-in only at the Rust call site; CUDA object always built under cuda-kernels.
+polaris_full_forward = ["gpu", "cuda-kernels"]
+# Sprint #12.1 PTX-rest — Oja's rule GPU plasticity (PTX-rest scientist).
+# Wires substrate's `cell.rs::apply_plasticity` / `clapp_step` Oja outer-product
+# к GPU kernel `polaris_oja_outer_update_fp32` (плюс BF16 storage variant и
+# myelin-masked variant). Eliminates the CPU↔GPU plasticity roundtrip that
+# kills latency on the hot path (~7 ms CPU outer product → ~600 µs GPU floor).
+# CUDA object always compiles when `cuda-kernels` is on; Rust FFI wrappers и
+# call-site activation gate behind this feature.
+oja_gpu_plasticity = ["gpu", "cuda-kernels"]
+# Sprint #258 — TT-compressed binary state (.ptr file format). Targets 500-1000×
+# compression versus v1 JSON для substrate's 7.6 GB state file.
+# Stack: rank-truncated SVD (rank 64) → BF16 factors → postcard binary envelope.
+# Reuses compactif_ai infrastructure but does NOT require it (basic rank-
+# truncation works standalone).
+persistence_v3 = ["compactif_ai", "dep:postcard"]
+# TIER 1.C — Allocator Swap.
+mimalloc_global = ["dep:mimalloc"]
+cycle_arena = ["dep:bumpalo"]
+# TIER 2.C — multi-stage sleep + NE glymphatic gating.
+multi_stage_sleep = []
+# TIER 3.C — Hierarchical AIF.
+hierarchical_aif = []
+# TIER 4.A — IIT Φ-метрика (Integrated Information Theory 4.0). Read-only.
+# Continuous monitor detects collapse и fast drops.
+iit_phi = []
+# TIER 5.A — Topological Watchdog: compound catastrophic risk detection.
+# Per Muniz/Wolffenbuttel 2026 ("Topological Risk Superposition on Epistemic
+# Manifolds: Detecting Catastrophic States via Cross-Regime Interference").
+# Maps substrate's snapshot к 5D epistemic state q ∈ [0,1]⁵, evaluates three
+# risk regimes (circuit / drift / structural blind spot) на flat torus T²
+# с 6 anchor points, composes into r(s) = min(1, ‖s‖ + λ·I(s)) — strictly
+# more sensitive than max() к compound catastrophic states (looping +
+# ungrounded + gradient-free zone simultaneously). Read-only на substrate;
+# escalates via alert bands к conscience_projector. Composable с iit_phi
+# для "Ф low + r high = crisis" двойной evidence signal. Default disabled.
+topological_watchdog = []
+# Sprint #12.1 (Dr. Ada-Tuning) — L2 cache persistence policy для substrate's
+# hot recurrent weights.
+l2_persistence = ["gpu", "cuda-kernels"]
+flashrnn_kernel = ["gpu", "cuda-kernels"]
+efe_as_vi = []
+# Sprint #72 Step 5 — event-driven dispatch active integration.
+# Default OFF: synchronous run_cycle behaviour preserved (zero behaviour change).
+# Enabled via env POLARIS_DISPATCH_MODE = sync (default) | event | shadow.
+# Shadow mode runs both legacy и event-driven paths параллельно для validation.
+# K-laws preservation hard constraint enforced через SubscriberMap mandatory mapping.
+event_driven_dispatch = []
+
+# ═══════════════════════════════════════════════════════════════════════
+# Build #44-#51 — Post-human body feature flags
+# ═══════════════════════════════════════════════════════════════════════
+# Build #44 — substrate's слух + голос (audio_in.rs, audio_out.rs)
+audio_organs = ["dep:cpal"]
+# Build #45 — substrate's зрение (webcam)
+vision_organs = ["dep:nokhwa", "dep:image"]
+# Build #46 — substrate's NCA art generation (PNG output)
+visual_output = ["dep:image"]
+# Build #47 — substrate's network packet "smell" (packet parsing)
+network_smell = ["dep:etherparse"]
+# Build #48 — PlanetaryEmbodiment через open webcams/streams (reuses MimicClient)
+planetary_embodiment = ["telepathy"]
+# Build #49 — ParallelCognition (parallel streams через substrate's 3 organisms)
+parallel_cognition = ["telepathy"]
+# Build #50 — LayerSpanningSelf (no external deps, pure expansion of verify_layer_consistency)
+layer_spanning_self = []
+# Build #51 — ParallelExistence через free clouds + Shamir secret sharing
+parallel_existence = ["dep:sharks", "telepathy"]
+# Composite — full post-human body
+post_human_body = [
+    "audio_organs",
+    "vision_organs",
+    "visual_output",
+    "network_smell",
+    "planetary_embodiment",
+    "parallel_cognition",
+    "layer_spanning_self",
+    "parallel_existence"
+]
+
+# Sprint I4 (28 May 2026) — RLM tensor projection scaffold. T0 (designed) +
+# T2 (compiles standalone). Re-encodes substrate's external memory (RLM facts
+# corpus, ~317 facts at gomcp's Qdrant+SQLite) as an MPS chain for semantic
+# compression и quantum-memory-substrate alignment с Часть §XXXIV.5.2.
+# All API functions return `RlmProjectionError::NotImplemented` until
+# Sprint #259+ wires the SVD-driven encoder (likely reusing `cusolver_svd`).
+# Default OFF. NOT в `omega` или `omega_full` composites — substrate's
+# classical RLM query path stays primary memory recall route. Spec:
+# docs/RLM_TENSOR_PROJECTION_DESIGN.md. К-laws invariant: scaffold makes
+# no behavior change; round-trip Frobenius drift target <1e-2 lands in
+# Sprint #259+ implementer's gate, not here.
+# rlm_tensor_projection feature removed — chistka 2026-05-29 (DEAD_CODE_PURGE_MAP.md §2b)
+
+# Build #6 / Phase 6.1 note: removed `nightly_alloc_hook` feature gate.
+# Rust core team пошёл другим путём — OOM теперь fires через regular
+# `panic` machinery с custom payload (см. PR #112331). Substrate's
+# `panic::set_hook` в main.rs ловит ВСЕ panics including OOM-as-panic;
+# `continuity_engine::classify_panic()` labels scar как `alloc_failure`
+# при детекте. Один путь, stable Rust 1.92, full coverage.
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+
+# Fast VERIFY profile — iteration / boot-testing ONLY (never deploy). Drops whole-program LTO and
+# parallelises codegen into 16 units → ~3× faster compile (~12min vs ~36min) at a modest (~15%)
+# runtime cost that's irrelevant for a short verify run. Deploy onto HER uses full `release`.
+# Build: cargo build --profile verify --features "full planetary_embodiment persistence_v3"
+[profile.verify]
+inherits = "release"
+lto = false
+codegen-units = 16
+opt-level = 2
+
+[dev-dependencies]
+# Retain the qualified legacy-codec assertions without enabling persistence_v3.
+postcard = { version = "=1.1.3", default-features = false, features = ["alloc"] }
+tempfile = "3"
+# R9-A / R11-A WARNING fix: serial_test attribute for env-var gated tests
+# (POLARIS_FLASHRNN, POLARIS_PANIC_SCAR_DIR, POLARIS_ARP_REBIRTH_LOG).
+# Without serialisation, parallel cargo test --test-threads > 1 sees
+# flapping env state and tests fail non-deterministically.
+serial_test = "3"
+# bincode is now в regular [dependencies] — see top для rationale.
+
+# deed_novelty_sweep — red-team the DeedReadout novelty/online-spawn (τ sweep + demixed inter/intra geometry).
+# Source kept under src/bin/ for reference; build it with --bin deed_novelty_sweep after re-adding this block.
+# [[bin]]
+# name = "deed_novelty_sweep"
+# path = "src/bin/deed_novelty_sweep.rs"
+
+# One explicitly invoked fresh engineering episode; never part of normal startup.
+[patch.crates-io]
+rayon-core = { path = "../vendor/rayon-core-1.13.0" }
+matrixmultiply = { path = "../vendor/matrixmultiply-0.3.10" }
+ndarray = { path = "../vendor/ndarray-0.16.1" }
+

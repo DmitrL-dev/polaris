@@ -1,0 +1,2756 @@
+{
+  "action": "Move(9)",
+  "active_policy": [
+    false,
+    true,
+    false
+  ],
+  "atp_after_effect": 185.5,
+  "atp_after_native": 186.0,
+  "atp_before_native": 187.0,
+  "base_cost": 1.0,
+  "body_bytes": 60612392,
+  "body_sha256": "c5695d5866cac61b32a95d2927ae40a9b4ba16da9155c070a62264138f8aefd7",
+  "cenv_context_v1": {
+    "activation_id": "44b0f40aa0071a7747f36e53a5e9e1957469d4c0dee4c9e5475f7a8e6999bb3b",
+    "context_sha256": "dde5cbeee6a7941805efff4d386351108dd50b166648925aeaa592c067c0f359"
+  },
+  "continuation_v1": {
+    "clock": {
+      "profile": "rolling399_after400"
+    },
+    "context_sha256": "fd5205631ba3bd0c38d166d05082b030353437d55914196c70dfc449ac7582ce"
+  },
+  "cycle": 654,
+  "d_model": 1024,
+  "dead": false,
+  "deliberation": [],
+  "endpoint_after": {
+    "damaged": false,
+    "epoch": 28,
+    "generation": 103,
+    "identity": [
+      135,
+      236,
+      7,
+      72,
+      56,
+      234,
+      92,
+      41,
+      5,
+      158,
+      39,
+      51,
+      232,
+      198,
+      173,
+      15,
+      81,
+      116,
+      41,
+      0,
+      192,
+      103,
+      186,
+      183,
+      55,
+      171,
+      158,
+      139,
+      212,
+      232,
+      104,
+      205
+    ],
+    "last_operation": 684,
+    "pending": null,
+    "repairs": [
+      {
+        "created": 1,
+        "id": 6,
+        "new": 1,
+        "old": 0,
+        "paid": 2.0,
+        "stage": "Activated"
+      },
+      {
+        "created": 1,
+        "id": 19,
+        "new": 2,
+        "old": 1,
+        "paid": 2.0,
+        "stage": "Activated"
+      },
+      {
+        "created": 1,
+        "id": 24,
+        "new": 3,
+        "old": 2,
+        "paid": 2.0,
+        "stage": "Activated"
+      },
+      {
+        "created": 1,
+        "id": 29,
+        "new": 4,
+        "old": 3,
+        "paid": 2.0,
+        "stage": "Activated"
+      },
+      {
+        "created": 1,
+        "id": 34,
+        "new": 5,
+        "old": 4,
+        "paid": 2.0,
+        "stage": "Activated"
+      },
+      {
+        "created": 1,
+        "id": 42,
+        "new": 6,
+        "old": 5,
+        "paid": 2.0,
+        "stage": "Activated"
+      },
+      {
+        "created": 1,
+        "id": 51,
+        "new": 7,
+        "old": 6,
+        "paid": 2.0,
+        "stage": "Activated"
+      },
+      {
+        "created": 1,
+        "id": 60,
+        "new": 8,
+        "old": 7,
+        "paid": 2.0,
+        "stage": "Activated"
+      },
+      {
+        "created": 1,
+        "id": 69,
+        "new": 9,
+        "old": 8,
+        "paid": 2.0,
+        "stage": "Activated"
+      },
+      {
+        "created": 1,
+        "id": 78,
+        "new": 10,
+        "old": 9,
+        "paid": 2.0,
+        "stage": "Activated"
+      },
+      {
+        "created": 1,
+        "id": 87,
+        "new": 11,
+        "old": 10,
+        "paid": 2.0,
+        "stage": "Activated"
+      },
+      {
+        "created": 1,
+        "id": 96,
+        "new": 12,
+        "old": 11,
+        "paid": 2.0,
+        "stage": "Activated"
+      },
+      {
+        "created": 1,
+        "id": 105,
+        "new": 13,
+        "old": 12,
+        "paid": 2.0,
+        "stage": "Activated"
+      },
+      {
+        "created": 1,
+        "id": 114,
+        "new": 14,
+        "old": 13,
+        "paid": 2.0,
+        "stage": "Activated"
+      },
+      {
+        "created": 1,
+        "id": 123,
+        "new": 15,
+        "old": 14,
+        "paid": 2.0,
+        "stage": "Activated"
+      },
+      {
+        "created": 1,
+        "id": 133,
+        "new": 16,
+        "old": 15,
+        "paid": 2.0,
+        "stage": "Activated"
+      },
+      {
+        "created": 1,
+        "id": 142,
+        "new": 17,
+        "old": 16,
+        "paid": 2.0,
+        "stage": "Activated"
+      },
+      {
+        "created": 1,
+        "id": 151,
+        "new": 18,
+        "old": 17,
+        "paid": 2.0,
+        "stage": "Activated"
+      },
+      {
+        "created": 1,
+        "id": 160,
+        "new": 19,
+        "old": 18,
+        "paid": 2.0,
+        "stage": "Activated"
+      },
+      {
+        "created": 1,
+        "id": 169,
+        "new": 20,
+        "old": 19,
+        "paid": 2.0,
+        "stage": "Activated"
+      },
+      {
+        "created": 1,
+        "id": 178,
+        "new": 21,
+        "old": 20,
+        "paid": 2.0,
+        "stage": "Activated"
+      },
+      {
+        "created": 1,
+        "id": 187,
+        "new": 22,
+        "old": 21,
+        "paid": 2.0,
+        "stage": "Activated"
+      },
+      {
+        "created": 1,
+        "id": 196,
+        "new": 23,
+        "old": 22,
+        "paid": 2.0,
+        "stage": "Activated"
+      },
+      {
+        "created": 1,
+        "id": 205,
+        "new": 24,
+        "old": 23,
+        "paid": 2.0,
+        "stage": "Activated"
+      },
+      {
+        "created": 1,
+        "id": 214,
+        "new": 25,
+        "old": 24,
+        "paid": 2.0,
+        "stage": "Activated"
+      },
+      {
+        "created": 1,
+        "id": 223,
+        "new": 26,
+        "old": 25,
+        "paid": 2.0,
+        "stage": "Activated"
+      },
+      {
+        "created": 1,
+        "id": 232,
+        "new": 27,
+        "old": 26,
+        "paid": 2.0,
+        "stage": "Activated"
+      },
+      {
+        "created": 1,
+        "id": 237,
+        "new": 28,
+        "old": 27,
+        "paid": 2.0,
+        "stage": "Activated"
+      },
+      {
+        "created": 1,
+        "id": 242,
+        "new": 29,
+        "old": 28,
+        "paid": 2.0,
+        "stage": "Activated"
+      },
+      {
+        "created": 1,
+        "id": 247,
+        "new": 30,
+        "old": 29,
+        "paid": 2.0,
+        "stage": "Activated"
+      },
+      {
+        "created": 1,
+        "id": 252,
+        "new": 31,
+        "old": 30,
+        "paid": 2.0,
+        "stage": "Activated"
+      },
+      {
+        "created": 1,
+        "id": 271,
+        "new": 32,
+        "old": 31,
+        "paid": 2.0,
+        "stage": "Activated"
+      },
+      {
+        "created": 1,
+        "id": 278,
+        "new": 33,
+        "old": 32,
+        "paid": 2.0,
+        "stage": "Activated"
+      },
+      {
+        "created": 1,
+        "id": 283,
+        "new": 34,
+        "old": 33,
+        "paid": 2.0,
+        "stage": "Activated"
+      },
+      {
+        "created": 1,
+        "id": 288,
+        "new": 35,
+        "old": 34,
+        "paid": 2.0,
+        "stage": "Activated"
+      },
+      {
+        "created": 1,
+        "id": 293,
+        "new": 36,
+        "old": 35,
+        "paid": 2.0,
+        "stage": "Activated"
+      },
+      {
+        "created": 1,
+        "id": 301,
+        "new": 37,
+        "old": 36,
+        "paid": 2.0,
+        "stage": "Activated"
+      },
+      {
+        "created": 1,
+        "id": 310,
+        "new": 38,
+        "old": 37,
+        "paid": 2.0,
+        "stage": "Activated"
+      },
+      {
+        "created": 1,
+        "id": 319,
+        "new": 39,
+        "old": 38,
+        "paid": 2.0,
+        "stage": "Activated"
+      },
+      {
+        "created": 1,
+        "id": 328,
+        "new": 40,
+        "old": 39,
+        "paid": 2.0,
+        "stage": "Activated"
+      },
+      {
+        "created": 1,
+        "id": 334,
+        "new": 41,
+        "old": 40,
+        "paid": 2.0,
+        "stage": "Activated"
+      },
+      {
+        "created": 1,
+        "id": 339,
+        "new": 42,
+        "old": 41,
+        "paid": 2.0,
+        "stage": "Activated"
+      },
+      {
+        "created": 1,
+        "id": 348,
+        "new": 43,
+        "old": 42,
+        "paid": 2.0,
+        "stage": "Activated"
+      },
+      {
+        "created": 1,
+        "id": 353,
+        "new": 44,
+        "old": 43,
+        "paid": 2.0,
+        "stage": "Activated"
+      },
+      {
+        "created": 1,
+        "id": 358,
+        "new": 45,
+        "old": 44,
+        "paid": 2.0,
+        "stage": "Activated"
+      },
+      {
+        "created": 1,
+        "id": 363,
+        "new": 46,
+        "old": 45,
+        "paid": 2.0,
+        "stage": "Activated"
+      },
+      {
+        "created": 1,
+        "id": 368,
+        "new": 47,
+        "old": 46,
+        "paid": 2.0,
+        "stage": "Activated"
+      },
+      {
+        "created": 1,
+        "id": 373,
+        "new": 48,
+        "old": 47,
+        "paid": 2.0,
+        "stage": "Activated"
+      },
+      {
+        "created": 1,
+        "id": 378,
+        "new": 49,
+        "old": 48,
+        "paid": 2.0,
+        "stage": "Activated"
+      },
+      {
+        "created": 1,
+        "id": 383,
+        "new": 50,
+        "old": 49,
+        "paid": 2.0,
+        "stage": "Activated"
+      },
+      {
+        "created": 1,
+        "id": 388,
+        "new": 51,
+        "old": 50,
+        "paid": 2.0,
+        "stage": "Activated"
+      },
+      {
+        "created": 1,
+        "id": 394,
+        "new": 52,
+        "old": 51,
+        "paid": 2.0,
+        "stage": "Activated"
+      },
+      {
+        "created": 1,
+        "id": 399,
+        "new": 53,
+        "old": 52,
+        "paid": 2.0,
+        "stage": "Activated"
+      },
+      {
+        "created": 1,
+        "id": 408,
+        "new": 54,
+        "old": 53,
+        "paid": 2.0,
+        "stage": "Activated"
+      },
+      {
+        "created": 1,
+        "id": 414,
+        "new": 55,
+        "old": 54,
+        "paid": 2.0,
+        "stage": "Activated"
+      },
+      {
+        "created": 1,
+        "id": 419,
+        "new": 56,
+        "old": 55,
+        "paid": 2.0,
+        "stage": "Activated"
+      },
+      {
+        "created": 1,
+        "id": 424,
+        "new": 57,
+        "old": 56,
+        "paid": 2.0,
+        "stage": "Activated"
+      },
+      {
+        "created": 1,
+        "id": 429,
+        "new": 58,
+        "old": 57,
+        "paid": 2.0,
+        "stage": "Activated"
+      },
+      {
+        "created": 1,
+        "id": 434,
+        "new": 59,
+        "old": 58,
+        "paid": 2.0,
+        "stage": "Activated"
+      },
+      {
+        "created": 1,
+        "id": 439,
+        "new": 60,
+        "old": 59,
+        "paid": 2.0,
+        "stage": "Activated"
+      },
+      {
+        "created": 1,
+        "id": 462,
+        "new": 61,
+        "old": 60,
+        "paid": 2.0,
+        "stage": "Activated"
+      },
+      {
+        "created": 1,
+        "id": 467,
+        "new": 62,
+        "old": 61,
+        "paid": 2.0,
+        "stage": "Activated"
+      },
+      {
+        "created": 1,
+        "id": 472,
+        "new": 63,
+        "old": 62,
+        "paid": 2.0,
+        "stage": "Activated"
+      },
+      {
+        "created": 1,
+        "id": 477,
+        "new": 64,
+        "old": 63,
+        "paid": 2.0,
+        "stage": "Activated"
+      },
+      {
+        "created": 1,
+        "id": 483,
+        "new": 65,
+        "old": 64,
+        "paid": 2.0,
+        "stage": "Activated"
+      },
+      {
+        "created": 1,
+        "id": 488,
+        "new": 66,
+        "old": 65,
+        "paid": 2.0,
+        "stage": "Activated"
+      },
+      {
+        "created": 1,
+        "id": 493,
+        "new": 67,
+        "old": 66,
+        "paid": 2.0,
+        "stage": "Activated"
+      },
+      {
+        "created": 1,
+        "id": 498,
+        "new": 68,
+        "old": 67,
+        "paid": 2.0,
+        "stage": "Activated"
+      },
+      {
+        "created": 1,
+        "id": 504,
+        "new": 69,
+        "old": 68,
+        "paid": 2.0,
+        "stage": "Activated"
+      },
+      {
+        "created": 1,
+        "id": 509,
+        "new": 70,
+        "old": 69,
+        "paid": 2.0,
+        "stage": "Activated"
+      },
+      {
+        "created": 1,
+        "id": 514,
+        "new": 71,
+        "old": 70,
+        "paid": 2.0,
+        "stage": "Activated"
+      },
+      {
+        "created": 1,
+        "id": 519,
+        "new": 72,
+        "old": 71,
+        "paid": 2.0,
+        "stage": "Activated"
+      },
+      {
+        "created": 1,
+        "id": 524,
+        "new": 73,
+        "old": 72,
+        "paid": 2.0,
+        "stage": "Activated"
+      },
+      {
+        "created": 1,
+        "id": 530,
+        "new": 74,
+        "old": 73,
+        "paid": 2.0,
+        "stage": "Activated"
+      },
+      {
+        "created": 1,
+        "id": 535,
+        "new": 75,
+        "old": 74,
+        "paid": 2.0,
+        "stage": "Activated"
+      },
+      {
+        "created": 1,
+        "id": 540,
+        "new": 76,
+        "old": 75,
+        "paid": 2.0,
+        "stage": "Activated"
+      },
+      {
+        "created": 1,
+        "id": 545,
+        "new": 77,
+        "old": 76,
+        "paid": 2.0,
+        "stage": "Activated"
+      },
+      {
+        "created": 1,
+        "id": 551,
+        "new": 78,
+        "old": 77,
+        "paid": 2.0,
+        "stage": "Activated"
+      },
+      {
+        "created": 1,
+        "id": 556,
+        "new": 79,
+        "old": 78,
+        "paid": 2.0,
+        "stage": "Activated"
+      },
+      {
+        "created": 1,
+        "id": 561,
+        "new": 80,
+        "old": 79,
+        "paid": 2.0,
+        "stage": "Activated"
+      },
+      {
+        "created": 1,
+        "id": 566,
+        "new": 81,
+        "old": 80,
+        "paid": 2.0,
+        "stage": "Activated"
+      },
+      {
+        "created": 1,
+        "id": 572,
+        "new": 82,
+        "old": 81,
+        "paid": 2.0,
+        "stage": "Activated"
+      },
+      {
+        "created": 1,
+        "id": 577,
+        "new": 83,
+        "old": 82,
+        "paid": 2.0,
+        "stage": "Activated"
+      },
+      {
+        "created": 1,
+        "id": 582,
+        "new": 84,
+        "old": 83,
+        "paid": 2.0,
+        "stage": "Activated"
+      },
+      {
+        "created": 1,
+        "id": 587,
+        "new": 85,
+        "old": 84,
+        "paid": 2.0,
+        "stage": "Activated"
+      },
+      {
+        "created": 1,
+        "id": 592,
+        "new": 86,
+        "old": 85,
+        "paid": 2.0,
+        "stage": "Activated"
+      },
+      {
+        "created": 1,
+        "id": 598,
+        "new": 87,
+        "old": 86,
+        "paid": 2.0,
+        "stage": "Activated"
+      },
+      {
+        "created": 1,
+        "id": 603,
+        "new": 88,
+        "old": 87,
+        "paid": 2.0,
+        "stage": "Activated"
+      },
+      {
+        "created": 1,
+        "id": 608,
+        "new": 89,
+        "old": 88,
+        "paid": 2.0,
+        "stage": "Activated"
+      },
+      {
+        "created": 1,
+        "id": 613,
+        "new": 90,
+        "old": 89,
+        "paid": 2.0,
+        "stage": "Activated"
+      },
+      {
+        "created": 1,
+        "id": 619,
+        "new": 91,
+        "old": 90,
+        "paid": 2.0,
+        "stage": "Activated"
+      },
+      {
+        "created": 1,
+        "id": 624,
+        "new": 92,
+        "old": 91,
+        "paid": 2.0,
+        "stage": "Activated"
+      },
+      {
+        "created": 1,
+        "id": 629,
+        "new": 93,
+        "old": 92,
+        "paid": 2.0,
+        "stage": "Activated"
+      },
+      {
+        "created": 1,
+        "id": 634,
+        "new": 94,
+        "old": 93,
+        "paid": 2.0,
+        "stage": "Activated"
+      },
+      {
+        "created": 1,
+        "id": 639,
+        "new": 95,
+        "old": 94,
+        "paid": 2.0,
+        "stage": "Activated"
+      },
+      {
+        "created": 1,
+        "id": 645,
+        "new": 96,
+        "old": 95,
+        "paid": 2.0,
+        "stage": "Activated"
+      },
+      {
+        "created": 1,
+        "id": 650,
+        "new": 97,
+        "old": 96,
+        "paid": 2.0,
+        "stage": "Activated"
+      },
+      {
+        "created": 1,
+        "id": 655,
+        "new": 98,
+        "old": 97,
+        "paid": 2.0,
+        "stage": "Activated"
+      },
+      {
+        "created": 1,
+        "id": 660,
+        "new": 99,
+        "old": 98,
+        "paid": 2.0,
+        "stage": "Activated"
+      },
+      {
+        "created": 1,
+        "id": 666,
+        "new": 100,
+        "old": 99,
+        "paid": 2.0,
+        "stage": "Activated"
+      },
+      {
+        "created": 1,
+        "id": 671,
+        "new": 101,
+        "old": 100,
+        "paid": 2.0,
+        "stage": "Activated"
+      },
+      {
+        "created": 1,
+        "id": 676,
+        "new": 102,
+        "old": 101,
+        "paid": 2.0,
+        "stage": "Activated"
+      },
+      {
+        "created": 1,
+        "id": 681,
+        "new": 103,
+        "old": 102,
+        "paid": 2.0,
+        "stage": "Activated"
+      }
+    ],
+    "requests": 415,
+    "uses": 3
+  },
+  "environment_v1": {
+    "activation_id": "44b0f40aa0071a7747f36e53a5e9e1957469d4c0dee4c9e5475f7a8e6999bb3b",
+    "after_sha256": "b3a7a446d722c2b15a631a4de6e8767b05aaf2feff6a8dc3deaf67524ddbcef8",
+    "after_tox": [
+      false,
+      true
+    ],
+    "before_sha256": "72ab8f58997e55bc5c51f989667646cb4427e48d303610d594c02e911cfc5cfa",
+    "before_tox": [
+      false,
+      true
+    ],
+    "cycle": 654,
+    "draw_bits": 4605524855111628282,
+    "draw_index": 217,
+    "schema": "polaris-cenv1-environment-transition-v1",
+    "swapped": false
+  },
+  "epoch": 28,
+  "execution_v1": {
+    "endpoint_after": {
+      "damaged": false,
+      "epoch": 28,
+      "generation": 103,
+      "identity": [
+        135,
+        236,
+        7,
+        72,
+        56,
+        234,
+        92,
+        41,
+        5,
+        158,
+        39,
+        51,
+        232,
+        198,
+        173,
+        15,
+        81,
+        116,
+        41,
+        0,
+        192,
+        103,
+        186,
+        183,
+        55,
+        171,
+        158,
+        139,
+        212,
+        232,
+        104,
+        205
+      ],
+      "last_operation": 684,
+      "pending": null,
+      "repairs": [
+        {
+          "created": 1,
+          "id": 6,
+          "new": 1,
+          "old": 0,
+          "paid": 2.0,
+          "stage": "Activated"
+        },
+        {
+          "created": 1,
+          "id": 19,
+          "new": 2,
+          "old": 1,
+          "paid": 2.0,
+          "stage": "Activated"
+        },
+        {
+          "created": 1,
+          "id": 24,
+          "new": 3,
+          "old": 2,
+          "paid": 2.0,
+          "stage": "Activated"
+        },
+        {
+          "created": 1,
+          "id": 29,
+          "new": 4,
+          "old": 3,
+          "paid": 2.0,
+          "stage": "Activated"
+        },
+        {
+          "created": 1,
+          "id": 34,
+          "new": 5,
+          "old": 4,
+          "paid": 2.0,
+          "stage": "Activated"
+        },
+        {
+          "created": 1,
+          "id": 42,
+          "new": 6,
+          "old": 5,
+          "paid": 2.0,
+          "stage": "Activated"
+        },
+        {
+          "created": 1,
+          "id": 51,
+          "new": 7,
+          "old": 6,
+          "paid": 2.0,
+          "stage": "Activated"
+        },
+        {
+          "created": 1,
+          "id": 60,
+          "new": 8,
+          "old": 7,
+          "paid": 2.0,
+          "stage": "Activated"
+        },
+        {
+          "created": 1,
+          "id": 69,
+          "new": 9,
+          "old": 8,
+          "paid": 2.0,
+          "stage": "Activated"
+        },
+        {
+          "created": 1,
+          "id": 78,
+          "new": 10,
+          "old": 9,
+          "paid": 2.0,
+          "stage": "Activated"
+        },
+        {
+          "created": 1,
+          "id": 87,
+          "new": 11,
+          "old": 10,
+          "paid": 2.0,
+          "stage": "Activated"
+        },
+        {
+          "created": 1,
+          "id": 96,
+          "new": 12,
+          "old": 11,
+          "paid": 2.0,
+          "stage": "Activated"
+        },
+        {
+          "created": 1,
+          "id": 105,
+          "new": 13,
+          "old": 12,
+          "paid": 2.0,
+          "stage": "Activated"
+        },
+        {
+          "created": 1,
+          "id": 114,
+          "new": 14,
+          "old": 13,
+          "paid": 2.0,
+          "stage": "Activated"
+        },
+        {
+          "created": 1,
+          "id": 123,
+          "new": 15,
+          "old": 14,
+          "paid": 2.0,
+          "stage": "Activated"
+        },
+        {
+          "created": 1,
+          "id": 133,
+          "new": 16,
+          "old": 15,
+          "paid": 2.0,
+          "stage": "Activated"
+        },
+        {
+          "created": 1,
+          "id": 142,
+          "new": 17,
+          "old": 16,
+          "paid": 2.0,
+          "stage": "Activated"
+        },
+        {
+          "created": 1,
+          "id": 151,
+          "new": 18,
+          "old": 17,
+          "paid": 2.0,
+          "stage": "Activated"
+        },
+        {
+          "created": 1,
+          "id": 160,
+          "new": 19,
+          "old": 18,
+          "paid": 2.0,
+          "stage": "Activated"
+        },
+        {
+          "created": 1,
+          "id": 169,
+          "new": 20,
+          "old": 19,
+          "paid": 2.0,
+          "stage": "Activated"
+        },
+        {
+          "created": 1,
+          "id": 178,
+          "new": 21,
+          "old": 20,
+          "paid": 2.0,
+          "stage": "Activated"
+        },
+        {
+          "created": 1,
+          "id": 187,
+          "new": 22,
+          "old": 21,
+          "paid": 2.0,
+          "stage": "Activated"
+        },
+        {
+          "created": 1,
+          "id": 196,
+          "new": 23,
+          "old": 22,
+          "paid": 2.0,
+          "stage": "Activated"
+        },
+        {
+          "created": 1,
+          "id": 205,
+          "new": 24,
+          "old": 23,
+          "paid": 2.0,
+          "stage": "Activated"
+        },
+        {
+          "created": 1,
+          "id": 214,
+          "new": 25,
+          "old": 24,
+          "paid": 2.0,
+          "stage": "Activated"
+        },
+        {
+          "created": 1,
+          "id": 223,
+          "new": 26,
+          "old": 25,
+          "paid": 2.0,
+          "stage": "Activated"
+        },
+        {
+          "created": 1,
+          "id": 232,
+          "new": 27,
+          "old": 26,
+          "paid": 2.0,
+          "stage": "Activated"
+        },
+        {
+          "created": 1,
+          "id": 237,
+          "new": 28,
+          "old": 27,
+          "paid": 2.0,
+          "stage": "Activated"
+        },
+        {
+          "created": 1,
+          "id": 242,
+          "new": 29,
+          "old": 28,
+          "paid": 2.0,
+          "stage": "Activated"
+        },
+        {
+          "created": 1,
+          "id": 247,
+          "new": 30,
+          "old": 29,
+          "paid": 2.0,
+          "stage": "Activated"
+        },
+        {
+          "created": 1,
+          "id": 252,
+          "new": 31,
+          "old": 30,
+          "paid": 2.0,
+          "stage": "Activated"
+        },
+        {
+          "created": 1,
+          "id": 271,
+          "new": 32,
+          "old": 31,
+          "paid": 2.0,
+          "stage": "Activated"
+        },
+        {
+          "created": 1,
+          "id": 278,
+          "new": 33,
+          "old": 32,
+          "paid": 2.0,
+          "stage": "Activated"
+        },
+        {
+          "created": 1,
+          "id": 283,
+          "new": 34,
+          "old": 33,
+          "paid": 2.0,
+          "stage": "Activated"
+        },
+        {
+          "created": 1,
+          "id": 288,
+          "new": 35,
+          "old": 34,
+          "paid": 2.0,
+          "stage": "Activated"
+        },
+        {
+          "created": 1,
+          "id": 293,
+          "new": 36,
+          "old": 35,
+          "paid": 2.0,
+          "stage": "Activated"
+        },
+        {
+          "created": 1,
+          "id": 301,
+          "new": 37,
+          "old": 36,
+          "paid": 2.0,
+          "stage": "Activated"
+        },
+        {
+          "created": 1,
+          "id": 310,
+          "new": 38,
+          "old": 37,
+          "paid": 2.0,
+          "stage": "Activated"
+        },
+        {
+          "created": 1,
+          "id": 319,
+          "new": 39,
+          "old": 38,
+          "paid": 2.0,
+          "stage": "Activated"
+        },
+        {
+          "created": 1,
+          "id": 328,
+          "new": 40,
+          "old": 39,
+          "paid": 2.0,
+          "stage": "Activated"
+        },
+        {
+          "created": 1,
+          "id": 334,
+          "new": 41,
+          "old": 40,
+          "paid": 2.0,
+          "stage": "Activated"
+        },
+        {
+          "created": 1,
+          "id": 339,
+          "new": 42,
+          "old": 41,
+          "paid": 2.0,
+          "stage": "Activated"
+        },
+        {
+          "created": 1,
+          "id": 348,
+          "new": 43,
+          "old": 42,
+          "paid": 2.0,
+          "stage": "Activated"
+        },
+        {
+          "created": 1,
+          "id": 353,
+          "new": 44,
+          "old": 43,
+          "paid": 2.0,
+          "stage": "Activated"
+        },
+        {
+          "created": 1,
+          "id": 358,
+          "new": 45,
+          "old": 44,
+          "paid": 2.0,
+          "stage": "Activated"
+        },
+        {
+          "created": 1,
+          "id": 363,
+          "new": 46,
+          "old": 45,
+          "paid": 2.0,
+          "stage": "Activated"
+        },
+        {
+          "created": 1,
+          "id": 368,
+          "new": 47,
+          "old": 46,
+          "paid": 2.0,
+          "stage": "Activated"
+        },
+        {
+          "created": 1,
+          "id": 373,
+          "new": 48,
+          "old": 47,
+          "paid": 2.0,
+          "stage": "Activated"
+        },
+        {
+          "created": 1,
+          "id": 378,
+          "new": 49,
+          "old": 48,
+          "paid": 2.0,
+          "stage": "Activated"
+        },
+        {
+          "created": 1,
+          "id": 383,
+          "new": 50,
+          "old": 49,
+          "paid": 2.0,
+          "stage": "Activated"
+        },
+        {
+          "created": 1,
+          "id": 388,
+          "new": 51,
+          "old": 50,
+          "paid": 2.0,
+          "stage": "Activated"
+        },
+        {
+          "created": 1,
+          "id": 394,
+          "new": 52,
+          "old": 51,
+          "paid": 2.0,
+          "stage": "Activated"
+        },
+        {
+          "created": 1,
+          "id": 399,
+          "new": 53,
+          "old": 52,
+          "paid": 2.0,
+          "stage": "Activated"
+        },
+        {
+          "created": 1,
+          "id": 408,
+          "new": 54,
+          "old": 53,
+          "paid": 2.0,
+          "stage": "Activated"
+        },
+        {
+          "created": 1,
+          "id": 414,
+          "new": 55,
+          "old": 54,
+          "paid": 2.0,
+          "stage": "Activated"
+        },
+        {
+          "created": 1,
+          "id": 419,
+          "new": 56,
+          "old": 55,
+          "paid": 2.0,
+          "stage": "Activated"
+        },
+        {
+          "created": 1,
+          "id": 424,
+          "new": 57,
+          "old": 56,
+          "paid": 2.0,
+          "stage": "Activated"
+        },
+        {
+          "created": 1,
+          "id": 429,
+          "new": 58,
+          "old": 57,
+          "paid": 2.0,
+          "stage": "Activated"
+        },
+        {
+          "created": 1,
+          "id": 434,
+          "new": 59,
+          "old": 58,
+          "paid": 2.0,
+          "stage": "Activated"
+        },
+        {
+          "created": 1,
+          "id": 439,
+          "new": 60,
+          "old": 59,
+          "paid": 2.0,
+          "stage": "Activated"
+        },
+        {
+          "created": 1,
+          "id": 462,
+          "new": 61,
+          "old": 60,
+          "paid": 2.0,
+          "stage": "Activated"
+        },
+        {
+          "created": 1,
+          "id": 467,
+          "new": 62,
+          "old": 61,
+          "paid": 2.0,
+          "stage": "Activated"
+        },
+        {
+          "created": 1,
+          "id": 472,
+          "new": 63,
+          "old": 62,
+          "paid": 2.0,
+          "stage": "Activated"
+        },
+        {
+          "created": 1,
+          "id": 477,
+          "new": 64,
+          "old": 63,
+          "paid": 2.0,
+          "stage": "Activated"
+        },
+        {
+          "created": 1,
+          "id": 483,
+          "new": 65,
+          "old": 64,
+          "paid": 2.0,
+          "stage": "Activated"
+        },
+        {
+          "created": 1,
+          "id": 488,
+          "new": 66,
+          "old": 65,
+          "paid": 2.0,
+          "stage": "Activated"
+        },
+        {
+          "created": 1,
+          "id": 493,
+          "new": 67,
+          "old": 66,
+          "paid": 2.0,
+          "stage": "Activated"
+        },
+        {
+          "created": 1,
+          "id": 498,
+          "new": 68,
+          "old": 67,
+          "paid": 2.0,
+          "stage": "Activated"
+        },
+        {
+          "created": 1,
+          "id": 504,
+          "new": 69,
+          "old": 68,
+          "paid": 2.0,
+          "stage": "Activated"
+        },
+        {
+          "created": 1,
+          "id": 509,
+          "new": 70,
+          "old": 69,
+          "paid": 2.0,
+          "stage": "Activated"
+        },
+        {
+          "created": 1,
+          "id": 514,
+          "new": 71,
+          "old": 70,
+          "paid": 2.0,
+          "stage": "Activated"
+        },
+        {
+          "created": 1,
+          "id": 519,
+          "new": 72,
+          "old": 71,
+          "paid": 2.0,
+          "stage": "Activated"
+        },
+        {
+          "created": 1,
+          "id": 524,
+          "new": 73,
+          "old": 72,
+          "paid": 2.0,
+          "stage": "Activated"
+        },
+        {
+          "created": 1,
+          "id": 530,
+          "new": 74,
+          "old": 73,
+          "paid": 2.0,
+          "stage": "Activated"
+        },
+        {
+          "created": 1,
+          "id": 535,
+          "new": 75,
+          "old": 74,
+          "paid": 2.0,
+          "stage": "Activated"
+        },
+        {
+          "created": 1,
+          "id": 540,
+          "new": 76,
+          "old": 75,
+          "paid": 2.0,
+          "stage": "Activated"
+        },
+        {
+          "created": 1,
+          "id": 545,
+          "new": 77,
+          "old": 76,
+          "paid": 2.0,
+          "stage": "Activated"
+        },
+        {
+          "created": 1,
+          "id": 551,
+          "new": 78,
+          "old": 77,
+          "paid": 2.0,
+          "stage": "Activated"
+        },
+        {
+          "created": 1,
+          "id": 556,
+          "new": 79,
+          "old": 78,
+          "paid": 2.0,
+          "stage": "Activated"
+        },
+        {
+          "created": 1,
+          "id": 561,
+          "new": 80,
+          "old": 79,
+          "paid": 2.0,
+          "stage": "Activated"
+        },
+        {
+          "created": 1,
+          "id": 566,
+          "new": 81,
+          "old": 80,
+          "paid": 2.0,
+          "stage": "Activated"
+        },
+        {
+          "created": 1,
+          "id": 572,
+          "new": 82,
+          "old": 81,
+          "paid": 2.0,
+          "stage": "Activated"
+        },
+        {
+          "created": 1,
+          "id": 577,
+          "new": 83,
+          "old": 82,
+          "paid": 2.0,
+          "stage": "Activated"
+        },
+        {
+          "created": 1,
+          "id": 582,
+          "new": 84,
+          "old": 83,
+          "paid": 2.0,
+          "stage": "Activated"
+        },
+        {
+          "created": 1,
+          "id": 587,
+          "new": 85,
+          "old": 84,
+          "paid": 2.0,
+          "stage": "Activated"
+        },
+        {
+          "created": 1,
+          "id": 592,
+          "new": 86,
+          "old": 85,
+          "paid": 2.0,
+          "stage": "Activated"
+        },
+        {
+          "created": 1,
+          "id": 598,
+          "new": 87,
+          "old": 86,
+          "paid": 2.0,
+          "stage": "Activated"
+        },
+        {
+          "created": 1,
+          "id": 603,
+          "new": 88,
+          "old": 87,
+          "paid": 2.0,
+          "stage": "Activated"
+        },
+        {
+          "created": 1,
+          "id": 608,
+          "new": 89,
+          "old": 88,
+          "paid": 2.0,
+          "stage": "Activated"
+        },
+        {
+          "created": 1,
+          "id": 613,
+          "new": 90,
+          "old": 89,
+          "paid": 2.0,
+          "stage": "Activated"
+        },
+        {
+          "created": 1,
+          "id": 619,
+          "new": 91,
+          "old": 90,
+          "paid": 2.0,
+          "stage": "Activated"
+        },
+        {
+          "created": 1,
+          "id": 624,
+          "new": 92,
+          "old": 91,
+          "paid": 2.0,
+          "stage": "Activated"
+        },
+        {
+          "created": 1,
+          "id": 629,
+          "new": 93,
+          "old": 92,
+          "paid": 2.0,
+          "stage": "Activated"
+        },
+        {
+          "created": 1,
+          "id": 634,
+          "new": 94,
+          "old": 93,
+          "paid": 2.0,
+          "stage": "Activated"
+        },
+        {
+          "created": 1,
+          "id": 639,
+          "new": 95,
+          "old": 94,
+          "paid": 2.0,
+          "stage": "Activated"
+        },
+        {
+          "created": 1,
+          "id": 645,
+          "new": 96,
+          "old": 95,
+          "paid": 2.0,
+          "stage": "Activated"
+        },
+        {
+          "created": 1,
+          "id": 650,
+          "new": 97,
+          "old": 96,
+          "paid": 2.0,
+          "stage": "Activated"
+        },
+        {
+          "created": 1,
+          "id": 655,
+          "new": 98,
+          "old": 97,
+          "paid": 2.0,
+          "stage": "Activated"
+        },
+        {
+          "created": 1,
+          "id": 660,
+          "new": 99,
+          "old": 98,
+          "paid": 2.0,
+          "stage": "Activated"
+        },
+        {
+          "created": 1,
+          "id": 666,
+          "new": 100,
+          "old": 99,
+          "paid": 2.0,
+          "stage": "Activated"
+        },
+        {
+          "created": 1,
+          "id": 671,
+          "new": 101,
+          "old": 100,
+          "paid": 2.0,
+          "stage": "Activated"
+        },
+        {
+          "created": 1,
+          "id": 676,
+          "new": 102,
+          "old": 101,
+          "paid": 2.0,
+          "stage": "Activated"
+        },
+        {
+          "created": 1,
+          "id": 681,
+          "new": 103,
+          "old": 102,
+          "paid": 2.0,
+          "stage": "Activated"
+        }
+      ],
+      "requests": 415,
+      "uses": 3
+    },
+    "endpoint_before": {
+      "damaged": false,
+      "epoch": 28,
+      "generation": 103,
+      "identity": [
+        135,
+        236,
+        7,
+        72,
+        56,
+        234,
+        92,
+        41,
+        5,
+        158,
+        39,
+        51,
+        232,
+        198,
+        173,
+        15,
+        81,
+        116,
+        41,
+        0,
+        192,
+        103,
+        186,
+        183,
+        55,
+        171,
+        158,
+        139,
+        212,
+        232,
+        104,
+        205
+      ],
+      "last_operation": 683,
+      "pending": null,
+      "repairs": [
+        {
+          "created": 1,
+          "id": 6,
+          "new": 1,
+          "old": 0,
+          "paid": 2.0,
+          "stage": "Activated"
+        },
+        {
+          "created": 1,
+          "id": 19,
+          "new": 2,
+          "old": 1,
+          "paid": 2.0,
+          "stage": "Activated"
+        },
+        {
+          "created": 1,
+          "id": 24,
+          "new": 3,
+          "old": 2,
+          "paid": 2.0,
+          "stage": "Activated"
+        },
+        {
+          "created": 1,
+          "id": 29,
+          "new": 4,
+          "old": 3,
+          "paid": 2.0,
+          "stage": "Activated"
+        },
+        {
+          "created": 1,
+          "id": 34,
+          "new": 5,
+          "old": 4,
+          "paid": 2.0,
+          "stage": "Activated"
+        },
+        {
+          "created": 1,
+          "id": 42,
+          "new": 6,
+          "old": 5,
+          "paid": 2.0,
+          "stage": "Activated"
+        },
+        {
+          "created": 1,
+          "id": 51,
+          "new": 7,
+          "old": 6,
+          "paid": 2.0,
+          "stage": "Activated"
+        },
+        {
+          "created": 1,
+          "id": 60,
+          "new": 8,
+          "old": 7,
+          "paid": 2.0,
+          "stage": "Activated"
+        },
+        {
+          "created": 1,
+          "id": 69,
+          "new": 9,
+          "old": 8,
+          "paid": 2.0,
+          "stage": "Activated"
+        },
+        {
+          "created": 1,
+          "id": 78,
+          "new": 10,
+          "old": 9,
+          "paid": 2.0,
+          "stage": "Activated"
+        },
+        {
+          "created": 1,
+          "id": 87,
+          "new": 11,
+          "old": 10,
+          "paid": 2.0,
+          "stage": "Activated"
+        },
+        {
+          "created": 1,
+          "id": 96,
+          "new": 12,
+          "old": 11,
+          "paid": 2.0,
+          "stage": "Activated"
+        },
+        {
+          "created": 1,
+          "id": 105,
+          "new": 13,
+          "old": 12,
+          "paid": 2.0,
+          "stage": "Activated"
+        },
+        {
+          "created": 1,
+          "id": 114,
+          "new": 14,
+          "old": 13,
+          "paid": 2.0,
+          "stage": "Activated"
+        },
+        {
+          "created": 1,
+          "id": 123,
+          "new": 15,
+          "old": 14,
+          "paid": 2.0,
+          "stage": "Activated"
+        },
+        {
+          "created": 1,
+          "id": 133,
+          "new": 16,
+          "old": 15,
+          "paid": 2.0,
+          "stage": "Activated"
+        },
+        {
+          "created": 1,
+          "id": 142,
+          "new": 17,
+          "old": 16,
+          "paid": 2.0,
+          "stage": "Activated"
+        },
+        {
+          "created": 1,
+          "id": 151,
+          "new": 18,
+          "old": 17,
+          "paid": 2.0,
+          "stage": "Activated"
+        },
+        {
+          "created": 1,
+          "id": 160,
+          "new": 19,
+          "old": 18,
+          "paid": 2.0,
+          "stage": "Activated"
+        },
+        {
+          "created": 1,
+          "id": 169,
+          "new": 20,
+          "old": 19,
+          "paid": 2.0,
+          "stage": "Activated"
+        },
+        {
+          "created": 1,
+          "id": 178,
+          "new": 21,
+          "old": 20,
+          "paid": 2.0,
+          "stage": "Activated"
+        },
+        {
+          "created": 1,
+          "id": 187,
+          "new": 22,
+          "old": 21,
+          "paid": 2.0,
+          "stage": "Activated"
+        },
+        {
+          "created": 1,
+          "id": 196,
+          "new": 23,
+          "old": 22,
+          "paid": 2.0,
+          "stage": "Activated"
+        },
+        {
+          "created": 1,
+          "id": 205,
+          "new": 24,
+          "old": 23,
+          "paid": 2.0,
+          "stage": "Activated"
+        },
+        {
+          "created": 1,
+          "id": 214,
+          "new": 25,
+          "old": 24,
+          "paid": 2.0,
+          "stage": "Activated"
+        },
+        {
+          "created": 1,
+          "id": 223,
+          "new": 26,
+          "old": 25,
+          "paid": 2.0,
+          "stage": "Activated"
+        },
+        {
+          "created": 1,
+          "id": 232,
+          "new": 27,
+          "old": 26,
+          "paid": 2.0,
+          "stage": "Activated"
+        },
+        {
+          "created": 1,
+          "id": 237,
+          "new": 28,
+          "old": 27,
+          "paid": 2.0,
+          "stage": "Activated"
+        },
+        {
+          "created": 1,
+          "id": 242,
+          "new": 29,
+          "old": 28,
+          "paid": 2.0,
+          "stage": "Activated"
+        },
+        {
+          "created": 1,
+          "id": 247,
+          "new": 30,
+          "old": 29,
+          "paid": 2.0,
+          "stage": "Activated"
+        },
+        {
+          "created": 1,
+          "id": 252,
+          "new": 31,
+          "old": 30,
+          "paid": 2.0,
+          "stage": "Activated"
+        },
+        {
+          "created": 1,
+          "id": 271,
+          "new": 32,
+          "old": 31,
+          "paid": 2.0,
+          "stage": "Activated"
+        },
+        {
+          "created": 1,
+          "id": 278,
+          "new": 33,
+          "old": 32,
+          "paid": 2.0,
+          "stage": "Activated"
+        },
+        {
+          "created": 1,
+          "id": 283,
+          "new": 34,
+          "old": 33,
+          "paid": 2.0,
+          "stage": "Activated"
+        },
+        {
+          "created": 1,
+          "id": 288,
+          "new": 35,
+          "old": 34,
+          "paid": 2.0,
+          "stage": "Activated"
+        },
+        {
+          "created": 1,
+          "id": 293,
+          "new": 36,
+          "old": 35,
+          "paid": 2.0,
+          "stage": "Activated"
+        },
+        {
+          "created": 1,
+          "id": 301,
+          "new": 37,
+          "old": 36,
+          "paid": 2.0,
+          "stage": "Activated"
+        },
+        {
+          "created": 1,
+          "id": 310,
+          "new": 38,
+          "old": 37,
+          "paid": 2.0,
+          "stage": "Activated"
+        },
+        {
+          "created": 1,
+          "id": 319,
+          "new": 39,
+          "old": 38,
+          "paid": 2.0,
+          "stage": "Activated"
+        },
+        {
+          "created": 1,
+          "id": 328,
+          "new": 40,
+          "old": 39,
+          "paid": 2.0,
+          "stage": "Activated"
+        },
+        {
+          "created": 1,
+          "id": 334,
+          "new": 41,
+          "old": 40,
+          "paid": 2.0,
+          "stage": "Activated"
+        },
+        {
+          "created": 1,
+          "id": 339,
+          "new": 42,
+          "old": 41,
+          "paid": 2.0,
+          "stage": "Activated"
+        },
+        {
+          "created": 1,
+          "id": 348,
+          "new": 43,
+          "old": 42,
+          "paid": 2.0,
+          "stage": "Activated"
+        },
+        {
+          "created": 1,
+          "id": 353,
+          "new": 44,
+          "old": 43,
+          "paid": 2.0,
+          "stage": "Activated"
+        },
+        {
+          "created": 1,
+          "id": 358,
+          "new": 45,
+          "old": 44,
+          "paid": 2.0,
+          "stage": "Activated"
+        },
+        {
+          "created": 1,
+          "id": 363,
+          "new": 46,
+          "old": 45,
+          "paid": 2.0,
+          "stage": "Activated"
+        },
+        {
+          "created": 1,
+          "id": 368,
+          "new": 47,
+          "old": 46,
+          "paid": 2.0,
+          "stage": "Activated"
+        },
+        {
+          "created": 1,
+          "id": 373,
+          "new": 48,
+          "old": 47,
+          "paid": 2.0,
+          "stage": "Activated"
+        },
+        {
+          "created": 1,
+          "id": 378,
+          "new": 49,
+          "old": 48,
+          "paid": 2.0,
+          "stage": "Activated"
+        },
+        {
+          "created": 1,
+          "id": 383,
+          "new": 50,
+          "old": 49,
+          "paid": 2.0,
+          "stage": "Activated"
+        },
+        {
+          "created": 1,
+          "id": 388,
+          "new": 51,
+          "old": 50,
+          "paid": 2.0,
+          "stage": "Activated"
+        },
+        {
+          "created": 1,
+          "id": 394,
+          "new": 52,
+          "old": 51,
+          "paid": 2.0,
+          "stage": "Activated"
+        },
+        {
+          "created": 1,
+          "id": 399,
+          "new": 53,
+          "old": 52,
+          "paid": 2.0,
+          "stage": "Activated"
+        },
+        {
+          "created": 1,
+          "id": 408,
+          "new": 54,
+          "old": 53,
+          "paid": 2.0,
+          "stage": "Activated"
+        },
+        {
+          "created": 1,
+          "id": 414,
+          "new": 55,
+          "old": 54,
+          "paid": 2.0,
+          "stage": "Activated"
+        },
+        {
+          "created": 1,
+          "id": 419,
+          "new": 56,
+          "old": 55,
+          "paid": 2.0,
+          "stage": "Activated"
+        },
+        {
+          "created": 1,
+          "id": 424,
+          "new": 57,
+          "old": 56,
+          "paid": 2.0,
+          "stage": "Activated"
+        },
+        {
+          "created": 1,
+          "id": 429,
+          "new": 58,
+          "old": 57,
+          "paid": 2.0,
+          "stage": "Activated"
+        },
+        {
+          "created": 1,
+          "id": 434,
+          "new": 59,
+          "old": 58,
+          "paid": 2.0,
+          "stage": "Activated"
+        },
+        {
+          "created": 1,
+          "id": 439,
+          "new": 60,
+          "old": 59,
+          "paid": 2.0,
+          "stage": "Activated"
+        },
+        {
+          "created": 1,
+          "id": 462,
+          "new": 61,
+          "old": 60,
+          "paid": 2.0,
+          "stage": "Activated"
+        },
+        {
+          "created": 1,
+          "id": 467,
+          "new": 62,
+          "old": 61,
+          "paid": 2.0,
+          "stage": "Activated"
+        },
+        {
+          "created": 1,
+          "id": 472,
+          "new": 63,
+          "old": 62,
+          "paid": 2.0,
+          "stage": "Activated"
+        },
+        {
+          "created": 1,
+          "id": 477,
+          "new": 64,
+          "old": 63,
+          "paid": 2.0,
+          "stage": "Activated"
+        },
+        {
+          "created": 1,
+          "id": 483,
+          "new": 65,
+          "old": 64,
+          "paid": 2.0,
+          "stage": "Activated"
+        },
+        {
+          "created": 1,
+          "id": 488,
+          "new": 66,
+          "old": 65,
+          "paid": 2.0,
+          "stage": "Activated"
+        },
+        {
+          "created": 1,
+          "id": 493,
+          "new": 67,
+          "old": 66,
+          "paid": 2.0,
+          "stage": "Activated"
+        },
+        {
+          "created": 1,
+          "id": 498,
+          "new": 68,
+          "old": 67,
+          "paid": 2.0,
+          "stage": "Activated"
+        },
+        {
+          "created": 1,
+          "id": 504,
+          "new": 69,
+          "old": 68,
+          "paid": 2.0,
+          "stage": "Activated"
+        },
+        {
+          "created": 1,
+          "id": 509,
+          "new": 70,
+          "old": 69,
+          "paid": 2.0,
+          "stage": "Activated"
+        },
+        {
+          "created": 1,
+          "id": 514,
+          "new": 71,
+          "old": 70,
+          "paid": 2.0,
+          "stage": "Activated"
+        },
+        {
+          "created": 1,
+          "id": 519,
+          "new": 72,
+          "old": 71,
+          "paid": 2.0,
+          "stage": "Activated"
+        },
+        {
+          "created": 1,
+          "id": 524,
+          "new": 73,
+          "old": 72,
+          "paid": 2.0,
+          "stage": "Activated"
+        },
+        {
+          "created": 1,
+          "id": 530,
+          "new": 74,
+          "old": 73,
+          "paid": 2.0,
+          "stage": "Activated"
+        },
+        {
+          "created": 1,
+          "id": 535,
+          "new": 75,
+          "old": 74,
+          "paid": 2.0,
+          "stage": "Activated"
+        },
+        {
+          "created": 1,
+          "id": 540,
+          "new": 76,
+          "old": 75,
+          "paid": 2.0,
+          "stage": "Activated"
+        },
+        {
+          "created": 1,
+          "id": 545,
+          "new": 77,
+          "old": 76,
+          "paid": 2.0,
+          "stage": "Activated"
+        },
+        {
+          "created": 1,
+          "id": 551,
+          "new": 78,
+          "old": 77,
+          "paid": 2.0,
+          "stage": "Activated"
+        },
+        {
+          "created": 1,
+          "id": 556,
+          "new": 79,
+          "old": 78,
+          "paid": 2.0,
+          "stage": "Activated"
+        },
+        {
+          "created": 1,
+          "id": 561,
+          "new": 80,
+          "old": 79,
+          "paid": 2.0,
+          "stage": "Activated"
+        },
+        {
+          "created": 1,
+          "id": 566,
+          "new": 81,
+          "old": 80,
+          "paid": 2.0,
+          "stage": "Activated"
+        },
+        {
+          "created": 1,
+          "id": 572,
+          "new": 82,
+          "old": 81,
+          "paid": 2.0,
+          "stage": "Activated"
+        },
+        {
+          "created": 1,
+          "id": 577,
+          "new": 83,
+          "old": 82,
+          "paid": 2.0,
+          "stage": "Activated"
+        },
+        {
+          "created": 1,
+          "id": 582,
+          "new": 84,
+          "old": 83,
+          "paid": 2.0,
+          "stage": "Activated"
+        },
+        {
+          "created": 1,
+          "id": 587,
+          "new": 85,
+          "old": 84,
+          "paid": 2.0,
+          "stage": "Activated"
+        },
+        {
+          "created": 1,
+          "id": 592,
+          "new": 86,
+          "old": 85,
+          "paid": 2.0,
+          "stage": "Activated"
+        },
+        {
+          "created": 1,
+          "id": 598,
+          "new": 87,
+          "old": 86,
+          "paid": 2.0,
+          "stage": "Activated"
+        },
+        {
+          "created": 1,
+          "id": 603,
+          "new": 88,
+          "old": 87,
+          "paid": 2.0,
+          "stage": "Activated"
+        },
+        {
+          "created": 1,
+          "id": 608,
+          "new": 89,
+          "old": 88,
+          "paid": 2.0,
+          "stage": "Activated"
+        },
+        {
+          "created": 1,
+          "id": 613,
+          "new": 90,
+          "old": 89,
+          "paid": 2.0,
+          "stage": "Activated"
+        },
+        {
+          "created": 1,
+          "id": 619,
+          "new": 91,
+          "old": 90,
+          "paid": 2.0,
+          "stage": "Activated"
+        },
+        {
+          "created": 1,
+          "id": 624,
+          "new": 92,
+          "old": 91,
+          "paid": 2.0,
+          "stage": "Activated"
+        },
+        {
+          "created": 1,
+          "id": 629,
+          "new": 93,
+          "old": 92,
+          "paid": 2.0,
+          "stage": "Activated"
+        },
+        {
+          "created": 1,
+          "id": 634,
+          "new": 94,
+          "old": 93,
+          "paid": 2.0,
+          "stage": "Activated"
+        },
+        {
+          "created": 1,
+          "id": 639,
+          "new": 95,
+          "old": 94,
+          "paid": 2.0,
+          "stage": "Activated"
+        },
+        {
+          "created": 1,
+          "id": 645,
+          "new": 96,
+          "old": 95,
+          "paid": 2.0,
+          "stage": "Activated"
+        },
+        {
+          "created": 1,
+          "id": 650,
+          "new": 97,
+          "old": 96,
+          "paid": 2.0,
+          "stage": "Activated"
+        },
+        {
+          "created": 1,
+          "id": 655,
+          "new": 98,
+          "old": 97,
+          "paid": 2.0,
+          "stage": "Activated"
+        },
+        {
+          "created": 1,
+          "id": 660,
+          "new": 99,
+          "old": 98,
+          "paid": 2.0,
+          "stage": "Activated"
+        },
+        {
+          "created": 1,
+          "id": 666,
+          "new": 100,
+          "old": 99,
+          "paid": 2.0,
+          "stage": "Activated"
+        },
+        {
+          "created": 1,
+          "id": 671,
+          "new": 101,
+          "old": 100,
+          "paid": 2.0,
+          "stage": "Activated"
+        },
+        {
+          "created": 1,
+          "id": 676,
+          "new": 102,
+          "old": 101,
+          "paid": 2.0,
+          "stage": "Activated"
+        },
+        {
+          "created": 1,
+          "id": 681,
+          "new": 103,
+          "old": 102,
+          "paid": 2.0,
+          "stage": "Activated"
+        }
+      ],
+      "requests": 414,
+      "uses": 2
+    },
+    "fee": 0.0,
+    "hm_after_service": "d90786eee3b1adf5dd69723f808f5c1bd7718b0fc280e261697751251c932897",
+    "hm_before_service": "d90786eee3b1adf5dd69723f808f5c1bd7718b0fc280e261697751251c932897",
+    "id": 684,
+    "profile": "nhtnative1-receipt-before-predict-v1",
+    "proposal": {
+      "admitted": true,
+      "error": null,
+      "proposal": {
+        "action": "Move(9)",
+        "kind": "Request",
+        "quote": {
+          "elapsed_ticks": 2,
+          "funded": true,
+          "harvest_tick": 655,
+          "minimum_atp_half": 6,
+          "move_cost_half": 1,
+          "repair_cost_half": 0,
+          "repairs": 0,
+          "total_cost_half_before_income": 5,
+          "uses_after": 4,
+          "within_horizon": true
+        },
+        "reason": "PRICED_CHOICE",
+        "target": 9
+      }
+    },
+    "repair": null
+  },
+  "graph": {
+    "cultivations": 6,
+    "dead": false,
+    "decisions": 654,
+    "harvests": 135,
+    "inspects": 7,
+    "moves": 267,
+    "node": 9,
+    "overrides": 2,
+    "t_atp": 185.5,
+    "toxic_harvests": 3,
+    "trace": "f8123a32e7785dcd"
+  },
+  "graph_checkpoint": {
+    "bytes": 3982,
+    "schema": "polaris-graph-checkpoint-v1",
+    "sha256": "6283e2d8e4cceee1229b22cbd0419e7f24c504bd995d42b1ddbafed5ca35c74a"
+  },
+  "graph_net": -0.5,
+  "identity": "87ec074838ea5c29059e2733e8c6ad0f51742900c067bab737ab9e8bd4e868cd",
+  "native_rng_words": "753408",
+  "next_policy": [
+    false,
+    true,
+    false
+  ],
+  "operation": 684,
+  "previous_sha256": "defc193bf46a84ecace980536087f0473392374a8f023a0835538a46e2741baf",
+  "profile": {
+    "drive_reward_coupling": false,
+    "force_hap_once": false,
+    "force_rtl_test": false,
+    "forced_d_model_target": null,
+    "probabilistic_state_present": false,
+    "world_surface_present": false
+  },
+  "receipt_consumption": {
+    "consumer_cycle": 654,
+    "consumer_epoch": 28,
+    "hm_after_sha256": "d90786eee3b1adf5dd69723f808f5c1bd7718b0fc280e261697751251c932897",
+    "hm_before_sha256": "9f86d352205d385f66753903f00bf91dbf6af442cb54fcfd8f8efc335c47b67f",
+    "observation_delivered": true,
+    "receipt": {
+      "action": "Harvest",
+      "atp_after_effect_bits": 4640783494144851968,
+      "atp_after_native_bits": 4640431650423963648,
+      "atp_before_native_bits": 4640466834796052480,
+      "graph_net_bits": 4621819117588971520,
+      "identity": "87ec074838ea5c29059e2733e8c6ad0f51742900c067bab737ab9e8bd4e868cd",
+      "lineage": "NRGRAPH10|lineage",
+      "native_base_bits": 4607182418800017408,
+      "schema": "polaris-outcome-receipt-v1",
+      "signal": {
+        "harvested_bits": 4621819117588971520,
+        "inspected": null,
+        "pending_harvest_kind": 0,
+        "pending_inspect": null
+      },
+      "source_body_sha256": "e170bbde081e90bff4fedc446053a84d15a060619a60e3e81001c26135d8abb9",
+      "source_cycle": 653,
+      "source_epoch": 28,
+      "source_event_sha256": "defc193bf46a84ecace980536087f0473392374a8f023a0835538a46e2741baf",
+      "source_graph_sha256": "455b37e07b7a12076a8e344aa242fc855df3f980f9b402c7e312d8ba8c3e183b",
+      "source_operation": 683,
+      "territory_index": 65536
+    },
+    "schema": "polaris-receipt-consumption-v1"
+  },
+  "thinking_window_v1": {
+    "context_sha256": "56758f655735d2cdc7043c62189b3db1169b4d30343bd9c30f4a756b145e370b",
+    "purpose": "qualified_paid_think"
+  }
+}

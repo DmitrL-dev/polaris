@@ -1,0 +1,871 @@
+{
+  "schema": "polaris-decision-window-v1",
+  "historical": [
+    {
+      "action": "Move(5)",
+      "archive": {
+        "bias": 1,
+        "deficit": 633,
+        "high": 0.21546688675880432,
+        "leader": "Hunger",
+        "leader_score": 0.8673333525657654,
+        "low": 0.21298618614673615,
+        "margin": 0.6518664658069611,
+        "measured": 0.21351853013038635,
+        "myelin": 0.007825561799108982
+      },
+      "energy_same": true,
+      "graph_same": true,
+      "proposal_same": true,
+      "replay": {
+        "bias": 1,
+        "deficit": 633,
+        "high": 0.21546688675880432,
+        "leader": "Hunger",
+        "leader_score": 0.8673333525657654,
+        "low": 0.21298618614673615,
+        "margin": 0.6518664658069611,
+        "measured": 0.21351853013038635,
+        "myelin": 0.007825561799108982
+      },
+      "replay_action": "Move(5)",
+      "tick": 634
+    },
+    {
+      "action": "Move(8)",
+      "archive": {
+        "bias": 1,
+        "deficit": 634,
+        "high": 0.21574066579341888,
+        "leader": "Hunger",
+        "leader_score": 1,
+        "low": 0.21325205266475677,
+        "margin": 0.7842593342065811,
+        "measured": 0.21378670632839203,
+        "myelin": 0.00783813651651144
+      },
+      "energy_same": true,
+      "graph_same": true,
+      "proposal_same": true,
+      "replay": {
+        "bias": 1,
+        "deficit": 634,
+        "high": 0.21574066579341888,
+        "leader": "Hunger",
+        "leader_score": 1,
+        "low": 0.21325205266475677,
+        "margin": 0.7842593342065811,
+        "measured": 0.21378709375858307,
+        "myelin": 0.00783813651651144
+      },
+      "replay_action": "Move(8)",
+      "tick": 635
+    },
+    {
+      "action": "Idle",
+      "archive": {
+        "bias": 1,
+        "deficit": 635,
+        "high": 0.21601414680480957,
+        "leader": "Hunger",
+        "leader_score": 1,
+        "low": 0.21351775527000427,
+        "margin": 0.7839858531951904,
+        "measured": 0.2140536606311798,
+        "myelin": 0.00785027351230383
+      },
+      "energy_same": true,
+      "graph_same": true,
+      "proposal_same": true,
+      "replay": {
+        "bias": 1,
+        "deficit": 635,
+        "high": 0.21601414680480957,
+        "leader": "Hunger",
+        "leader_score": 1,
+        "low": 0.21351775527000427,
+        "margin": 0.7839858531951904,
+        "measured": 0.21405398845672607,
+        "myelin": 0.00785027351230383
+      },
+      "replay_action": "Idle",
+      "tick": 636
+    },
+    {
+      "action": "Harvest",
+      "archive": {
+        "bias": 1,
+        "deficit": 636,
+        "high": 0.21628761291503906,
+        "leader": "Hunger",
+        "leader_score": 1,
+        "low": 0.21378329396247864,
+        "margin": 0.7837123870849609,
+        "measured": 0.21432042121887207,
+        "myelin": 0.007862850092351437
+      },
+      "energy_same": true,
+      "graph_same": true,
+      "proposal_same": true,
+      "replay": {
+        "bias": 1,
+        "deficit": 636,
+        "high": 0.21628761291503906,
+        "leader": "Hunger",
+        "leader_score": 1,
+        "low": 0.21378329396247864,
+        "margin": 0.7837123870849609,
+        "measured": 0.2143208384513855,
+        "myelin": 0.007862850092351437
+      },
+      "replay_action": "Harvest",
+      "tick": 637
+    },
+    {
+      "action": "Move(5)",
+      "archive": {
+        "bias": 1,
+        "deficit": 637,
+        "high": 0.21656084060668945,
+        "leader": "Hunger",
+        "leader_score": 0.8673333525657654,
+        "low": 0.21404868364334106,
+        "margin": 0.6507725119590759,
+        "measured": 0.21458688378334045,
+        "myelin": 0.007875079289078712
+      },
+      "energy_same": true,
+      "graph_same": true,
+      "proposal_same": true,
+      "replay": {
+        "bias": 1,
+        "deficit": 637,
+        "high": 0.21656084060668945,
+        "leader": "Hunger",
+        "leader_score": 0.8673333525657654,
+        "low": 0.21404868364334106,
+        "margin": 0.6507725119590759,
+        "measured": 0.21458734571933746,
+        "myelin": 0.007875079289078712
+      },
+      "replay_action": "Move(5)",
+      "tick": 638
+    },
+    {
+      "action": "Move(16)",
+      "archive": {
+        "bias": 1,
+        "deficit": 638,
+        "high": 0.21683388948440552,
+        "leader": "Hunger",
+        "leader_score": 1,
+        "low": 0.21431389451026917,
+        "margin": 0.7831661105155945,
+        "measured": 0.2148531824350357,
+        "myelin": 0.007887307554483414
+      },
+      "energy_same": true,
+      "graph_same": true,
+      "proposal_same": true,
+      "replay": {
+        "bias": 1,
+        "deficit": 638,
+        "high": 0.21683388948440552,
+        "leader": "Hunger",
+        "leader_score": 1,
+        "low": 0.21431389451026917,
+        "margin": 0.7831661105155945,
+        "measured": 0.21485383808612823,
+        "myelin": 0.007887307554483414
+      },
+      "replay_action": "Move(16)",
+      "tick": 639
+    },
+    {
+      "action": "Move(18)",
+      "archive": {
+        "bias": 1,
+        "deficit": 639,
+        "high": 0.217106893658638,
+        "leader": "Hunger",
+        "leader_score": 1,
+        "low": 0.21457895636558533,
+        "margin": 0.782893106341362,
+        "measured": 0.21511951088905334,
+        "myelin": 0.007899811491370201
+      },
+      "energy_same": true,
+      "graph_same": true,
+      "proposal_same": true,
+      "replay": {
+        "bias": 1,
+        "deficit": 639,
+        "high": 0.217106893658638,
+        "leader": "Hunger",
+        "leader_score": 1,
+        "low": 0.21457895636558533,
+        "margin": 0.782893106341362,
+        "measured": 0.21512016654014587,
+        "myelin": 0.007899811491370201
+      },
+      "replay_action": "Move(18)",
+      "tick": 640
+    },
+    {
+      "action": "Idle",
+      "archive": {
+        "bias": 1,
+        "deficit": 640,
+        "high": 0.21737965941429138,
+        "leader": "Hunger",
+        "leader_score": 1,
+        "low": 0.21484385430812836,
+        "margin": 0.7826203405857086,
+        "measured": 0.21538563072681427,
+        "myelin": 0.007912024855613708
+      },
+      "energy_same": true,
+      "graph_same": true,
+      "proposal_same": true,
+      "replay": {
+        "bias": 1,
+        "deficit": 640,
+        "high": 0.21737965941429138,
+        "leader": "Hunger",
+        "leader_score": 1,
+        "low": 0.21484385430812836,
+        "margin": 0.7826203405857086,
+        "measured": 0.21538616716861725,
+        "myelin": 0.007912024855613708
+      },
+      "replay_action": "Idle",
+      "tick": 641
+    },
+    {
+      "action": "Harvest",
+      "archive": {
+        "bias": 1,
+        "deficit": 641,
+        "high": 0.21765227615833282,
+        "leader": "Hunger",
+        "leader_score": 1,
+        "low": 0.21510858833789825,
+        "margin": 0.7823477238416672,
+        "measured": 0.2156514823436737,
+        "myelin": 0.00792425312101841
+      },
+      "energy_same": true,
+      "graph_same": true,
+      "proposal_same": true,
+      "replay": {
+        "bias": 1,
+        "deficit": 641,
+        "high": 0.21765227615833282,
+        "leader": "Hunger",
+        "leader_score": 1,
+        "low": 0.21510858833789825,
+        "margin": 0.7823477238416672,
+        "measured": 0.21565210819244385,
+        "myelin": 0.00792425312101841
+      },
+      "replay_action": "Harvest",
+      "tick": 642
+    },
+    {
+      "action": "Inspect",
+      "archive": {
+        "bias": 1,
+        "deficit": 642,
+        "high": 0.21792484819889069,
+        "leader": "Hunger",
+        "leader_score": 1,
+        "low": 0.21537315845489502,
+        "margin": 0.7820751518011093,
+        "measured": 0.2159172147512436,
+        "myelin": 0.00793682411313057
+      },
+      "energy_same": true,
+      "graph_same": true,
+      "proposal_same": true,
+      "replay": {
+        "bias": 1,
+        "deficit": 642,
+        "high": 0.21792484819889069,
+        "leader": "Hunger",
+        "leader_score": 1,
+        "low": 0.21537315845489502,
+        "margin": 0.7820751518011093,
+        "measured": 0.21591930091381073,
+        "myelin": 0.00793682411313057
+      },
+      "replay_action": "Inspect",
+      "tick": 643
+    },
+    {
+      "action": "Move(16)",
+      "archive": {
+        "bias": 1,
+        "deficit": 643,
+        "high": 0.21819713711738586,
+        "leader": "Hunger",
+        "leader_score": 1,
+        "low": 0.21563756465911865,
+        "margin": 0.7818028628826141,
+        "measured": 0.2161833494901657,
+        "myelin": 0.007948992773890495
+      },
+      "energy_same": true,
+      "graph_same": true,
+      "proposal_same": true,
+      "replay": {
+        "bias": 1,
+        "deficit": 643,
+        "high": 0.21819713711738586,
+        "leader": "Hunger",
+        "leader_score": 1,
+        "low": 0.21563756465911865,
+        "margin": 0.7818028628826141,
+        "measured": 0.21618494391441345,
+        "myelin": 0.007948992773890495
+      },
+      "replay_action": "Move(16)",
+      "tick": 644
+    },
+    {
+      "action": "Move(5)",
+      "archive": {
+        "bias": 1,
+        "deficit": 644,
+        "high": 0.21846941113471985,
+        "leader": "Hunger",
+        "leader_score": 1,
+        "low": 0.21590180695056915,
+        "margin": 0.7815305888652802,
+        "measured": 0.21644866466522217,
+        "myelin": 0.007961563766002655
+      },
+      "energy_same": true,
+      "graph_same": true,
+      "proposal_same": true,
+      "replay": {
+        "bias": 1,
+        "deficit": 644,
+        "high": 0.21846941113471985,
+        "leader": "Hunger",
+        "leader_score": 1,
+        "low": 0.21590180695056915,
+        "margin": 0.7815305888652802,
+        "measured": 0.21645037829875946,
+        "myelin": 0.007961563766002655
+      },
+      "replay_action": "Move(5)",
+      "tick": 645
+    },
+    {
+      "action": "Idle",
+      "archive": {
+        "bias": 1,
+        "deficit": 645,
+        "high": 0.21874143183231354,
+        "leader": "Hunger",
+        "leader_score": 1,
+        "low": 0.21616590023040771,
+        "margin": 0.7812585681676865,
+        "measured": 0.21671396493911743,
+        "myelin": 0.007973792031407356
+      },
+      "energy_same": true,
+      "graph_same": true,
+      "proposal_same": true,
+      "replay": {
+        "bias": 1,
+        "deficit": 645,
+        "high": 0.21874143183231354,
+        "leader": "Hunger",
+        "leader_score": 1,
+        "low": 0.21616590023040771,
+        "margin": 0.7812585681676865,
+        "measured": 0.21671658754348755,
+        "myelin": 0.007973792031407356
+      },
+      "replay_action": "Idle",
+      "tick": 646
+    },
+    {
+      "action": "Move(7)",
+      "archive": {
+        "bias": 1,
+        "deficit": 646,
+        "high": 0.2190133035182953,
+        "leader": "Hunger",
+        "leader_score": 1,
+        "low": 0.21642982959747314,
+        "margin": 0.7809866964817047,
+        "measured": 0.2169792503118515,
+        "myelin": 0.007985996082425117
+      },
+      "energy_same": true,
+      "graph_same": true,
+      "proposal_same": true,
+      "replay": {
+        "bias": 1,
+        "deficit": 646,
+        "high": 0.2190133035182953,
+        "leader": "Hunger",
+        "leader_score": 1,
+        "low": 0.21642982959747314,
+        "margin": 0.7809866964817047,
+        "measured": 0.21698309481143951,
+        "myelin": 0.007985996082425117
+      },
+      "replay_action": "Move(7)",
+      "tick": 647
+    },
+    {
+      "action": "Harvest",
+      "archive": {
+        "bias": 1,
+        "deficit": 647,
+        "high": 0.21928513050079346,
+        "leader": "Hunger",
+        "leader_score": 1,
+        "low": 0.21669359505176544,
+        "margin": 0.7807148694992065,
+        "measured": 0.21724441647529602,
+        "myelin": 0.007998588494956493
+      },
+      "energy_same": true,
+      "graph_same": true,
+      "proposal_same": true,
+      "replay": {
+        "bias": 1,
+        "deficit": 647,
+        "high": 0.21928513050079346,
+        "leader": "Hunger",
+        "leader_score": 1,
+        "low": 0.21669359505176544,
+        "margin": 0.7807148694992065,
+        "measured": 0.21724814176559448,
+        "myelin": 0.007998588494956493
+      },
+      "replay_action": "Harvest",
+      "tick": 648
+    },
+    {
+      "action": "Move(1)",
+      "archive": {
+        "bias": 1,
+        "deficit": 648,
+        "high": 0.21955670416355133,
+        "leader": "Hunger",
+        "leader_score": 0.8769999742507935,
+        "low": 0.2169572114944458,
+        "margin": 0.6574432700872421,
+        "measured": 0.21750928461551666,
+        "myelin": 0.008010763674974442
+      },
+      "energy_same": true,
+      "graph_same": true,
+      "proposal_same": true,
+      "replay": {
+        "bias": 1,
+        "deficit": 648,
+        "high": 0.21955670416355133,
+        "leader": "Hunger",
+        "leader_score": 0.8769999742507935,
+        "low": 0.2169572114944458,
+        "margin": 0.6574432700872421,
+        "measured": 0.21751292049884796,
+        "myelin": 0.008010763674974442
+      },
+      "replay_action": "Move(1)",
+      "tick": 649
+    },
+    {
+      "action": "Move(0)",
+      "archive": {
+        "bias": 1,
+        "deficit": 649,
+        "high": 0.21982823312282562,
+        "leader": "Hunger",
+        "leader_score": 1,
+        "low": 0.21722064912319183,
+        "margin": 0.7801717668771744,
+        "measured": 0.21777381002902985,
+        "myelin": 0.008023332804441452
+      },
+      "energy_same": true,
+      "graph_same": true,
+      "proposal_same": true,
+      "replay": {
+        "bias": 1,
+        "deficit": 649,
+        "high": 0.21982823312282562,
+        "leader": "Hunger",
+        "leader_score": 1,
+        "low": 0.21722064912319183,
+        "margin": 0.7801717668771744,
+        "measured": 0.2177777737379074,
+        "myelin": 0.008023332804441452
+      },
+      "replay_action": "Move(0)",
+      "tick": 650
+    },
+    {
+      "action": "Idle",
+      "archive": {
+        "bias": 1,
+        "deficit": 650,
+        "high": 0.22009950876235962,
+        "leader": "Hunger",
+        "leader_score": 1,
+        "low": 0.21748393774032593,
+        "margin": 0.7799004912376404,
+        "measured": 0.2180381715297699,
+        "myelin": 0.008035559207201004
+      },
+      "energy_same": true,
+      "graph_same": true,
+      "proposal_same": true,
+      "replay": {
+        "bias": 1,
+        "deficit": 650,
+        "high": 0.22009950876235962,
+        "leader": "Hunger",
+        "leader_score": 1,
+        "low": 0.21748393774032593,
+        "margin": 0.7799004912376404,
+        "measured": 0.2180422693490982,
+        "myelin": 0.008035559207201004
+      },
+      "replay_action": "Idle",
+      "tick": 651
+    },
+    {
+      "action": "Move(2)",
+      "archive": {
+        "bias": 1,
+        "deficit": 651,
+        "high": 0.22037065029144287,
+        "leader": "Hunger",
+        "leader_score": 1,
+        "low": 0.21774707734584808,
+        "margin": 0.7796293497085571,
+        "measured": 0.21830259263515472,
+        "myelin": 0.008047763258218765
+      },
+      "energy_same": true,
+      "graph_same": true,
+      "proposal_same": true,
+      "replay": {
+        "bias": 1,
+        "deficit": 651,
+        "high": 0.22037065029144287,
+        "leader": "Hunger",
+        "leader_score": 1,
+        "low": 0.21774707734584808,
+        "margin": 0.7796293497085571,
+        "measured": 0.21830712258815765,
+        "myelin": 0.008047763258218765
+      },
+      "replay_action": "Move(2)",
+      "tick": 652
+    },
+    {
+      "action": "Harvest",
+      "archive": {
+        "bias": 1,
+        "deficit": 652,
+        "high": 0.22064171731472015,
+        "leader": "Hunger",
+        "leader_score": 1,
+        "low": 0.2180100381374359,
+        "margin": 0.7793582826852798,
+        "measured": 0.21856677532196045,
+        "myelin": 0.008060261607170105
+      },
+      "energy_same": true,
+      "graph_same": true,
+      "proposal_same": true,
+      "replay": {
+        "bias": 1,
+        "deficit": 652,
+        "high": 0.22064171731472015,
+        "leader": "Hunger",
+        "leader_score": 1,
+        "low": 0.2180100381374359,
+        "margin": 0.7793582826852798,
+        "measured": 0.21857120096683502,
+        "myelin": 0.008060261607170105
+      },
+      "replay_action": "Harvest",
+      "tick": 653
+    },
+    {
+      "action": "Move(9)",
+      "archive": {
+        "bias": 1,
+        "deficit": 653,
+        "high": 0.22091256082057953,
+        "leader": "Hunger",
+        "leader_score": 0.8759999871253967,
+        "low": 0.2182728499174118,
+        "margin": 0.6550874263048172,
+        "measured": 0.2188306599855423,
+        "myelin": 0.008072513155639172
+      },
+      "energy_same": true,
+      "graph_same": true,
+      "proposal_same": true,
+      "replay": {
+        "bias": 1,
+        "deficit": 653,
+        "high": 0.22091256082057953,
+        "leader": "Hunger",
+        "leader_score": 0.8759999871253967,
+        "low": 0.2182728499174118,
+        "margin": 0.6550874263048172,
+        "measured": 0.21883514523506165,
+        "myelin": 0.008072513155639172
+      },
+      "replay_action": "Move(9)",
+      "tick": 654
+    },
+    {
+      "action": "Harvest",
+      "archive": {
+        "bias": 1,
+        "deficit": 654,
+        "high": 0.22118325531482697,
+        "leader": "Hunger",
+        "leader_score": 1,
+        "low": 0.21853549778461456,
+        "margin": 0.778816744685173,
+        "measured": 0.219094380736351,
+        "myelin": 0.008084746077656746
+      },
+      "energy_same": true,
+      "graph_same": true,
+      "proposal_same": true,
+      "replay": {
+        "bias": 1,
+        "deficit": 654,
+        "high": 0.22118325531482697,
+        "leader": "Hunger",
+        "leader_score": 1,
+        "low": 0.21853549778461456,
+        "margin": 0.778816744685173,
+        "measured": 0.21909897029399872,
+        "myelin": 0.008084746077656746
+      },
+      "replay_action": "Harvest",
+      "tick": 655
+    }
+  ],
+  "cpu_quota": [
+    {
+      "action": "Move(5)",
+      "energy_same": true,
+      "graph_same": true,
+      "limited": {
+        "bias": 1,
+        "deficit": 633,
+        "elapsed_ns": 50643542,
+        "high": 0.21546688675880432,
+        "leader": "Hunger",
+        "leader_score": 0.8673333525657654,
+        "low": 0.21298618614673615,
+        "margin": 0.6518664658069611,
+        "measured": 0.21351853013038635,
+        "myelin": 0.007825561799108982,
+        "pressure": 0.21459288895130157
+      },
+      "normal": {
+        "bias": 1,
+        "deficit": 633,
+        "elapsed_ns": 16367294,
+        "high": 0.21546688675880432,
+        "leader": "Hunger",
+        "leader_score": 0.8673333525657654,
+        "low": 0.21298618614673615,
+        "margin": 0.6518664658069611,
+        "measured": 0.21351853013038635,
+        "myelin": 0.007825561799108982,
+        "pressure": 0.21459288895130157
+      },
+      "proposal_same": true,
+      "replay_action": "Move(5)",
+      "tick": 634
+    },
+    {
+      "action": "Move(8)",
+      "energy_same": true,
+      "graph_same": true,
+      "limited": {
+        "bias": 1,
+        "deficit": 634,
+        "elapsed_ns": 29407780,
+        "high": 0.21574066579341888,
+        "leader": "Hunger",
+        "leader_score": 1,
+        "low": 0.21325205266475677,
+        "margin": 0.7842593342065811,
+        "measured": 0.21379776298999786,
+        "myelin": 0.00783813651651144,
+        "pressure": 0.21928517520427704
+      },
+      "normal": {
+        "bias": 1,
+        "deficit": 634,
+        "elapsed_ns": 8781644,
+        "high": 0.21574066579341888,
+        "leader": "Hunger",
+        "leader_score": 1,
+        "low": 0.21325205266475677,
+        "margin": 0.7842593342065811,
+        "measured": 0.21378779411315918,
+        "myelin": 0.00783813651651144,
+        "pressure": 0.2152794450521469
+      },
+      "proposal_same": true,
+      "replay_action": "Move(8)",
+      "tick": 635
+    },
+    {
+      "action": "Idle",
+      "energy_same": true,
+      "graph_same": true,
+      "limited": {
+        "bias": 1,
+        "deficit": 635,
+        "elapsed_ns": 28454771,
+        "high": 0.21601414680480957,
+        "leader": "Hunger",
+        "leader_score": 1,
+        "low": 0.21351775527000427,
+        "margin": 0.7839858531951904,
+        "measured": 0.2140706181526184,
+        "myelin": 0.00785027351230383,
+        "pressure": 0.22146347165107727
+      },
+      "normal": {
+        "bias": 1,
+        "deficit": 635,
+        "elapsed_ns": 9787255,
+        "high": 0.21601414680480957,
+        "leader": "Hunger",
+        "leader_score": 1,
+        "low": 0.21351775527000427,
+        "margin": 0.7839858531951904,
+        "measured": 0.2140546590089798,
+        "myelin": 0.00785027351230383,
+        "pressure": 0.21507352590560913
+      },
+      "proposal_same": true,
+      "replay_action": "Idle",
+      "tick": 636
+    },
+    {
+      "action": "Harvest",
+      "energy_same": true,
+      "graph_same": true,
+      "limited": {
+        "bias": 1,
+        "deficit": 636,
+        "elapsed_ns": 34845364,
+        "high": 0.21628761291503906,
+        "leader": "Hunger",
+        "leader_score": 1,
+        "low": 0.21378329396247864,
+        "margin": 0.7837123870849609,
+        "measured": 0.21434304118156433,
+        "myelin": 0.007862850092351437,
+        "pressure": 0.22351358830928802
+      },
+      "normal": {
+        "bias": 1,
+        "deficit": 636,
+        "elapsed_ns": 8773965,
+        "high": 0.21628761291503906,
+        "leader": "Hunger",
+        "leader_score": 1,
+        "low": 0.21378329396247864,
+        "margin": 0.7837123870849609,
+        "measured": 0.21432168781757355,
+        "myelin": 0.007862850092351437,
+        "pressure": 0.21498601138591766
+      },
+      "proposal_same": true,
+      "replay_action": "Harvest",
+      "tick": 637
+    },
+    {
+      "action": "Move(5)",
+      "energy_same": true,
+      "graph_same": true,
+      "limited": {
+        "bias": 1,
+        "deficit": 637,
+        "elapsed_ns": 31119413,
+        "high": 0.21656084060668945,
+        "leader": "Hunger",
+        "leader_score": 0.8673333525657654,
+        "low": 0.21404868364334106,
+        "margin": 0.6507725119590759,
+        "measured": 0.21461711823940277,
+        "myelin": 0.007875079289078712,
+        "pressure": 0.22627359628677368
+      },
+      "normal": {
+        "bias": 1,
+        "deficit": 637,
+        "elapsed_ns": 12319814,
+        "high": 0.21656084060668945,
+        "leader": "Hunger",
+        "leader_score": 0.8673333525657654,
+        "low": 0.21404868364334106,
+        "margin": 0.6507725119590759,
+        "measured": 0.2145882397890091,
+        "myelin": 0.007875079289078712,
+        "pressure": 0.21478015184402466
+      },
+      "proposal_same": true,
+      "replay_action": "Move(5)",
+      "tick": 638
+    },
+    {
+      "action": "Move(16)",
+      "energy_same": true,
+      "graph_same": true,
+      "limited": {
+        "bias": 1,
+        "deficit": 638,
+        "elapsed_ns": 30825055,
+        "high": 0.21683388948440552,
+        "leader": "Hunger",
+        "leader_score": 1,
+        "low": 0.21431389451026917,
+        "margin": 0.7831661105155945,
+        "measured": 0.21488992869853973,
+        "myelin": 0.007887307554483414,
+        "pressure": 0.22858542203903198
+      },
+      "normal": {
+        "bias": 1,
+        "deficit": 638,
+        "elapsed_ns": 9481874,
+        "high": 0.21683388948440552,
+        "leader": "Hunger",
+        "leader_score": 1,
+        "low": 0.21431389451026917,
+        "margin": 0.7831661105155945,
+        "measured": 0.21485567092895508,
+        "myelin": 0.007887307554483414,
+        "pressure": 0.21498925983905792
+      },
+      "proposal_same": true,
+      "replay_action": "Move(16)",
+      "tick": 639
+    }
+  ]
+}
