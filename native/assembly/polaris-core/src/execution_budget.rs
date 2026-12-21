@@ -17,6 +17,7 @@ pub struct Quote {
 }
 
 /// Byte-compatible legacy entry point; historical callers retain horizon400.
+#[cfg(test)]
 pub fn route_quote(
     t: u32, atp_half: u32, uses: u32, distance: u32, ready: u32,
 ) -> Result<Quote, &'static str> {

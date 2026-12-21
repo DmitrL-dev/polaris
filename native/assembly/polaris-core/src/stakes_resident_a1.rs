@@ -80,6 +80,7 @@ const LG3_ROOT:&str="/nonexistent/polaris-fixtures/20261107/nlineage1_001/lg3_wo
 const LINEAGE_INDEX:usize=65536;
 const ASTRA_ROOT:&str="/nonexistent/polaris-fixtures/20261114/lifecore1_001/owner";
 const ASTRA_GRANT:&str="LIFECORE1-START-001";
+#[cfg(test)]
 #[path="life_run_admission.rs"] mod run_admission;
 /// (kind, generation, parent kind): the lineage g1 -> g2 and the pilot child of g1.
 const KINDS:[(&str,usize,Option<&str>);9]=[("g1",1,None),("g2",2,Some("g1")),("pchild",2,Some("g1")),("mchild",2,Some("g1")),("pchild2",2,None),("schild",2,None),("lg2",2,None),("lg3",3,Some("lg2")),("astra1",3,Some("lg2"))];

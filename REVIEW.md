@@ -20,7 +20,8 @@ Do not reconstruct missing evidence from the table.
 
 ## Scope of the candidate
 
-The reproducible target is the decision at node 2 on tick 654.
+The candidate includes a [birth graph forecast](FORECAST.md) and a
+separate intervention at node 2 on tick 654.
 The historical assembly was pinned to
 `f263a3bbb7a48b5e7518a008d913a4915415834e`, plus two test includes and
 three edits to install the hook and resident test. The export isolates
@@ -38,7 +39,10 @@ snapshot. Do not use it for live operation or recovery of an existing life.
 - [x] Confirm owner authorization for the core and restart authority under
   MITNC-1.0 with collective attribution. Keep [third-party notices](THIRD_PARTY.md).
 - [x] Compare the complete archived body trajectory on x86-64 and ARM64.
-- [ ] Have an independent operator reproduce Node 9 on a separate host.
+- [x] Inspect the birth checkpoint and package its one compressed chunk and manifest.
+- [x] Recompute 3,092 actions in isolation and compare them to the sealed archive.
+- [x] Run the forecast launcher from a fresh clone with candidate changes applied.
+- [ ] Have an independent operator reproduce both experiments on a separate host.
 
 ## Distinct research questions
 
@@ -79,6 +83,44 @@ the owner factory. For isolated runs, set `POLARIS_VOICE_ARTIFACT_PATH`
 to a fresh absolute path in a writable test directory.
 
 ## Candidate validation
+
+On Linux x86-64 with Rust 1.98.1, both the locked library test build and
+the additional library check completed with zero compiler warnings. The
+latter reproduced 69 warnings before the changes. It used `cargo check
+--lib --locked --offline --no-default-features` with the following features
+enabled together.
+
+- `astra-continuity-proof`
+- `native-invocation-qualification-v1`
+- `native-postrepair-memory-v1`
+- `native-resident-compute-v1`
+
+Test fixtures, legacy wrappers and accessors now follow their consumers'
+build conditions. The CEP checkpoint module builds for tests and C1 replay.
+The updated profiles were verified on Linux. The prior Mac run predates
+these changes.
+
+The suite covered all 2,952 previous names plus the forward model and a
+motor inquiry regression. All 20 normally ignored tests were included.
+There were 2,952 passes and two expected SIGABRT exits in `crash_child`.
+Both retry parents passed. The Node 9 report matched the original digest.
+The recorder measured 1,709.50 seconds and confirmed unchanged inputs
+and source. Shell tools counted test names and statuses outside the recorder.
+
+The public launcher ran in a fresh clone of e4ef875 with the candidate
+source, birth fixture and launcher applied to the index. It verified all
+3,092 rows in 1,079.21 seconds including the build. For the separate private
+archive comparison and its limits, see [forecast evidence](FORECAST.md).
+
+| Artifact | SHA-256 |
+|---|---|
+| Native file manifest | `8d40b915d8d7496b41be7992ed30e59139f80e1650dab8c4717244d560d67d06` |
+| Test build receipt | `633ce189a2784db019f6f4d90d5d6819503b8c3f00240034b496b927ae7464e5` |
+| Additional library check receipt | `30bf602f4bfbba22e5e667e2b7082ccb8559c704cf77f963dac1a7b7a91a7218` |
+| Public launcher receipt | `a73a411883876488003b96da82e977d659f0b4ee4307fd84de7f43da4b9a9f0b` |
+| Full suite receipt | `1eb570c6666c5b65fd76667ac3933f213976b52f4cc642cafc39bb4dab91a54c` |
+
+## Validation at local commit e4ef875
 
 The locked library test build with `--no-default-features --features
 astra-continuity-proof` produced zero warnings on Linux x86-64 and macOS

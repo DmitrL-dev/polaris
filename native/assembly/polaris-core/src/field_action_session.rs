@@ -305,6 +305,7 @@ struct ExperienceChoiceData {
 #[serde(deny_unknown_fields)]
 pub(crate) struct AcceptanceData<I = ChoiceIdentity> { choice: I, before_position: i8, world_revision: u64 }
 
+#[cfg(test)]
 impl<I: Copy> AcceptanceData<I> {
     pub(crate) fn choice(self) -> I { self.choice }
     pub(crate) fn before_position(self) -> i8 { self.before_position }
@@ -315,6 +316,7 @@ impl<I: Copy> AcceptanceData<I> {
 #[serde(deny_unknown_fields)]
 pub(crate) struct OutcomeData<I = ChoiceIdentity> { acceptance: AcceptanceData<I>, after_position: i8, displacement: i8 }
 
+#[cfg(test)]
 impl<I: Copy> OutcomeData<I> {
     pub(crate) fn acceptance(self) -> AcceptanceData<I> { self.acceptance }
     pub(crate) fn after_position(self) -> i8 { self.after_position }
@@ -344,6 +346,7 @@ pub(crate) struct WorldApplied<I = ChoiceIdentity> {
 }
 
 impl<I: Copy> WorldApplied<I> {
+    #[cfg(test)]
     pub(crate) fn acceptance(self) -> AcceptanceData<I> { self.acceptance }
     pub(crate) fn after_position(self) -> i8 { self.after_position }
 }
@@ -365,6 +368,7 @@ impl BoundedWorld {
 }
 
 impl<I: WorldChoice> BoundedWorld<I> {
+    #[cfg(test)]
     pub(crate) fn new(initial_position: i8) -> Result<Self, ActionSessionError> {
         if !(MIN_POSITION..=MAX_POSITION).contains(&initial_position) {
             return Err(ActionSessionError::InvalidConfig);
@@ -406,8 +410,10 @@ impl<I: WorldChoice> BoundedWorld<I> {
 
     pub(crate) fn read_position(&self) -> i8 { self.position }
 
+    #[cfg(test)]
     pub(crate) fn revision(&self) -> u64 { self.revision }
 
+    #[cfg(test)]
     pub(crate) fn applied(&self) -> Option<WorldApplied<I>> { self.applied }
 
     pub(crate) fn read_outcome(&self, acceptance: AcceptanceData<I>) -> Result<OutcomeData<I>, ActionSessionError> {

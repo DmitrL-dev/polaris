@@ -92,7 +92,8 @@ resolve ties. It cannot show what decisions would emerge from birth alone.
 A separate 22-step run started at 633 and advanced the graph, endpoint and
 body together through 655. It checked each action, execution, receipt,
 environment transition, graph checkpoint and body. That window precedes
-the first eviction. The public fixture covers only the Node 9 intervention.
+the first eviction. The public package contains graph inputs for both
+the Node 9 intervention and the separate birth forecast.
 
 ### Where the unassisted comparisons diverged
 
@@ -155,9 +156,10 @@ tie rule for new trajectories. Preserve legacy readers for older snapshots.
    with altered time and map order. Never drop fields or rewrite prior hashes
    to turn a mismatch into a pass.
 
-Reproducing all graph decisions from birth without archived outcomes
-remains unverified.
-The effect of timing on later decisions outside the window is unknown.
+The separate [forward model](FORECAST.md) reproduced the actions under a
+specified operator schedule and environment. Exact historical body bytes
+still require external observations. Timing effects outside the controlled
+window remain unmeasured.
 
 ## Evidence digests (SHA-256)
 

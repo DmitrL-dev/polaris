@@ -11,6 +11,17 @@
 #[path = "nrgraph_stand.rs"]
 mod stand;
 
+#[cfg(all(test, feature = "astra-continuity-proof", not(feature = "c1-replay-v1")))]
+#[path = "motor_inquiry.rs"]
+mod motor_inquiry;
+
+// Model-only stream for a dry forecast. No native activation or saved owner.
+#[cfg(all(test, feature = "astra-continuity-proof", not(feature = "c1-replay-v1")))]
+pub(super) fn forecast_draws(spec: &EnvironmentSpec) -> impl FnMut() -> f64 {
+    let mut stream = stand::Uniforms::new(spec.seed().expect("environment context"));
+    move || stream.next()
+}
+
 include!("nrgraph10_core_x.rs");
 include!("nrgraph10_open_x.rs");
 include!("nrgraph10_a1base.rs");
@@ -52,16 +63,37 @@ pub(super) struct GraphLife {
     clock_v1: Option<super::temporal::ClockPolicy>,
     #[serde(default, skip_serializing_if="Option::is_none")]
     environment_v1: Option<EnvironmentState>,
+    // Forward simulation only. Never read from or written to owner snapshots.
+    #[cfg(all(test, feature = "astra-continuity-proof", not(feature = "c1-replay-v1")))]
+    #[serde(skip)]
+    forecast_memory: Option<Box<motor_inquiry::Memory>>,
 }
 
 impl GraphLife {
+    #[cfg(all(test, feature = "astra-continuity-proof", not(feature = "c1-replay-v1")))]
+    pub(super) fn start_forecast_inquiry(&mut self) {
+        assert_eq!(self.t(), 2836);
+        assert!(self.forecast_memory.is_none());
+        self.forecast_memory = Some(Box::new(motor_inquiry::Memory::forecast()));
+    }
+
+    #[cfg(all(test, feature = "astra-continuity-proof", not(feature = "c1-replay-v1")))]
+    pub(super) fn forecast_journal(&self) -> serde_json::Value {
+        self.forecast_memory.as_ref().map_or(serde_json::Value::Null, |memory| {
+            assert!(memory.check(self.t(), self.dead()));
+            memory.journal()
+        })
+    }
     pub(super) fn birth(label: &str, index: usize, generation: usize, heritage: Option<&Heritage>) -> GraphLife {
         let w = a1_world(label, index);
         let life = match heritage {
             None => GenMind::Parent(ParentLife::new(&w, &format!("{label}|{index}|g1"))),
             Some(h) => GenMind::Child(A1Life::new(&w, label, index, h.0.clone(), &h.1)),
         };
-        GraphLife { life, clock_v1:None, environment_v1:None }
+        GraphLife { life, clock_v1:None, environment_v1:None,
+            #[cfg(all(test, feature = "astra-continuity-proof", not(feature = "c1-replay-v1")))]
+            forecast_memory: None,
+        }
     }
 
     fn sim(&self) -> &GraphSim {

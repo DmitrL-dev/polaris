@@ -175,3 +175,142 @@ fn archived_body_trajectory() {
     };
     assert_eq!(previous, final_digest);
 }
+
+// The two operator windows in think_window.inc.rs require a paid interval
+// first, followed by an ordinary step. Build its receipt from the preceding
+// model step. No operational Image, worker settlement or lease is produced.
+fn model_think(g: &mut graph::GraphLife, identity: &str, prior: &Value) -> graph::GraphStep {
+    let cycle = g.t();
+    assert_eq!(prior["cycle"], cycle);
+    let history = hex(&digest(&serde_json::to_vec(prior).unwrap()));
+    let body = prior["canonical_body"].as_str().map(str::to_owned)
+        .unwrap_or_else(|| hex(&digest(b"graph-only-model-no-body-v1")));
+    let binding = graph::GraphBinding {
+        identity: identity.into(), cycle, previous_history_sha256: history.clone(), body_sha256: body.clone(),
+    };
+    let bytes = g.checkpoint_encode_timed(&binding, true).unwrap();
+    let before = prior["before"].as_f64().unwrap();
+    let native = (before - 1.0).max(0.0);
+    let raw = serde_json::to_vec(&json!({
+        "scope":"model-only", "identity":identity, "cycle":cycle, "operation":cycle, "epoch":1,
+        "body_sha256":body,"previous_sha256":history,"action":prior["action"],
+        "graph_checkpoint":{"schema":"polaris-graph-checkpoint-v1","sha256":hex(&digest(&bytes)),"bytes":bytes.len()},
+        "execution_v1":{"profile":intent_executor::TIMED_PROFILE},
+        "atp_before_native":before,"atp_after_native":native,"atp_after_effect":g.atp(),
+        "base_cost":before-native,"graph_net":g.atp()-native,
+    })).unwrap();
+    let anchor = graph::ReceiptAnchor {
+        identity: identity.into(), lineage: TERRITORY.into(), territory_index: LINEAGE_INDEX,
+        cycle, current_epoch: 1, history_sha256: hex(&digest(&raw)), body_sha256: body,
+    };
+    let receipt = g.receipt_from_committed(&anchor, &raw).unwrap();
+    g.think_interval(1, &g.think_digest().unwrap(),
+        graph::ThinkIncoming::Committed(&anchor, &raw, &receipt)).unwrap();
+    let mut step = g.now();
+    step.action = "Think".into();
+    step
+}
+
+// Forward model only. No operational authority, archived events, intermediate
+// checkpoints, graph effects, host samples or eviction ranks are inputs.
+#[test]
+#[ignore = "requires private birth checkpoint"]
+fn birth_forecast() {
+    const BODY: &str = "ec7a5da59fe061075e06520405ebe7180908821cbea5d2863660318cd55fbd3d";
+    const GRAPH: &str = "aada871330dc255e0eb4d118188f621a5a7d5f66af7fc29989b797fbf2299ad4";
+    let dir = PathBuf::from(std::env::var_os("DOT_BIRTH").expect("isolated birth inputs"));
+    let raw = fs::read(std::env::var_os("DOT_NODE9_CONTEXT").unwrap()).unwrap();
+    assert_eq!(hex(&digest(&raw)), "bfa452f8137c6d8bca7a3a9c3ec1517a8d5d4e897259f46a3b33062dbc1119eb");
+    let context: Value = serde_json::from_slice(&raw).unwrap();
+    let spec: graph::EnvironmentSpec = serde_json::from_value(context["environment"].clone()).unwrap();
+    let identity = unhex(&spec.identity).unwrap();
+    let binding = graph::GraphBinding {
+        identity: spec.identity.clone(), cycle: 0, body_sha256: BODY.into(),
+        previous_history_sha256: "71598ba2740d69ffe76e957a9119e5d5c8c1ef6a274d2db31996eb071948170e".into(),
+    };
+    let bytes = chunks::load(&dir, unhex(GRAPH).unwrap(), 2505).unwrap();
+    let mut g = graph::GraphLife::checkpoint_decode(&bytes, &binding, GRAPH).unwrap();
+    let mut ep = port::Endpoint::new(identity);
+    ep.enter_epoch(1).unwrap();
+    let mut draw = graph::forecast_draws(&spec);
+    let mut owner_slot;
+    let mut body = match std::env::var("DOT_FORECAST").unwrap().as_str() {
+        "graph" => None,
+        "coupled" => {
+            let bytes = fs::read(dir.join("prior.bin")).unwrap();
+            assert_eq!(hex(&digest(&bytes)), BODY);
+            let (owner, world, controller, cycle, dead) = checkpoint_body::restore_parts(&bytes).unwrap();
+            assert_eq!((cycle, dead), (0, false));
+            owner_slot = owner;
+            Some(StakesLifeSession { owner: &mut owner_slot, world, controller,
+                                     cycle, dead, poisoned: false })
+        }
+        _ => panic!("unknown forecast mode"),
+    };
+    let mut prior = Value::Null;
+    let windows = [432, 434];
+    for tick in 1..=3092 {
+        assert_eq!(g.t() + 1, tick);
+        assert!(!g.dead());
+        let before = g.atp() as f32;
+        let mut transitions = 0;
+        // The initial fixed window ends at 400. The rolling profile runs
+        // Self2 at the close of tick 425, then the timed work window begins.
+        if tick == 1 {
+            nl_evaluate_counted(&mut g, &ep, identity, 1, 0, LINEAGE_INDEX, tick, true, &mut transitions);
+        }
+        if tick == 2837 { g.start_forecast_inquiry(); }
+        let policy = g.lineage_flags();
+        let mut advance = || {
+            // Simulate the external shock stream, like the dry lineage model.
+            // There is no native CENV activation in this forecast.
+            let shock = (tick > spec.anchor_cycle).then(&mut draw);
+            if shock.is_some_and(|u| u < 1.0 / 200.0) { g.swap_imagined_poison(); }
+            let clock = (tick > 400).then_some(temporal::ClockPolicy::Rolling399After400 {});
+            let auth = intent_executor::Authority { identity, epoch: 1, operation: tick as u64 };
+            let (step, fee, repair) = if windows.contains(&g.t()) {
+                (model_think(&mut g, &spec.identity, &prior), 0.5, false)
+            } else {
+                let (step, _, execution) = intent_executor::cycle_with_clock(
+                    &mut g, &mut ep, auth, None, &mut |_,_,_| Ok(()), true, clock,
+                ).unwrap();
+                (step, execution.fee, execution.repair.is_some())
+            };
+            if (tick < 400 && tick % 25 == 0) || tick == 425 {
+                nl_evaluate_counted(&mut g, &ep, identity, 1, tick as u64, LINEAGE_INDEX,
+                                    tick + 1, true, &mut transitions);
+            }
+            json!({"cycle":tick,"action":step.action,"graph":graph_view(&step),
+                   "active_policy":policy,"next_policy":g.lineage_flags(),
+                   "fee":fee,"repair":repair,"inquiry":g.forecast_journal(),
+                   "draw_bits":shock.map(f64::to_bits),"model_transitions":transitions})
+        };
+        let row = if let Some(s) = body.as_mut() {
+            crate::body_replay::canonical_cycle(tick as u64, || {
+                assert!(!s.dead);
+                assert_eq!(s.owner.metabolism.atp, before);
+                s.cycle += 1;
+                inert_draws(&mut s.world, &mut s.controller).unwrap();
+                s.owner.run_cycle(&Array1::zeros(1024), |_| EvalResult {
+                    score: 0.0, event_type: "NRGRAPH10".into(),
+                });
+                let native = s.owner.metabolism.atp;
+                assert_eq!(native, (before - 1.0).max(0.0));
+                let mut row = advance();
+                let target = row["graph"]["t_atp"].as_f64().unwrap().max(0.0) as f32;
+                let effect = target - native;
+                if effect < 0.0 { s.owner.metabolism.drain(-effect); }
+                if effect > 0.0 { s.owner.metabolism.recharge(effect); }
+                assert_eq!(s.owner.metabolism.atp, target);
+                s.dead = !s.owner.is_alive();
+                assert_eq!(row["graph"]["dead"], s.dead);
+                let bytes = checkpoint_body::encode_session(s).unwrap();
+                row["canonical_body"] = json!(hex(&digest(&bytes)));
+                row
+            })
+        } else { advance() };
+        println!("forecast {row}");
+        prior = row;
+        prior["before"] = json!(before);
+    }
+}

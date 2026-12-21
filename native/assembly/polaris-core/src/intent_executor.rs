@@ -16,6 +16,7 @@ pub struct Execution {
 }
 fn need(b:bool,s:&str)->Result<(),String>{if b{Ok(())}else{Err(format!("INTENT_EXECUTOR: {s}"))}}
 fn val<T:serde::Serialize>(x:&T)->Value {serde_json::to_value(x).unwrap()}
+#[cfg(test)]
 pub fn cycle(g:&mut graph::GraphLife,ep:&mut port::Endpoint,auth:Authority,
     incoming:Option<(&graph::ReceiptAnchor,&[u8],&graph::OutcomeReceipt)>,
     phase:&mut dyn FnMut(&graph::GraphLife,&port::Endpoint,&port::RepairReceipt)->Result<(),String>)

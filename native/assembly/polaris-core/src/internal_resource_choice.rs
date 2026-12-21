@@ -688,6 +688,7 @@ impl Controller {
         Ok(())
     }
 
+    #[cfg(test)]
     pub(crate) fn choose_aif_component(&mut self, m: &Metabolism,
         aif: &mut crate::active_inference::ActiveInferenceLoop,
         context: crate::active_inference::resource::StationaryContext,

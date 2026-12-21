@@ -312,6 +312,7 @@ pub(super) struct DataImage {
     schema: String, cycle: usize, dead: bool, world: WorldImage, controller: ControllerImage,
 }
 impl DataImage {
+    #[cfg(test)]
     pub(super) fn capture(world:&World,controller:&Controller,cycle:usize,dead:bool)->Result<Self,String>{
         Self::capture_lfp_cues(world,controller,cycle,dead,None)
     }

@@ -30,6 +30,7 @@
 use serde::{Deserialize, Serialize};
 use std::collections::VecDeque;
 
+#[cfg(any(test, feature = "c1-replay-v1"))]
 pub(crate) mod c1_checkpoint;
 
 // ─── Tunables ────────────────────────────────────────────────────────────────
@@ -104,6 +105,7 @@ pub struct CompressionEfficiency {
     sum_eff: f32,
     #[serde(default)]
     n_measurements: u64,
+    #[cfg(any(test, feature = "c1-replay-v1"))]
     #[serde(skip)]
     c1_history_origin: c1_checkpoint::C1CepOrigin,
 }
@@ -115,6 +117,7 @@ impl CompressionEfficiency {
             best_efficiency: f32::NEG_INFINITY,
             sum_eff: 0.0,
             n_measurements: 0,
+            #[cfg(any(test, feature = "c1-replay-v1"))]
             c1_history_origin: c1_checkpoint::C1CepOrigin::native(),
         }
     }

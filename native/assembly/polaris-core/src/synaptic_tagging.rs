@@ -543,4 +543,6 @@ mod tests {
 #[path="synaptic_tagging_restart.rs"]
 mod restart;
 #[cfg(feature = "native-resource-restart-v1")]
-pub(crate) use restart::{TaggerSnapshot,restart_fixtures};
+pub(crate) use restart::TaggerSnapshot;
+#[cfg(all(test, feature = "native-resource-restart-v1"))]
+pub(crate) use restart::restart_fixtures;

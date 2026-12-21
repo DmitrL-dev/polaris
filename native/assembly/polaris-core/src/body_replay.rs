@@ -18,6 +18,7 @@ pub(crate) struct Tape {
 struct Active {
     input: Tape,
     portable: bool,
+    canonical: bool,
     refresh_pid: Option<u32>,
     eviction: Option<usize>,
     sampled: [bool; 12],
@@ -87,6 +88,25 @@ pub(crate) fn take_eviction(cycle: usize) -> Option<usize> {
 }
 
 pub(crate) fn run_with_refresh<T>(input: Tape, cycle: u64, refresh_pid: Option<u32>, eviction: Option<usize>, f: impl FnOnce() -> T) -> T {
+    run_profile(input, cycle, refresh_pid, eviction, false, f)
+}
+
+// Diagnostic v1 has no per-tick input stream. Synthetic telemetry is part of
+// this model only. It cannot reproduce a historical host's physical readings.
+pub(crate) fn canonical_cycle<T>(cycle: u64, f: impl FnOnce() -> T) -> T {
+    let tape = Tape {
+        cycle, unix: 1_700_000_000 + cycle, wall: 1_000_000_000,
+        phases: [0; 12], calls: [0; 12], kernels: vec![], order: Default::default(),
+    };
+    run_profile(tape, cycle, (cycle == 200).then_some(1), None, true, f)
+}
+
+pub(crate) fn canonical() -> bool {
+    CURRENT.with(|slot| slot.borrow().as_ref().is_some_and(|a| a.canonical))
+}
+
+fn run_profile<T>(input: Tape, cycle: u64, refresh_pid: Option<u32>, eviction: Option<usize>,
+                  canonical: bool, f: impl FnOnce() -> T) -> T {
     input.validate(cycle).expect("clock input");
     struct Reset;
     impl Drop for Reset {
@@ -99,7 +119,7 @@ pub(crate) fn run_with_refresh<T>(input: Tape, cycle: u64, refresh_pid: Option<u
             Some(mode) if mode == "portable" => true,
             _ => panic!("unknown body math profile"),
         };
-        s.replace(Some(Active { input, portable, refresh_pid, eviction, sampled: [false;12], timestamp: false,
+        s.replace(Some(Active { input, portable: canonical || portable, canonical, refresh_pid, eviction, sampled: [false;12], timestamp: false,
                                 closed: false, emitted: [false; 7] }));
     });
     let _reset = Reset;
@@ -120,6 +140,11 @@ fn clock(default: u64, f: impl FnOnce(&mut Active) -> u64) -> u64 {
 
 pub(crate) fn phase(i: usize, observed: u64) -> u64 {
     clock(observed, |a| {
+        if a.canonical {
+            assert!(!a.closed && !a.sampled[i], "unexpected phase {i}");
+            a.input.calls[i] = 1;
+            a.input.phases[i] = 1_000_000;
+        }
         assert!(!a.closed && !a.sampled[i] && a.input.calls[i] == 1, "unexpected phase {i}");
         a.sampled[i] = true;
         a.input.phases[i]
@@ -158,7 +183,7 @@ fn serialize<K: Serialize, V: Serialize, S: Serializer>(
         let a = state.as_mut()?;
         if !a.closed { return None; }
         a.emitted[id] = true;
-        Some(a.input.order[id].clone())
+        Some(if a.canonical { (0..map.len()).collect() } else { a.input.order[id].clone() })
     });
     let Some(order) = order else { return map.serialize(serializer); };
     if map.len() != order.len() { return Err(S::Error::custom("map size changed")); }

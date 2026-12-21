@@ -29,6 +29,7 @@ pub(super) struct Request {
     pub(super) used_head_binding:Option<[u8;32]>,
 }
 
+#[cfg(feature = "native-completion-v1")]
 pub(super) fn decode_request_profile(bytes:&[u8],restart_profile:&RestartProfile)->Result<Request,String> {
     if bytes.is_empty() || bytes.len()>MAX_INVOCATION_BYTES {return Err("completion request byte bound".into());}
     wire::bounded_cbor(bytes)?;

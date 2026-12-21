@@ -1,6 +1,17 @@
-# Polaris · One decision at tick 654
+# Polaris · 3,092 actions from the birth graph
 
-[По-русски](README.ru.md) · **Release candidate** · Historical experiment, 24 November 2026
+[По-русски](README.ru.md) · **Release candidate**
+
+Run `bash run-forecast.sh` from a Linux x86-64 Git checkout with the toolchain
+listed below. It writes one JSON record per step and checks the digest of
+the complete sequence. The initial graph, environment seed material and
+operator schedule are included. The forecast has no historical action or
+reward stream. We compared its output with the private history separately.
+See [inputs, controls and limits](FORECAST.md).
+
+## One decision at tick 654
+
+Historical experiment, 24 November 2026.
 
 Would an agent still take the road to node 9 if it lost just the record of food there?
 
@@ -71,7 +82,10 @@ event stopped verification before a report could be written.
 [Private reconstruction](BODY_AUDIT.md#cross-host-reconstruction) matched all
 3,092 serialized bodies on Linux x86-64 and macOS ARM64. It used archived
 clock readings, process metadata, map order, graph energy effects and topic
-eviction choices. Only ticks 634–655 included a joint graph and body replay.
+eviction choices. Within that historical reconstruction, only ticks 634–655
+included a joint graph and body replay. The separate forward model uses
+synthetic telemetry for its private coupled test. Two Linux runs matched
+each other on every body digest. These digests differ from the archive.
 The public fixture tests the graph decision. It excludes the private body
 and replay inputs. See the [release checklist](REVIEW.md).
 

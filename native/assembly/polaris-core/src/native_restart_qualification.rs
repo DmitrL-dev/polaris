@@ -46,6 +46,7 @@ pub fn boundary(owner:&FencedOwner<'_>)->Result<Value,String>{
     validation::validate_records(&records,&history,owner.inner.session.owner)?;
     observe_profile(&owner.inner,&history,&records,&owner.restart_profile)
 }
+#[cfg(test)]
 pub(super) fn observe(inner:&NativePaidOwner<'_>,history:&HistoryBoundary,
     records:&records::Records)->Result<Value,String> {
     observe_profile(inner,history,records,&RestartProfile::Ordinary)

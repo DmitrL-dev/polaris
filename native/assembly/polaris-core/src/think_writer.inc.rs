@@ -37,6 +37,7 @@ impl Resident {
             &s.glife,&self.image.endpoint,&anchor,&old,tx,cap)?;
         self.step_request(ctx,crash,Some(plan.bytes()?))
     }
+    #[cfg(test)]
     fn settle_thinking(&mut self,ctx:&Ctx,receipt:&native_think::Settlement,crash:&Crash)->Result<(),String>{
         self.image.check_executable()?;
         require(!self.poisoned,"poisoned resident")?;

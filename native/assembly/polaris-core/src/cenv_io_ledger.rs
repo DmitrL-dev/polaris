@@ -106,6 +106,7 @@ impl Ledger {
         Ok(Self{dir:dir.to_path_buf(),binding,reserved,next_sequence:next,grants,exists:true,poisoned:false})
     }
     pub(super) fn reserved(&self)->u64{self.reserved}
+    #[cfg(test)]
     pub(super) fn grants(&self)->u64{self.grants}
     pub(super) fn additional(&self,bytes:u64,files:u64)->Result<u64,String>{
         need(!self.poisoned,"failed publication requires reload")?;

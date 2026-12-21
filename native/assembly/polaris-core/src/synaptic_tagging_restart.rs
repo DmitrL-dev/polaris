@@ -53,6 +53,7 @@ impl SynapticTagger {
             c1_origin:super::c1_checkpoint::C1TaggerOrigin::Unproven})
     }
 }
+#[cfg(test)]
 pub(crate) fn restart_fixtures()->Result<serde_json::Value,String>{
     let mut t=SynapticTagger::new();t.tag(3,2,TagReason::Pain,5);t.tag(1,2,TagReason::Eureka,5);t.tick(6);
     let original=t.export_snapshot(8,6)?;let restored=SynapticTagger::restore_snapshot(original.clone(),8,6)?;

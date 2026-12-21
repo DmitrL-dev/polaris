@@ -76,6 +76,9 @@ impl CuriosityDecay {
                 #[cfg(all(test, feature = "astra-continuity-proof", not(feature = "c1-replay-v1")))]
                 let boring = match crate::body_replay::take_eviction(cycle) {
                     Some(rank) => self.tied_candidate(key, boring, rank),
+                    None if crate::body_replay::canonical() => self.topics.keys().copied()
+                        .filter(|k| self.topics[k].familiarity == self.topics[&boring].familiarity)
+                        .max().expect("finite familiarity maximum"),
                     None => boring,
                 };
                 self.topics.remove(&boring);

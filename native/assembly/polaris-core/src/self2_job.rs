@@ -1,5 +1,7 @@
 //! Cursor bookkeeping to embed in an existing owner payload. No ATP tariff or authority is created here.
-use super::{cbor, cursor, decode, hash, need, R};
+use super::{cbor, cursor, hash, need, R};
+#[cfg(test)]
+use super::decode;
 use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
@@ -151,6 +153,7 @@ fn delta(a: cursor::Work, b: cursor::Work) -> R<u64> {
     Ok(total)
 }
 
+#[cfg(test)]
 #[derive(Clone, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(deny_unknown_fields)]
 pub struct Envelope {
@@ -158,6 +161,7 @@ pub struct Envelope {
     pub resident_sha: String,
     pub job: Job,
 }
+#[cfg(test)]
 impl Envelope {
     pub fn validate(&self) -> R<()> {
         need(hash(&self.resident_image) == self.resident_sha, "resident image hash")?;
@@ -167,6 +171,7 @@ impl Envelope {
     pub fn from_bytes(b: &[u8]) -> R<Self> { let v: Self = decode(b)?; v.validate()?; Ok(v) }
 }
 
+#[cfg(test)]
 #[derive(Clone, Serialize, Deserialize)]
 #[serde(deny_unknown_fields)]
 pub enum Request {
@@ -175,6 +180,7 @@ pub enum Request {
 }
 
 /// Validate a saved transition without executing model work or consulting a mutable world.
+#[cfg(test)]
 pub fn validate_transition(before: &Envelope, request: &Request, after: &Envelope) -> R<()> {
     before.validate()?; after.validate()?;
     let mut expected = before.clone();

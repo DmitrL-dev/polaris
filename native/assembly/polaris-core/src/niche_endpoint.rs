@@ -16,7 +16,7 @@ pub(super) enum Stage { Prepared, Paid, Constructed, Activated, Declined }
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub(super) enum Cut { None, AfterPaid, AfterConstructed }
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
-pub(super) enum Error { Revoked, Pending, Duplicate, Healthy, Funds, Interrupted, Corrupt }
+pub(super) enum Error { Revoked, Pending, Duplicate, Healthy, Interrupted, Corrupt }
 #[derive(Debug, Serialize, Deserialize)]
 #[serde(deny_unknown_fields)]
 pub(super) struct Endpoint {
@@ -76,7 +76,6 @@ impl Endpoint {
         self.pending=None;Ok(())
     }
     /// Fixed local self-maintenance rule. No world label or future reward input.
-    pub fn wants_repair(&self,atp:f32)->bool {self.damaged && atp>=PRICE+1.0}
     /// Same ID resumes a known in-memory stage or returns its historical result.
     /// A process restart with an incomplete outer Lease never reaches this method.
     pub fn repair(&mut self,id:u64,atp:&mut f32,cut:Cut)->Result<RepairReceipt,Error> {

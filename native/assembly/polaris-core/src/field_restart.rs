@@ -4,7 +4,9 @@
 //! initializes or resets a field/operator. All public-to-crate restore operations
 //! validate and assemble telemetry before their first target mutation.
 use super::{FieldCognition, ForwardModelTelemetry};
-use crate::nca_reasoning::{NCAReasoning, StabilizerReport};
+use crate::nca_reasoning::StabilizerReport;
+#[cfg(test)]
+use crate::nca_reasoning::NCAReasoning;
 use ndarray::Array1;
 use serde::{Deserialize, Serialize};
 use std::collections::VecDeque;
@@ -216,6 +218,7 @@ impl FieldRuntimeV1 {
         Ok(())
     }
     /// Consume already-existing NCA data; no new/reset/unfold/RNG/native work.
+    #[cfg(test)]
     pub(crate) fn assemble(&self, nca: NCAReasoning, settle_steps: usize, input_gain: f32)
         -> Result<FieldCognition, String>
     {
@@ -227,6 +230,7 @@ impl FieldRuntimeV1 {
 
 /// Source and synthetic-data fixtures only: no Organism, constructor RNG,
 /// forward/settle/native calls, or authority minting.
+#[cfg(test)]
 pub(crate) fn fixtures() -> Result<serde_json::Value, String> {
     use ndarray::{Array2, Array3};
     use serde_json::json;

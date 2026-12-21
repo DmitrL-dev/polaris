@@ -30,6 +30,13 @@
 !/native/
 !/NATIVE.sha256
 !/run-node9.sh
+!/run-forecast.sh
+!/FORECAST.md
+!/birth/
+!/birth/manifests/
+!/birth/manifests/aada871330dc255e0eb4d118188f621a5a7d5f66af7fc29989b797fbf2299ad4.json
+!/birth/chunks-zlib-v1/
+!/birth/chunks-zlib-v1/aada871330dc255e0eb4d118188f621a5a7d5f66af7fc29989b797fbf2299ad4
 !/timing/decisions.json
 !/timing/check-decisions.jq
 !/timing/DECISIONS.md

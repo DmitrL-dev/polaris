@@ -1155,7 +1155,9 @@ mod tests {
 #[path="substrate_sensor_restart.rs"]
 mod restart;
 #[cfg(feature = "native-resource-restart-v1")]
-pub(crate) use restart::{SensorSnapshot,restart_fixtures};
+pub(crate) use restart::SensorSnapshot;
+#[cfg(all(test, feature = "native-resource-restart-v1"))]
+pub(crate) use restart::restart_fixtures;
 
 #[cfg(feature = "c1-replay-v1")]
 pub(crate) mod c1_replay;

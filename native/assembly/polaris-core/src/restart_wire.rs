@@ -1,4 +1,5 @@
 //! Bounded byte-string transport for the joint owner payload. No model or owner.
+#[cfg(test)]
 use serde::{Serialize,Deserialize};
 pub(crate) const MAX_BYTES:usize=128*1024*1024;
 pub(crate) mod bytes {
@@ -37,6 +38,7 @@ pub(crate) fn bounded_cbor(bytes:&[u8])->Result<(),String>{
 }
 
 /// A realistic large transport fixture, independent of all model/owner state.
+#[cfg(test)]
 pub(crate) fn fixtures()->Result<serde_json::Value,String>{
  #[derive(Serialize,Deserialize)]struct Blob(#[serde(with="bytes")]Vec<u8>);
  let mut checks=Vec::new();

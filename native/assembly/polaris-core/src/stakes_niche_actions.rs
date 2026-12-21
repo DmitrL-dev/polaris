@@ -27,6 +27,7 @@ impl NicheImage {
   let passes=ticks.checked_mul(40).and_then(|x|x.checked_add(lag)).ok_or("reserve overflow")?;
   Ok(fixed+ticks as f32+Work{decision:passes,..Work::default()}.price(tariff)?)
  }
+ #[cfg(test)]
  pub fn begin(&mut self,owner:[u8;32],epoch:u64,cycle:usize,atp:&mut f32,tariff:u32,
   a_action:LearnAct,a_gain:f64,a_updates:u64,a_damaged:bool,a_available:bool)->Result<Tick,String>{
   self.begin_with_budget(owner,epoch,cycle,atp,tariff,a_action,a_gain,a_updates,a_damaged,a_available,false)

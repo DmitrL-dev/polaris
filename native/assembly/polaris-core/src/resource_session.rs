@@ -298,6 +298,7 @@ impl ResourceSession {
     /// eta=1, eta=0, identical eta=1 sham at the same next prospective query.
     /// Uses a copied policy cursor and a disposable physiology clone; no draw,
     /// reservation, native tick, environmental effect or learning is published.
+    #[cfg(test)]
     pub(crate) fn next_choice_controls(&self) -> Result<(Decision, Decision, Decision), Error> {
         self.require_quiescent()?;
         if self.controller.rows.len() >= MAX_ROWS { return Err(Error::Capacity); }
@@ -313,10 +314,14 @@ impl ResourceSession {
         Ok((decide(true)?, decide(false)?, decide(true)?))
     }
 
+    #[cfg(test)]
     pub(crate) fn metabolism(&self) -> &Metabolism { &self.metabolism }
+    #[cfg(test)]
     pub(crate) fn active_inference(&self) -> &ActiveInferenceLoop { &self.aif }
+    #[cfg(test)]
     pub(crate) fn committed_count(&self) -> usize { self.controller.rows.len() }
     pub(crate) fn policy_draw_count(&self) -> u64 { self.controller.rng.draw_count() }
+    #[cfg(test)]
     pub(crate) fn environment_draw_count(&self) -> u64 { self.provider.count }
     pub(crate) fn restore_binding(&self) -> SessionBinding {
         SessionBinding { binding_id: self.config.binding_id, epoch: self.config.epoch,
@@ -378,6 +383,7 @@ impl ResourceSession {
     /// No live object is modified. An inactive decoded factor is never installed
     /// or manually reactivated. Genuine replay reconstructs the active model,
     /// world and both cursors, and publication occurs only after a FULL compare.
+    #[cfg(test)]
     pub(crate) fn restore_json(bytes: &[u8], expected: SessionBinding) -> Result<Self, Error> {
         if bytes.is_empty() || bytes.len() > MAX_BYTES { return Err(Error::IncompatibleCheckpoint); }
         let data: SessionCheckpoint = serde_json::from_slice(bytes)

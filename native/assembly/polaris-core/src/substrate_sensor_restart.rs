@@ -120,6 +120,7 @@ impl SubstrateSensor {
     abandoned_cycles:s.abandoned_cycles,dropped_kernel_calls:s.dropped_kernel_calls,..RuntimeCosts::default()}})
  }
 }
+#[cfg(test)]
 pub(crate) fn restart_fixtures()->Result<serde_json::Value,String>{
  let mut s=SubstrateSensor::new();let c=CostContext{dense_model_dim:8,..CostContext::default()};
  s.begin_cycle(c.clone());s.record(CyclePhase::Forward,20);s.record_kernel("kernel",7);s.end_cycle_with_wall(30,c.clone());

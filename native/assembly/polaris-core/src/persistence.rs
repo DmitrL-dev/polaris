@@ -767,6 +767,7 @@ pub fn load_best_snapshot() -> Option<(PersistedState, SnapshotMeta)> {
 
 /// Global recovery must never substitute an unrelated organism for a requested
 /// state path, even when the primary-file loader is in detection-only mode.
+#[cfg(any(test, feature = "persistence_v3"))]
 pub(crate) fn load_best_snapshot_for(state_path: &str) -> Option<(PersistedState, SnapshotMeta)> {
     let anchor = load_lineage_anchor(state_path)?;
     load_best_snapshot_from(&snapshot_dir(), Some(&anchor))

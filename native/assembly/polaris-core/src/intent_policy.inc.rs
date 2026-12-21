@@ -15,15 +15,30 @@ pub(super) struct IntentAttempt {pub proposal:IntentProposal,pub admitted:bool,p
 struct Chosen {action:Action,request:bool}
 enum CycleGate<'a> {
     ObserveOnly(usize),
+    #[cfg(all(test, feature = "astra-continuity-proof", not(feature = "c1-replay-v1")))]
+    Forecast(ExecutorView, usize, &'a mut motor_inquiry::Memory, &'a mut dyn FnMut(&IntentProposal)->Result<(),String>),
     Legacy(&'a mut dyn FnMut(Action)->Result<(),String>),
     Intent(ExecutorView,usize,&'a mut dyn FnMut(&IntentProposal)->Result<(),String>),
 }
 impl CycleGate<'_> {
-    fn valuation_end(&self)->usize {match self {Self::Legacy(_)=>H,Self::Intent(_,end,_)|Self::ObserveOnly(end)=>*end}}
+    fn valuation_end(&self)->usize {
+        match self {
+            Self::Legacy(_)=>H,
+            Self::Intent(_,end,_)|Self::ObserveOnly(end)=>*end,
+            #[cfg(all(test, feature = "astra-continuity-proof", not(feature = "c1-replay-v1")))]
+            Self::Forecast(_,end,_,_)=>*end,
+        }
+    }
     fn choose(&mut self,ag:&mut Agent,o:&Obs)->Result<Chosen,String> {
         match self {
             Self::ObserveOnly(_)=>{ag.observe(o);Ok(Chosen{action:Action::Idle,request:false})},
             Self::Legacy(gate)=>ag.propose(o).admit(*gate).map(|action|Chosen{action,request:true}),
+            #[cfg(all(test, feature = "astra-continuity-proof", not(feature = "c1-replay-v1")))]
+            Self::Forecast(view,end,memory,gate) => {
+                memory.begin_tick();
+                let access = motor_inquiry::Access::forecast(o.t, view.uses < super::port::SERVICE);
+                memory.choose(ag,o,*view,*end,access,*gate)
+            }
             Self::Intent(view,end,gate)=>{
                 let draft=ag.propose_intent(o,*view,*end);
                 let proposal=draft.intent.as_ref().expect("intent draft");
@@ -103,6 +118,12 @@ impl GraphLife {
             assert!(attempt.is_none());let r=gate(p);
             attempt=Some(IntentAttempt{proposal:p.clone(),admitted:r.is_ok(),error:r.as_ref().err().cloned()});r
         };
+        #[cfg(all(test, feature = "astra-continuity-proof", not(feature = "c1-replay-v1")))]
+        let mut context = match self.forecast_memory.as_deref_mut() {
+            Some(memory) => CycleGate::Forecast(view,end,memory,&mut record),
+            None => CycleGate::Intent(view,end,&mut record),
+        };
+        #[cfg(not(all(test, feature = "astra-continuity-proof", not(feature = "c1-replay-v1"))))]
         let mut context=CycleGate::Intent(view,end,&mut record);
         let performed=match (&mut self.life,&mut self.environment_v1) {
             (GenMind::Parent(p),None)=>p.cycle_dispatch(&mut context),

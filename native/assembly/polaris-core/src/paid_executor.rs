@@ -11,8 +11,11 @@ pub(super) struct Execution {
     pub repair:Option<port::RepairReceipt>,
     pub hm_before_service:Option<String>,pub hm_after_service:Option<String>,
 }
+#[cfg(test)]
 fn need(v:bool,s:&str)->Result<(),String>{if v{Ok(())}else{Err(format!("PAID_EXECUTOR: {s}"))}}
+#[cfg(test)]
 fn value(e:&port::Endpoint)->Value {serde_json::to_value(e).expect("endpoint serializer")}
+#[cfg(test)]
 pub(super) fn cycle(g:&mut graph::GraphLife,ep:&mut port::Endpoint,id:u64,
     incoming:Option<(&graph::ReceiptAnchor,&[u8],&graph::OutcomeReceipt)>,
     phase:&mut dyn FnMut(&graph::GraphLife,&port::Endpoint,&port::RepairReceipt)->Result<(),String>)

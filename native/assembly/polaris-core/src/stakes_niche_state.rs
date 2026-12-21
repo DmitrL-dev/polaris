@@ -11,7 +11,6 @@ use sha2::{Digest,Sha256};
 #[path="niche_supply.rs"] mod supply;
 use crate::restart_wire as wire;
 #[path="stakes_niche_actions.rs"] mod actions;
-pub(super) use actions::Tick;
 fn require(b:bool,s:&str)->Result<(),String>{if b{Ok(())}else{Err(s.into())}}
 fn seed(owner:[u8;32],stream:&[u8])->u64{
  let mut h=Sha256::new();h.update(b"NNICHE1/");h.update(stream);h.update(owner);
@@ -99,6 +98,7 @@ impl NicheImage {
 
 /// Component runner linked against actual core modules. It creates inert test-world data
 /// only; no canonical path, owner constructor, Lease or native run_cycle is called.
+#[cfg(feature = "native-resident-niche-v1")]
 pub fn niche_state_qualification()->Result<Value,String>{
  let owner=[0x4e;32];let mut n=NicheImage::activate(owner,14,66,100.,[1;32],[2;32])?;
  let initial=n.encode()?;

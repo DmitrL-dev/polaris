@@ -411,6 +411,7 @@ pub(crate) fn restore(s: &RuntimeSidecar, o: &mut Organism) -> Result<(), String
 
 /// Finite synthetic DTO checks. Constructs no Organism, field, sensor, or native
 /// cycle, and makes no assertion that a real owner was restarted/executed.
+#[cfg(test)]
 pub(crate) fn fixtures() -> Result<serde_json::Value, String> {
     use crate::hypothalamus::Niche;
     let mut mortality = MortalityClock::new(1500.0);
