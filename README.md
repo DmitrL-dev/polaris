@@ -68,8 +68,10 @@ byte for byte in four controlled checks. The last one used eight fixture
 files with the original data directory masked. Removing the predecessor
 event stopped verification before a report could be written.
 
-A private [single-step check](BODY_AUDIT.md#reconstructing-tick-654) reproduced
-the complete body at tick 654 using recorded clock readings and map order.
+[Private reconstruction](BODY_AUDIT.md#cross-host-reconstruction) matched all
+3,092 serialized bodies on Linux x86-64 and macOS ARM64. It used archived
+clock readings, process metadata, map order, graph energy effects and topic
+eviction choices. Only ticks 634–655 included a joint graph and body replay.
 The public fixture tests the graph decision. It excludes the private body
 and replay inputs. See the [release checklist](REVIEW.md).
 

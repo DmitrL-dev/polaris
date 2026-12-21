@@ -24,7 +24,7 @@ use std::fs::{self,File,OpenOptions};
 use std::io::{Read,Write};
 use std::path::{Path,PathBuf};
 #[path="resident_endpoint.rs"] mod port;
-#[path="restart_wire.rs"] mod wire;
+use crate::restart_wire as wire;
 #[path="stakes_chunk_store.rs"] mod chunks;
 const PILOT_ROOT:&str="/nonexistent/polaris-fixtures/20261028/nrsense4b_001/pilot_work";
 const LIFE_ROOT:&str="/nonexistent/polaris-fixtures/20261028/nrsense4b_001/native_work";

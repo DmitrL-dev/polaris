@@ -77,7 +77,71 @@ The live snapshot format is unchanged.
 | Replay inputs | `7f39b967dc18569cdc4e06ca587a5bdff11de2838d62628ed7967126ee32cd64` |
 | Reconstruction receipt | `623fe73166c0fdaba59ac05d2138018445495c26bfea0bb69f860ae9b2733290` |
 
-## What remains before full-body replay
+## Cross-host reconstruction
+
+Starting from the birth snapshot, the test ran 3,092 consecutive native
+cycles on Linux x86-64 and macOS ARM64. After every cycle the serialized
+body matched the length and SHA-256 in the archived event. The next cycle
+used the in-memory result. No intermediate body was loaded. Both complete
+lists of per-tick digests matched. The last digest was
+`1d839f5fc6e8bd1aaeb225bff456c83ec05fd1c3ebe1adbd1f025bf6dafc7540`.
+
+This was **retrospective reconstruction with archived inputs**. In particular,
+the full run supplied each graph energy effect and used later snapshots to
+resolve ties. It cannot show what decisions would emerge from birth alone.
+A separate 22-step run started at 633 and advanced the graph, endpoint and
+body together through 655. It checked each action, execution, receipt,
+environment transition, graph checkpoint and body. That window precedes
+the first eviction. The public fixture covers only the Node 9 intervention.
+
+### Where the unassisted comparisons diverged
+
+- On ARM64 the native activation differed at tick 634. A separate comparison
+  at 654 isolated one float32 step in each of 1,024 self-state entries.
+  The portable test mode uses `libm::expm1f` to evaluate tanh for small inputs.
+  Linux used its native tanh. Ordinary runs retain the original activation.
+- At 200, the body recorded its process ID. We recovered the historical
+  reading from the archived snapshot at 633. Replay only uses this number
+  as serialized telemetry. Host queries use the actual process ID.
+- At 1,000, the identity reference read the system clock independently.
+  Replay used the recorded working-memory second for that cycle.
+- At 1,025, the topic map exceeded its 1,024-entry capacity. The original
+  maximum selection keeps the last equal candidate in hash iteration order.
+  A different tied topic disappeared even with the serialization order fixed.
+  The unassisted choice therefore changed the contents of memory.
+
+For the 2,068 evictions, the private reader compared consecutive archived
+key sets and recorded the removed key's rank in the sorted prior keys,
+or 1,024 for the newly inserted candidate. In 1,550 cases the previous
+iteration tail disappeared. In six cases the new candidate disappeared.
+The test checks that each selected candidate has maximal familiarity.
+These ranks encode historical outcomes. They do not predict them.
+
+### Verification boundaries
+
+The ignored Rust test `archived_body_trajectory` requires private data.
+Its `window` mode replays the graph segment. The `life` mode supplies graph
+effects without eviction ranks. Only `retrospective` uses those ranks.
+The Mac used `DOT_BODY_MATH=portable`. The x86-64 run left it unset.
+Source builds used Rust 1.98.1 on both machines. All replay hooks are
+test-only.
+
+The following digests identify private records. The list digest covers
+one ASCII line per tick with decimal tick, a space, lowercase SHA-256 and LF.
+The list comparison used awk and cmp outside Rust and the recorders.
+
+| Record | SHA-256 |
+|---|---|
+| Archive extraction | `b930c35ca75171c102e3e834a9e67ccbed3db350c921c59803e60031b6e9a0d9` |
+| Eviction extraction | `1285ce1a70d6566646af8f6ad2294b4a446eadc4de49e1711f5f7505acf2cfae` |
+| Linux trajectory receipt | `8d5c587b2d4aa8fe0a7f0e6881bb3f59b0bafb8d3bba0df0fdbb9d190afe0557` |
+| Mac trajectory receipt | `1bd0ba43e7d8b58280bade539008a907b33623de19db63691c0fac77595b26e2` |
+| Matched digest list | `d59eaf7782898a1f895f6c9a6e6f00acfaa49586ef75b7effad30a65916e972b` |
+
+## What remains before independent full replay
+
+Record external inputs at their point of use and version a deterministic
+tie rule for new trajectories. Preserve legacy readers for older snapshots.
 
 1. Retain per-cycle UTC seconds, phase timings, kernel timings and the whole
    cycle duration at the points where the original run consumed them.
@@ -91,7 +155,8 @@ The live snapshot format is unchanged.
    with altered time and map order. Never drop fields or rewrite prior hashes
    to turn a mismatch into a pass.
 
-This audit explains observed differences. Full replay remains unverified.
+Reproducing all graph decisions from birth without archived outcomes
+remains unverified.
 The effect of timing on later decisions outside the window is unknown.
 
 ## Evidence digests (SHA-256)

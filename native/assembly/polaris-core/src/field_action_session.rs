@@ -418,7 +418,7 @@ impl<I: WorldChoice> BoundedWorld<I> {
         let actual_position = self.read_position();
         let applied = self.applied.ok_or(ActionSessionError::WorldMismatch)?;
         if applied.acceptance != acceptance || self.revision != acceptance.world_revision
-            || actual_position != applied.after_position
+            || actual_position != applied.after_position()
         {
             return Err(ActionSessionError::WorldMismatch);
         }
@@ -732,7 +732,7 @@ impl ActionSession {
     ) -> Result<(), ActionSessionError> {
         self.preflight(owner, binding)?;
         if self.data.forward_sequence >= MAX_FORWARDS { return Err(ActionSessionError::ForwardLimit); }
-        if self.data.logical_actions >= self.data.config.max_actions && self.data.pending.is_none() {
+        if self.data.logical_actions >= self.config().max_actions && self.data.pending.is_none() {
             return Err(ActionSessionError::ActionLimit);
         }
         Ok(())
@@ -856,7 +856,7 @@ impl ActionSession {
         if frame.forward_sequence != self.data.forward_sequence || frame.forward_sequence <= self.data.last_choice_forward {
             return Err(ActionSessionError::StaleFrame);
         }
-        if self.data.logical_actions >= self.data.config.max_actions { return Err(ActionSessionError::ActionLimit); }
+        if self.data.logical_actions >= self.config().max_actions { return Err(ActionSessionError::ActionLimit); }
         let experience = self.data.experience.as_ref().ok_or(ActionSessionError::ModeMismatch)?;
         if frame.goal_observation != Some(request.identity)
             || request.identity.forward_sequence != frame.forward_sequence
@@ -916,7 +916,7 @@ impl ActionSession {
         if frame.forward_sequence != self.data.forward_sequence || frame.forward_sequence <= self.data.last_choice_forward {
             return Err(ActionSessionError::StaleFrame);
         }
-        if self.data.logical_actions >= self.data.config.max_actions { return Err(ActionSessionError::ActionLimit); }
+        if self.data.logical_actions >= self.config().max_actions { return Err(ActionSessionError::ActionLimit); }
         let scores = match (score(&self.data.head[0], &frame.features), score(&self.data.head[1], &frame.features)) {
             (Ok(a), Ok(b)) => [a, b],
             _ => { self.revoke(); return Err(ActionSessionError::NonFinite); }

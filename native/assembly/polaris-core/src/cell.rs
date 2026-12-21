@@ -348,7 +348,11 @@ impl PolarRecurrentCell {
         raw_self = &raw_self * (1.0 - cof * 0.1) + &Array1::from_elem(self.d_model, cof * 0.1);
 
         self.self_state = &self.self_state * (1.0 - self.self_alpha) + &raw_self * self.self_alpha;
-        self.self_state = self.self_state.mapv(|v| v.tanh());
+        #[cfg(all(test, feature = "astra-continuity-proof", not(feature = "c1-replay-v1")))]
+        let activation = crate::body_replay::self_activation;
+        #[cfg(not(all(test, feature = "astra-continuity-proof", not(feature = "c1-replay-v1"))))]
+        let activation = f32::tanh;
+        self.self_state = self.self_state.mapv(activation);
     }
 
     /// Эшелон 3: аллостатическая регуляция

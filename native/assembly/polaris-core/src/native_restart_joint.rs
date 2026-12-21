@@ -8,7 +8,7 @@ use crate::persistence::PersistedState;
 use crate::persistence_v2;
 use crate::internal_resource_choice::resource_session::restart_history::HistoryBoundary;
 
-#[path="restart_wire.rs"] mod wire;
+use crate::restart_wire as wire;
 #[path="native_restart_records.rs"] pub(in crate::internal_resource_choice) mod records;
 #[path="native_restart_validation.rs"] mod validation;
 #[cfg(feature="native-joint-restart-qualification-v1")]
@@ -45,6 +45,7 @@ impl RestartProfile {
             (_,true)=>"unsupported-completed-profile",
         }
     }
+    #[cfg(feature="native-invocation-v1")]
     fn binding_digest(&self)->Option<[u8;32]> {
         match self {Self::Ordinary=>None,Self::UsedHead(expected)=>Some(expected.digest())}
     }
@@ -143,9 +144,6 @@ fn sensor_link(sensor:&crate::substrate_sensor::SubstrateSensor,org:&Organism)->
         _=>Err("sensor/owner exit boundary mismatch".into()),
     }
 }
-fn encode(inner:&NativePaidOwner<'_>,epoch:u64)->Result<Vec<u8>,String> {
-    encode_profile(inner,epoch,&RestartProfile::Ordinary)
-}
 fn encode_profile(inner:&NativePaidOwner<'_>,epoch:u64,restart_profile:&RestartProfile)->Result<Vec<u8>,String> {
     profile()?;if epoch==0 {return Err("zero fencing epoch".into());}
     let history=inner.restart_history_data().map_err(fail)?;
@@ -197,9 +195,7 @@ fn encode_envelope_bounded(envelope:&Envelope,limit:usize)->Result<Vec<u8>,Strin
 }
 
 struct Prepared {org:Organism,history:HistoryBoundary,records:records::Records,epoch:u64,completed:bool,restart_profile:RestartProfile}
-fn decode(bytes:&[u8],head:Head)->Result<Prepared,String> {
-    decode_admitted(bytes,head,false)
-}
+#[cfg(feature="native-joint-restart-qualification-v1")]
 fn decode_admitted(bytes:&[u8],head:Head,allow_completed:bool)->Result<Prepared,String> {
     decode_admitted_profile(bytes,head,allow_completed,&RestartProfile::Ordinary)
 }

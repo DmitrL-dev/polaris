@@ -284,14 +284,14 @@ impl DeepThinkingManager {
         Self::default()
     }
 
-    /// Read-only access for existing component fixtures, in every test cfg.
-    #[cfg(test)]
+    /// Read-only access for existing component fixtures, in the replay and reflection suites.
+    #[cfg(all(test, any(feature = "c1-replay-v1", all(feature = "postagi_cpu_full", target_os = "linux"))))]
     pub(crate) fn c1_test_active_windows(&self) -> &HashMap<String, ThinkingWindow> {
         &self.active_windows
     }
 
     /// Deliberately arbitrary fixture state never certifies a native map origin.
-    #[cfg(test)]
+    #[cfg(all(test, any(feature = "c1-replay-v1", all(feature = "postagi_cpu_full", target_os = "linux"))))]
     pub(crate) fn c1_test_insert_unproven(&mut self, key: String, value: ThinkingWindow) {
         #[cfg(feature = "c1-replay-v1")]
         { self.c1_active_origin = c1_active::C1ActiveOrigin::Unproven; }

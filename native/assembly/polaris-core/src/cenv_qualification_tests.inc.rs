@@ -122,6 +122,18 @@ mod cenv_qualification_tests {
                 let mut resident=Resident::load(&ctx)?;
                 require(resident.image.cycle==436 && resident.state.as_ref().ok_or("state")?.owner.metabolism.atp==194.0,"saved ATP/cycle")?;
                 let armed=resident.enter_cenv(&ctx,Path::new("/work/QUALIFICATION_CONTEXT.json"))?;
+                // An armed environment must reject a Think settlement before opening an invocation.
+                let before=resident.image.encode()?;
+                let invalid=native_think::Settlement{
+                    schema:"polaris-native-think-settlement-v1".into(),
+                    before_image_sha:hex(&digest(&before)),before_state_sha:String::new(),
+                    proposal:self2_work::job::Proposal{job:String::new(),attempt:1,cursor_sha:String::new(),cap:1},
+                    output:None,mode:None,
+                };
+                assert_eq!(resident.settle_thinking(&ctx,&invalid,&None).unwrap_err(),
+                           "CENV1 new Think settlement is HOLD");
+                assert_eq!(resident.image.encode()?,before);
+                assert!(!resident.poisoned);
                 require(resident.image.cycle==436 && resident.image.generation==17 && !Path::new("/work/CALLS.jsonl").exists(),"entry ran action")?;
                 println!("QUALIFICATION_RESULT {}",json!({"phase":phase,"status":"PASS","armed":armed,
                     "authority_identity":hex(&ctx.authority_identity()),"historical_identity":hex(&ctx.identity()),

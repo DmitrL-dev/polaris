@@ -37,12 +37,14 @@ snapshot. Do not use it for live operation or recovery of an existing life.
 - [x] Check timing under CPU restriction. See [paired measurements](timing/DECISIONS.md).
 - [x] Confirm owner authorization for the core and restart authority under
   MITNC-1.0 with collective attribution. Keep [third-party notices](THIRD_PARTY.md).
-- [ ] Independent operator reproduction on a second host.
+- [x] Compare the complete archived body trajectory on x86-64 and ARM64.
+- [ ] Have an independent operator reproduce Node 9 on a separate host.
 
 ## Distinct research questions
 
-One historical body was reconstructed using archived timing and key order.
-Multi-step body replay remains unresolved. See [body audit](BODY_AUDIT.md) for the
+[Cross-host reconstruction](BODY_AUDIT.md#cross-host-reconstruction) matched
+3,092 archived bodies with external inputs and recorded eviction choices.
+See the [body audit](BODY_AUDIT.md) for the
 timing mechanism and map ordering. The scope of the historical graph test
 does not include a deterministic restart of the whole organism. A six-step
 controlled timing comparison cannot establish invariance over all trajectories.
@@ -77,6 +79,38 @@ the owner factory. For isolated runs, set `POLARIS_VOICE_ARTIFACT_PATH`
 to a fresh absolute path in a writable test directory.
 
 ## Candidate validation
+
+The locked library test build with `--no-default-features --features
+astra-continuity-proof` produced zero warnings on Linux x86-64 and macOS
+ARM64 with Rust 1.98.1. This resolves the 28 warnings from the previous
+Linux test build. A separate Mac library check during development with
+`native-invocation-qualification-v1`, `native-postrepair-memory-v1` and
+`native-resident-compute-v1` added produced 69 warnings (66 unused code
+and three unused imports). The clean build claim covers only the test profile.
+
+The Linux suite ran 2,952 distinct tests in isolated processes, including
+all 2,943 original names and 19 normally ignored tests. Of those, 2,950
+passed and two `crash_child` helpers exited with the expected SIGABRT
+(status 134). Both `crash_publication_retry` parents passed, as did the
+full recovery phase and the 22-step trajectory window. The Node 9 report
+matched the original SHA-256 above. The recorder measured 1,675.23 seconds
+and confirmed unchanged inputs and source. Counts and name comparisons
+used shell utilities on the logs outside Rust and the recorder.
+
+The same operator ran both [trajectory checks](BODY_AUDIT.md).
+The machines used different math paths, so their elapsed times cannot
+isolate the effect of processor speed.
+
+| Artifact | SHA-256 |
+|---|---|
+| Native file manifest | `7e963a310fbaec76e962b7ac191f2e56b20f069fa7d8b123d8f566756852995e` |
+| Linux test build receipt | `2cd4624f931cac181fd928451d739a0b31c67ce4719c9481096b2501c621def4` |
+| Mac test build receipt | `0d3083629e8a114caa18b6299e4f8ed54c7b6ba6c772e6a928191f424b0767c0` |
+
+Linux full suite receipt SHA-256
+`f84fa8896992b9fb2371cc5476c9d614113f171af65f3a7bb01e58a04873b888`
+
+## Validation at local commit 59ef1b9
 
 Linux x86-64, Rust 1.98.1, locked offline library tests with
 `--no-default-features --features astra-continuity-proof`, optimization

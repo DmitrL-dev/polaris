@@ -5498,6 +5498,7 @@ dependencies = [
  "futures-util",
  "hkdf",
  "image",
+ "libm",
  "matrixmultiply",
  "mimalloc",
  "native_restart_authority_v1",

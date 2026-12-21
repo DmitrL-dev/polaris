@@ -5,8 +5,7 @@ use super::*;
 use super::super::{Action,NetEnergy,validate_context,energy_value,ticks,boundary_debit};
 use super::super::mechanics::{WorldCheckpoint,Outcome,INITIAL_RESERVE_TICKS,
     ATTEMPT_COST_TICKS,MAX_PORTION_TICKS};
-#[path="restart_wire.rs"]
-mod wire;
+use crate::restart_wire as wire;
 
 #[derive(Serialize,Deserialize)]
 #[serde(deny_unknown_fields)]

@@ -2,8 +2,7 @@
 use super::*;
 use serde::{Deserialize, Serialize};
 use sha2::{Digest, Sha256};
-#[path = "restart_wire.rs"]
-mod wire;
+use crate::restart_wire as wire;
 
 fn check(value: bool, reason: &str) -> Result<(), String> {
     if value { Ok(()) } else { Err(reason.into()) }
@@ -142,11 +141,13 @@ pub(super) fn encode_session(session: &StakesLifeSession<'_>) -> Result<Vec<u8>,
 
 /// Explicit data-codec contract; the caller derives the exact count from its admitted Image.
 /// This returns inert parts and grants no authority. Default restore/encode stay strict.
+#[cfg(feature = "native-resident-compute-v1")]
 pub(super) fn restore_parts_lfp_cues(bytes:&[u8],expected:u64)->Result<(Organism,World,Controller,usize,bool),String>{
     let(e,o)=decode_data_lfp_cues(bytes,Some(expected))?;
     let(world,controller,cycle,dead)=e.data.restore_data_lfp_cues(Some(expected))?;
     Ok((o,world,controller,cycle,dead))
 }
+#[cfg(feature = "native-resident-compute-v1")]
 pub(super) fn encode_session_lfp_cues(session:&StakesLifeSession<'_>,expected:u64)->Result<Vec<u8>,String>{
     crate::bounded_cbor::encode_raw(&capture_lfp_cues(session,Some(expected))?,wire::MAX_BYTES).map_err(|e|e.to_string())
 }

@@ -51,6 +51,8 @@ pub mod internal_resource_choice;
 pub use internal_resource_choice::resource_session::resource_owner_session;
 #[cfg(feature = "native-stakes-life-v1")]
 pub mod stakes_life;
+#[cfg(feature = "native-resource-restart-v1")]
+mod restart_wire;
 pub mod organism_field_action;
 pub mod field_rule_contract;
 pub mod live_field_provenance;

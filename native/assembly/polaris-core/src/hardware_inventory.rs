@@ -481,6 +481,9 @@ impl HardwareInventory {
     /// Runtime detection of x86/x86_64 ISA features. На non-x86 платформах
     /// возвращает пустой Vec.
     fn detect_isa_features() -> Vec<String> {
+        #[cfg(not(any(target_arch = "x86", target_arch = "x86_64")))]
+        let feats = Vec::new();
+        #[cfg(any(target_arch = "x86", target_arch = "x86_64"))]
         let mut feats = Vec::new();
 
         #[cfg(any(target_arch = "x86", target_arch = "x86_64"))]

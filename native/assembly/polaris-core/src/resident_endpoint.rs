@@ -16,7 +16,7 @@ pub(super) enum Stage { Prepared, Paid, Constructed, Activated, Declined }
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub(super) enum Cut { None, AfterPaid, AfterConstructed }
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
-pub(super) enum Error { Revoked, Pending, Duplicate, Healthy, Funds, Interrupted, Corrupt }
+pub(super) enum Error { Revoked, Pending, Duplicate, Healthy, Interrupted, Corrupt }
 #[derive(Debug, Serialize, Deserialize)]
 #[serde(deny_unknown_fields)]
 pub(super) struct Endpoint {
@@ -67,7 +67,7 @@ impl Endpoint {
     }
     pub fn begin_request(&mut self, token:Token, id:u64)->Result<(),Error> {
         self.check(token)?;
-        if id<=self.last_operation {return Err(Error::Duplicate);}
+        self.check_operation(id)?;
         self.pending=Some(id);self.last_operation=id;Ok(())
     }
     pub fn finish_request(&mut self,id:u64)->Result<(),Error> {

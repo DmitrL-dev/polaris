@@ -120,6 +120,10 @@ impl BodySchema {
         self.own_pid = std::process::id();
         self.refresh_sysinfo();
         self.refresh_gpu();
+        #[cfg(all(test, feature = "astra-continuity-proof", not(feature = "c1-replay-v1")))]
+        {
+            self.own_pid = crate::body_replay::observed_pid(cycle, self.own_pid);
+        }
         self.last_update_cycle = cycle;
 
         // Log changes if significant drift

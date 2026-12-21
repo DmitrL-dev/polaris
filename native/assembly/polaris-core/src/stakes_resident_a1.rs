@@ -39,7 +39,7 @@ use std::fs::{self,File,OpenOptions};
 use std::io::{Read,Write};
 use std::path::{Path,PathBuf};
 #[path="resident_endpoint.rs"] mod port;
-#[path="restart_wire.rs"] mod wire;
+use crate::restart_wire as wire;
 #[path="stakes_chunk_store.rs"] mod chunks;
 #[path="nrgraph10_graph.rs"] mod graph;
 #[path="receipt_history.rs"] mod receipt_history;
@@ -1320,11 +1320,6 @@ fn dry_life_self(k:usize)->Value{
 /// ATP/1000; switch to the first best variant if it beats the current one by more than 1 tick. Imagined lives run on
 /// copies (graph, Endpoint) with no repair phase: nothing is written, no native RNG is drawn. lg3 uses NINHERIT1's
 /// generation-3 seeds.
-fn nl_evaluate(g:&mut graph::GraphLife,ep:&port::Endpoint,identity:[u8;32],epoch:u64,op:u64,k:usize,t:usize,gen3:bool)->Option<Value>{
-    let mut ticks=0u64;
-    nl_evaluate_counted(g,ep,identity,epoch,op,k,t,gen3,&mut ticks)
-}
-
 fn nl_evaluate_counted(g:&mut graph::GraphLife,ep:&port::Endpoint,identity:[u8;32],epoch:u64,op:u64,k:usize,t:usize,gen3:bool,ticks:&mut u64)->Option<Value>{
     let end=g.temporal_horizon().expect("validated Self2 clock");
     let current=g.lineage_flags();
@@ -1457,3 +1452,11 @@ include!("continuation_probe.inc.rs");
 
 #[cfg(test)]
 include!("node9_resident_test.inc.rs");
+
+#[cfg(all(test, feature = "astra-continuity-proof", not(feature = "c1-replay-v1")))]
+#[path = "body_trajectory.rs"]
+mod body_trajectory;
+
+#[cfg(test)]
+#[path = "resident_contract_tests.rs"]
+mod resident_contract_tests;

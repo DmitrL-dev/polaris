@@ -28,7 +28,7 @@ use std::fs::{self,File,OpenOptions};
 use std::io::{Read,Write};
 use std::path::{Path,PathBuf};
 #[path="resident_endpoint.rs"] mod port;
-#[path="restart_wire.rs"] mod wire;
+use crate::restart_wire as wire;
 #[path="stakes_chunk_store.rs"] mod chunks;
 #[path="nrgraph6_graph.rs"] mod graph;
 const ROOT_BASE:&str="/nonexistent/polaris-fixtures/20261031/nrgraph6_001";

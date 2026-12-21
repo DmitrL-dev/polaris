@@ -8,7 +8,7 @@ use std::fs::{self,File,OpenOptions};
 use std::io::{Read,Write};
 use std::path::{Path,PathBuf};
 #[path="resident_endpoint.rs"] mod port;
-#[path="restart_wire.rs"] mod wire;
+use crate::restart_wire as wire;
 const ROOT:&str="/nonexistent/polaris-fixtures/20261028/resident2_001/native_work";
 const SCHEMA:&str="resident2-owned-stakes-life-v1";
 fn require(b:bool,s:&str)->Result<(),String>{if b{Ok(())}else{Err(s.into())}}

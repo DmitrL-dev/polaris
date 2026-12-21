@@ -73,11 +73,28 @@ impl CuriosityDecay {
                 })
                 .map(|(&k, _)| k)
             {
+                #[cfg(all(test, feature = "astra-continuity-proof", not(feature = "c1-replay-v1")))]
+                let boring = match crate::body_replay::take_eviction(cycle) {
+                    Some(rank) => self.tied_candidate(key, boring, rank),
+                    None => boring,
+                };
                 self.topics.remove(&boring);
             } else {
                 break;
             }
         }
+    }
+
+    #[cfg(all(test, feature = "astra-continuity-proof", not(feature = "c1-replay-v1")))]
+    fn tied_candidate(&self, inserted: u64, maximum: u64, rank: usize) -> u64 {
+        let mut old: Vec<_> = self.topics.keys().copied().filter(|&x| x != inserted).collect();
+        assert_eq!(old.len(), self.max_topics);
+        old.sort_unstable();
+        old.push(inserted);
+        let candidate = old[rank];
+        assert_eq!(self.topics[&candidate].familiarity, self.topics[&maximum].familiarity,
+                   "recorded eviction is not a maximum");
+        candidate
     }
 
     /// Topics sorted by novelty (least familiar first).

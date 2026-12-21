@@ -671,6 +671,9 @@ pub fn compute_tuple(
         .map(|d| d.as_secs())
         .unwrap_or(0);
 
+    #[cfg(all(test, feature = "astra-continuity-proof", not(feature = "c1-replay-v1")))]
+    let now = crate::body_replay::identity_time(now);
+
     IdentityInvariantTuple {
         koopman_scalar,
         nca_signature,

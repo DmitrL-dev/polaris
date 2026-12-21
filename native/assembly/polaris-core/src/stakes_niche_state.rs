@@ -9,7 +9,7 @@ use sha2::{Digest,Sha256};
 #[path="niche_endpoint.rs"] mod endpoint;
 #[path="niche_search.rs"] mod search;
 #[path="niche_supply.rs"] mod supply;
-#[path="restart_wire.rs"] mod wire;
+use crate::restart_wire as wire;
 #[path="stakes_niche_actions.rs"] mod actions;
 pub(super) use actions::Tick;
 fn require(b:bool,s:&str)->Result<(),String>{if b{Ok(())}else{Err(s.into())}}

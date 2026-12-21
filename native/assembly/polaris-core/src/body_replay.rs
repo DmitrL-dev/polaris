@@ -17,6 +17,9 @@ pub(crate) struct Tape {
 
 struct Active {
     input: Tape,
+    portable: bool,
+    refresh_pid: Option<u32>,
+    eviction: Option<usize>,
     sampled: [bool; 12],
     timestamp: bool,
     closed: bool,
@@ -25,6 +28,17 @@ struct Active {
 
 thread_local! {
     static CURRENT: RefCell<Option<Active>> = const { RefCell::new(None) };
+}
+
+// Cross-platform diagnostic for the small self-state inputs in the archive.
+// Preserve the host path outside replay and for the native comparison arm.
+pub(crate) fn self_activation(x: f32) -> f32 {
+    if !CURRENT.with(|s| s.borrow().as_ref().is_some_and(|a| a.portable)) {
+        return x.tanh();
+    }
+    assert!(x.is_finite() && x.abs() < 1.0, "unsupported activation range");
+    let t = libm::expm1f(-2.0 * x.abs());
+    (-t / (2.0 + t)).copysign(x)
 }
 
 fn valid_ranks(ranks: &[usize]) -> bool {
@@ -50,6 +64,29 @@ impl Tape {
 }
 
 pub(crate) fn run<T>(input: Tape, cycle: u64, f: impl FnOnce() -> T) -> T {
+    run_with_refresh(input, cycle, None, None, f)
+}
+
+// Only a serialized sensor reading. Never query the host using this PID.
+pub(crate) fn observed_pid(cycle: usize, actual: u32) -> u32 {
+    CURRENT.with(|slot| {
+        let mut state = slot.borrow_mut();
+        let Some(active) = state.as_mut() else { return actual };
+        assert_eq!(cycle as u64, active.input.cycle);
+        active.refresh_pid.take().expect("missing or duplicate PID sample")
+    })
+}
+
+pub(crate) fn take_eviction(cycle: usize) -> Option<usize> {
+    CURRENT.with(|slot| {
+        let mut state = slot.borrow_mut();
+        let active = state.as_mut()?;
+        assert_eq!(cycle as u64, active.input.cycle);
+        active.eviction.take()
+    })
+}
+
+pub(crate) fn run_with_refresh<T>(input: Tape, cycle: u64, refresh_pid: Option<u32>, eviction: Option<usize>, f: impl FnOnce() -> T) -> T {
     input.validate(cycle).expect("clock input");
     struct Reset;
     impl Drop for Reset {
@@ -57,7 +94,12 @@ pub(crate) fn run<T>(input: Tape, cycle: u64, f: impl FnOnce() -> T) -> T {
     }
     CURRENT.with(|s| {
         assert!(s.borrow().is_none(), "nested replay");
-        s.replace(Some(Active { input, sampled: [false;12], timestamp: false,
+        let portable = match std::env::var_os("DOT_BODY_MATH").as_deref() {
+            None => false,
+            Some(mode) if mode == "portable" => true,
+            _ => panic!("unknown body math profile"),
+        };
+        s.replace(Some(Active { input, portable, refresh_pid, eviction, sampled: [false;12], timestamp: false,
                                 closed: false, emitted: [false; 7] }));
     });
     let _reset = Reset;
@@ -65,6 +107,8 @@ pub(crate) fn run<T>(input: Tape, cycle: u64, f: impl FnOnce() -> T) -> T {
     CURRENT.with(|s| {
         let state = s.borrow();
         let a = state.as_ref().unwrap();
+        assert!(a.refresh_pid.is_none(), "unused PID sample");
+        assert!(a.eviction.is_none(), "unused topic tie");
         assert!(a.timestamp && a.closed && a.emitted.iter().all(|x| *x), "incomplete replay");
     });
     result
@@ -89,6 +133,12 @@ pub(crate) fn wall(cycle: u64, observed: u64) -> u64 {
         a.closed = true;
         a.input.wall
     })
+}
+
+// The identity reference uses the same recorded second as working memory.
+// Reading it must not consume the independent memory-write check.
+pub(crate) fn identity_time(observed: u64) -> u64 {
+    clock(observed, |a| a.input.unix)
 }
 
 pub(crate) fn timestamp(cycle: u64, observed: u64) -> u64 {

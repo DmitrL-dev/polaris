@@ -515,6 +515,7 @@ fn freeze_owner_choice_nonabsorbing(c: &mut Controller, owner: &mut Organism,
 
 // Private selector seam, after shared admission and before Pending is published.
 // Public callers cannot supply an arbitrary selector or rewrite a pending action.
+#[cfg(feature = "native-postrepair-memory-v1")]
 fn freeze_owner_choice_selected<S>(c: &mut Controller, owner: &mut Organism,
     context: StationaryContext, mode: EpistemicMode, initial_factor: &ResourceFactor,
     select: S) -> Result<(Choice, ResourceDecisionControls), Error>

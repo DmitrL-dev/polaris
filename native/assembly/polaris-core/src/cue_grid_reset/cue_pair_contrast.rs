@@ -225,6 +225,7 @@ fn h0_paired_current_cue_v1() {
             assert_eq!(main.readout.weight_bits(), *frozen);
             assert_eq!(a.tape, tape_main);
             let matched = if label == Action::A { &a } else { &b };
+            assert_eq!(grid_bits(&matched.field), grid_bits(&main.field), "matched cue grid diverged");
             assert_eq!(decision_main.raw_bits, matched.decision.raw_bits);
             assert_eq!(decision_main.score.to_bits(), matched.decision.score.to_bits());
             assert_eq!(decision_main.witness.weights_before_bits,

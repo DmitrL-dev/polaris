@@ -7,8 +7,7 @@ use sha2::{Digest, Sha256};
 use std::fs::{self, File, OpenOptions};
 use std::io::{Read, Write};
 use std::path::Path;
-#[path = "restart_wire.rs"]
-mod wire;
+use crate::restart_wire as wire;
 
 const ROOT: &str = "/nonexistent/polaris-fixtures/20261028/scont1_live001/native_work";
 const OLD: &str = "/nonexistent/polaris-fixtures/20261028/scont1_body001/native_work/output";
