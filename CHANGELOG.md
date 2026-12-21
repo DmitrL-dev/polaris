@@ -1,0 +1,23 @@
+# Changelog
+
+This changelog records the changes in the first public research snapshot.
+
+## v0.1.0
+
+- New English and Russian front pages, visual identity and figures drawn from the public results.
+- Guides to the architecture, reproducibility, research questions and common objections.
+- Contribution, security and citation files, with issue and pull request templates.
+- No change to the Rust source, tests, inputs, historical reports or expected digests.
+
+## 2026-12-21
+
+- `54b04e9` Replayed the historical body continuously from birth on Linux x86-64 and macOS ARM64, using archived observations. Isolated a telemetry difference between hosts at tick 1,000.
+- `4b157fc` Reproduced 3,092 actions from the birth graph and verified the model that couples the graph with the body.
+
+## 2026-12-20
+
+- `e4ef875` Verified body reconstruction across hosts and exercised the resident contracts.
+- `59ef1b9` Reconstructed the body at tick 654, stabilized admission of simulated PTX candidates and verified recovery.
+- `2aa3ea3` First export: the Node 9 experiment and CPU timing evidence.
+
+See [REVIEW.md](REVIEW.md) for the validation record of each commit.

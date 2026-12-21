@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-labelledby="t d" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif">
+<title id="t">Polaris mark</title>
+<desc id="d">A four-point star inside one open star trail.</desc>
+<rect x="0" y="0" width="512" height="512" rx="0" fill="#05070d" stroke="none"/><path d="M356.6 127.24A163.4 163.4 0 1 1 155.4 127.24" fill="none" stroke="#8fd3ff" stroke-width="13.3" stroke-linecap="round"/><circle cx="155.4" cy="127.24" r="19.95" fill="#eef4fb" stroke="none" stroke-width="1"/><path d="M256 138.2Q267.78 244.22 321.97 256Q267.78 267.78 256 373.8Q244.22 267.78 190.03 256Q244.22 244.22 256 138.2Z" fill="#eef4fb" stroke="none" stroke-width="0"/>
+</svg>

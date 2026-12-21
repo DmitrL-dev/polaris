@@ -42,6 +42,7 @@ snapshot. Do not use it for live operation or recovery of an existing life.
 - [x] Inspect the birth checkpoint and package its one compressed chunk and manifest.
 - [x] Recompute 3,092 actions in isolation and compare them to the sealed archive.
 - [x] Run the forecast launcher from a fresh clone with candidate changes applied.
+- [x] Have Dot, a second AI operator, repeat both experiments from a clean clone of `54b04e9` on the same VPS. Both output digests matched.
 - [ ] Have an independent operator reproduce both experiments on a separate host.
 
 ## Distinct research questions
@@ -55,6 +56,10 @@ controlled timing comparison cannot establish invariance over all trajectories.
 The private replay inputs used for body diagnostics do not ship with this test.
 
 ## Distribution
+
+The Rust core retains its original Cargo author entry, `Syntrex Team`.
+The owner chose `Polaris contributors` for the copyright notice in this
+distribution. See [LICENSE](LICENSE) and [third-party notices](THIRD_PARTY.md).
 
 The native manifest is relative to `native/`. Always include both vendor
 Cargo.lock files, even if a nested ignore file would omit them. Check with

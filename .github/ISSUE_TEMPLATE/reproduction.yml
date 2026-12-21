@@ -1,0 +1,57 @@
+name: Reproduction report
+description: You ran a public experiment. Tell us what happened, match or mismatch.
+title: "[Reproduction] "
+body:
+  - type: markdown
+    attributes:
+      value: Remove user names, host names and private paths before posting logs.
+  - type: dropdown
+    id: experiment
+    attributes:
+      label: Experiment
+      options:
+        - run-node9.sh
+        - run-forecast.sh
+        - timing/replay.rs
+        - Manifest or jq check
+    validations:
+      required: true
+  - type: dropdown
+    id: outcome
+    attributes:
+      label: Outcome
+      options:
+        - Digest matched
+        - Digest differed
+        - Did not finish
+    validations:
+      required: true
+  - type: input
+    id: commit
+    attributes:
+      label: Commit
+      description: Output of `git rev-parse HEAD`
+    validations:
+      required: true
+  - type: input
+    id: digest
+    attributes:
+      label: SHA-256 you obtained
+  - type: textarea
+    id: machine
+    attributes:
+      label: Machine and toolchain
+      description: Operating system, CPU model and the output of `rustc -Vv`
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: Notes
+      description: Duration, changes to the setup, or the last lines of the log
+  - type: checkboxes
+    id: independence
+    attributes:
+      label: Independence
+      options:
+        - label: I ran this on hardware that does not belong to the project

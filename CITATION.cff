@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "If you refer to Polaris, please cite this repository and the commit you used."
+type: software
+title: "Polaris"
+version: "0.1.0"
+repository-code: "https://github.com/DmitrL-dev/polaris"
+abstract: >-
+  An experimental Rust system for recomputing and intervening on the recorded
+  trajectory of a single agent. The repository reproduces 3,092 actions from a
+  birth graph with a specified environment and external schedule, and tests the
+  role of one memory record in one decision. Source-available under
+  LicenseRef-MITNC-1.0.
+authors:
+  - name: "Polaris contributors"
+keywords:
+  - reproducible research
+  - autonomous agents
+  - agent memory
+  - artificial life
+  - cognitive architecture
+  - deterministic simulation

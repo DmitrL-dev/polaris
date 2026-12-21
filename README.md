@@ -1,97 +1,185 @@
-# Polaris · 3,092 actions from the birth graph
+<h1 align="center">
+  <picture>
+    <source media="(max-width: 640px)" srcset="assets/hero-en-narrow.svg">
+    <img src="assets/hero-en.svg" width="100%" alt="Polaris. One agent, one recorded life. 3,092 actions recomputed from a 2,505-byte birth graph, a fixed world and an external schedule.">
+  </picture>
+</h1>
 
-[По-русски](README.ru.md) · **Release candidate**
+<p align="center">
+  <b>English</b> · <a href="README.ru.md">Русский</a> &nbsp;|&nbsp;
+  <a href="#check-it-yourself">Check it</a> ·
+  <a href="docs/ARCHITECTURE.md">Architecture</a> ·
+  <a href="docs/REPRODUCIBILITY.md">Evidence</a> ·
+  <a href="docs/FAQ.md">FAQ</a>
+</p>
 
-Run `bash run-forecast.sh` from a Linux x86-64 Git checkout with the toolchain
-listed below. It writes one JSON record per step and checks the digest of
-the complete sequence. The initial graph, environment seed material and
-operator schedule are included. The forecast has no historical action or
-reward stream. We compared its output with the private history separately.
-See [inputs, controls and limits](FORECAST.md).
+**How much of an agent's life follows from its beginning, and what was each decision resting on?**
 
-## One decision at tick 654
+Polaris is an experimental Rust system that keeps one agent's trajectory as something you can compute again. You can start from its birth state and check every step. You can also stop at one decision, change one memory, and see whether the agent still does the same thing.
 
-Historical experiment, 24 November 2026.
+- **3,092 consecutive actions** come out identical when recomputed from the birth graph. The model receives no past action or reward as input.
+- **61,840 comparisons** with the archived trajectory, zero mismatches.
+- **One erased memory** at tick 654 sends the agent down a different road.
 
-Would an agent still take the road to node 9 if it lost just the record of food there?
+The calculation also needs a world specification, an external schedule and some fixed metadata. All of it is in this repository, and [the conditions](#what-is-reproduced-and-under-which-conditions) matter as much as the numbers.
 
-The team restored the graph after tick 653 and ran the next decision three times.
-At node 2, after processing the incoming receipt and immediately before route
-selection, a test hook changed one slot, `ag.srcs[9]`.
+## Erase one memory
 
-| Intervention | Recorded move | Energy after the move (ATP) |
+At tick 654 the agent stands at node 2 and walks to node 9. Its memory records the last harvest at node 9 at tick 326. It inspected the source at tick 327 and left at tick 328.
+
+What if that record were gone?
+
+<p>
+<picture>
+  <source media="(max-width: 640px)" srcset="assets/node9-en-narrow.svg">
+  <img src="assets/node9-en.svg" width="100%" alt="Three runs of tick 654 from the same saved state. Memory slot left alone: 2 to 9. Slot taken out and put back: 2 to 9. Slot removed: 2 to 14. Energy after the move is 185.5 ATP in all three.">
+</picture>
+</p>
+
+| Memory slot `srcs[9]` | Move | Energy after the move |
 |---|---|---:|
-| Leave the record alone | 2 → 9 | 185.5 |
-| Take it out and put the same value back | 2 → 9 | 185.5 |
-| Leave the slot empty | 2 → 14 | 185.5 |
+| Left alone | 2 → 9 | 185.5 ATP |
+| Taken out, same record put back | 2 → 9 | 185.5 ATP |
+| Removed | 2 → **14** | 185.5 ATP |
 
-The second run controls for the act of editing memory. The hook also restores
-the original slot temporarily and compares the serialized agent byte for byte.
-The test checks the external environment transition across branches. It reports
-a negative finding if removing the slot leaves the decision unchanged.
+The middle run is the control for the act of editing. In the third run, putting the record back restores the agent's serialized state byte for byte, so nothing else was touched. The outside world made the same transition in the compared runs.
 
-**What follows from this?** The archived report supports a causal role for that
-slot in this one choice. An ordinary routing rule that reads a table could
-produce this effect. Both branches ended the step with the same energy.
-Only the historical trajectory continued to tick 655. We cannot infer which
-route would have been better.
+**What this shows.** In this saved state, that record was necessary for that choice.
 
-## Run the native decision test
+**What it does not show.** The result covers one decision. A simple rule that reads a table would react the same way, and the [selection code](docs/ARCHITECTURE.md#why-node-14) is indeed an explicit scoring rule. The altered branch stops after tick 654, so nobody knows which road was better.
 
-From a Git checkout on Linux x86-64, run `bash run-node9.sh`. Use Git, Bash,
-GNU coreutils, Rust with Cargo, a C toolchain and pkg-config. The reference
-toolchain is Rust 1.98.1. Cargo may need registry access for the first build.
-The build checks Git provenance, so a source ZIP alone is insufficient.
-The test prints the report directory and verifies the full SHA-256 against
-the historical result. [How the fixture works](node9/portable/README.md).
+[Protocol and controls](docs/REPRODUCIBILITY.md#one-record-one-decision) · [Raw excerpt](node9/decision.json) · [Test hook](node9/intervention/node9_graph_test.inc.rs)
 
-## Does host speed affect decisions?
+## Recompute a life from birth
 
-We replayed six steps twice from the same starting point. A CPU quota of
-40% of one core increased elapsed time from 96.47 to 268.55 seconds. An
-internal drive changed on five steps. All six actions and their energy
-outcomes matched. See the [measurements and limits](timing/DECISIONS.md).
+The birth graph is 2,505 bytes. It holds the world, the starting energy and what the agent inherited from its parent. From there the program computes each decision and its consequences, 3,092 times in a row.
 
-## Inspect the evidence
+<p>
+<picture>
+  <source media="(max-width: 640px)" srcset="assets/trajectory-en-narrow.svg">
+  <img src="assets/trajectory-en.svg" width="100%" alt="The full trajectory: node occupied at each of 3,092 ticks, periods when each of two foods was poisonous, ten poisoned harvests out of 660, and energy between 22.5 and 200 ATP.">
+</picture>
+</p>
 
-Inspect the [decision excerpt](node9/decision.json) with `jq -e -f check-excerpt.jq node9/decision.json`.
-It includes the per-branch state digests. The environment and sham comparisons
-are derived from the private report. See [extraction details](REVIEW.md).
+This figure is drawn from the output of the public launcher. The agent lives on a map of 32 nodes with two kinds of food. One kind is poisonous, and from time to time the poison silently moves to the other. The hatched bands mark which food is poisonous. The agent never sees them. It finds out by eating or by a noisy inspection, then changes its route.
 
+Across 13 swaps it ate poison 10 times in 660 harvests, never twice between two swaps. This describes one trajectory. There is no comparison group here, so it says nothing about how good the policy is.
 
-1. Read the [original protocol](node9/PROTOCOL_RU.md) and [intervention design](node9/INTERVENTION_DESIGN_RU.md) (Russian).
-2. Compare the [test hook](node9/intervention/node9_graph_test.inc.rs) with the [native assertions](node9/intervention/node9_resident_test.inc.rs).
-3. Read the [baseline](node9/BASELINE_RESULT_RU.md), [byte comparison](node9/evidence_v1/BYTE_CHECK.txt) and [intervention report](node9/CAUSAL_RESULT_RU.md).
-4. From this directory, verify the top-level package with `shasum -a 256 -c SHA256SUMS`. The manifest detects changed files. It does not authenticate their origin.
+[Inputs, schedule and controls](FORECAST.md)
 
-Check native sources with `(cd native && sha256sum -c ../NATIVE.sha256)`.
+## How Polaris works
 
-## Reproduction status
+<p>
+<picture>
+  <source media="(max-width: 640px)" srcset="assets/architecture-en-narrow.svg">
+  <img src="assets/architecture-en.svg" width="100%" alt="Schematic of one tick. The world gives a local view to the agent graph, which holds memory, belief and choice. A proposal goes to the executor, and the outcome returns to the world. Energy passes to the body, which also receives physical time. The drive ranking is not passed to the choice.">
+</picture>
+</p>
 
-The control replay preserved all 22 graph states. All complete events differed
-at the byte level. The follow-up [body audit](BODY_AUDIT.md) examined all
-22 pairs and traced a drive difference to CPU timings. Run the
-[standalone Rust check](timing/README.md) to reproduce that calculation from
-the exported numbers. No private inputs are needed for the numerical check.
+Each tick follows the same order.
 
-The [native test](node9/portable/README.md) reproduced the original report
-byte for byte in four controlled checks. The last one used eight fixture
-files with the original data directory masked. Removing the predecessor
-event stopped verification before a report could be written.
+1. **The world moves.** Every tick costs 1 ATP. The poison may swap.
+2. **The agent looks.** It sees its node, the neighbouring roads and any food here. The true map and the poison stay hidden.
+3. **It updates memory and belief.** Memory keeps roads, food sources and harvest times. Belief is a probability that each food is poisonous.
+4. **It chooses.** Known food and unexplored places compete on expected return per tick.
+5. **The executor acts.** Outcomes and costs become part of the next state. Every fourth use of the executor leads to a repair that costs 2 ATP.
 
-In a [private replay](FORECAST.md#continuous-replay-on-two-machines), the
-graph and body advanced together from birth. All 3,092 body hashes matched
-the archive on Linux x86-64 and macOS ARM64. This required the initial
-body, historical timing, PID, map ordering and recorded tie choices.
-With virtual clocks and a fixed tie rule, both machines agreed at every
-tick but produced different hashes from the archive. The public launcher
-replays the graph alone. See the [release checklist](REVIEW.md).
+State is saved as hash-bound checkpoints and events, so each step refers to the exact state before it. The [architecture guide](docs/ARCHITECTURE.md) maps these parts to source files.
+
+## The body and physical time
+
+Beside the compact graph runs a much larger native state that the project calls the *body*. At tick 654 it serializes to 60,612,392 bytes. It measures how long its own computation takes, and those measurements change an internal drive called `Substrate`.
+
+This is where physical time enters, and where easy determinism ends.
+
+- In a paired test, limiting the CPU to 40% of one core stretched six ticks from 96.47 to 268.55 seconds. `Substrate` changed on five of them. All six actions stayed the same.
+- In a diagnostic model, making the first cycle **one nanosecond** longer changed the hash of the serialized body. The graph's decision stayed the same.
+
+In this build the graph sets the body's energy, but the body's drive ranking is not passed to the graph that chooses the route. These experiments therefore show that physical conditions change the body. They do not show the body changing a decision.
+
+[CPU experiment](timing/DECISIONS.md) · [Body audit](BODY_AUDIT.md) · [Check the timing formula with `rustc` alone](timing/README.md)
+
+## What is reproduced, and under which conditions
+
+<p>
+<picture>
+  <source media="(max-width: 640px)" srcset="assets/reproducibility-en-narrow.svg">
+  <img src="assets/reproducibility-en.svg" width="100%" alt="Decisions and energy: identical on x86-64 and ARM64 and equal to the archive on all 3,092 ticks, with a public launcher. Body with virtual clocks: identical on both architectures, equal to the archive on none. Body with historical observations: identical on both and equal to the archive on all ticks. Both body results need private inputs.">
+</picture>
+</p>
+
+| Result | Needs | Can you run it? |
+|---|---|---|
+| 3,092 actions and energy values equal the archive | Birth graph, world specification, external schedule, fixed metadata | **Yes** |
+| One record changes one decision at tick 654 | Eight fixture files with the graph saved at tick 653 | **Yes** |
+| The body is the same on x86-64 and ARM64 with virtual clocks, but differs from history | All inputs of the first row, plus the initial body | No, private input |
+| The historical body matches byte for byte on both architectures | The initial body, recorded clocks, process ID, map order and 2,068 recorded tie outcomes | No, private inputs |
+
+The third and fourth rows mark the boundary. A deterministic body is possible once time is synthetic. The *historical* body needs a record of what the outside world did to it, because birth alone does not contain that information.
+
+Dot, a second AI operator, ran both public experiments from a clean clone of `54b04e9` on the same VPS. Both output files matched. An independent run on separate hardware [is still open](REVIEW.md#scope-of-the-candidate).
+
+## Check it yourself
+
+**Two minutes, no build.** With `jq` installed, check the exported decision and the package manifest.
+
+```bash
+jq -e -f check-excerpt.jq node9/decision.json
+shasum -a 256 -c SHA256SUMS
+```
+
+**The full experiments.** You need Linux x86-64, Git, Bash, GNU coreutils, a C toolchain, pkg-config and Rust with Cargo. The reference toolchain is Rust 1.98.1. Use a Git clone, since the build checks Git provenance and a source ZIP will not work.
+
+```bash
+bash run-node9.sh
+```
+
+```bash
+bash run-forecast.sh
+```
+
+On the reference server these took about 5 and 21 minutes including the build, with dependencies already downloaded. The first build may need access to the Cargo registry. Each script checks its result against a published digest and stops with an error if it differs.
+
+| Script | A successful run ends with |
+|---|---|
+| `run-node9.sh` | `Matched the complete recorded Node 9 report (cc46a1bf…).` |
+| `run-forecast.sh` | `Matched 3092 forecast records (d82a6818…).` |
+
+A matching digest shows that your run gives our result. It cannot prove where the private archive came from. If you get a different digest, [please report it](CONTRIBUTING.md#report-a-reproduction). See the [reproducibility guide](docs/REPRODUCIBILITY.md) for full digests and troubleshooting.
+
+## Limits
+
+- **One trajectory.** All results concern one agent, one world and one history. They give no rates and no estimate for new worlds.
+- **A retrospective check.** The history was known when the forward model was written. The result demonstrates reproducibility, not prediction of an unseen future.
+- **Outside inputs are real inputs.** The schedule and the world's random seed cannot be derived from birth.
+- **Private evidence.** The archive, the body and its observations are not published. For those results you can read the method and the digests, but you cannot rerun them.
+- **Working vocabulary.** *Birth*, *life*, *memory* and *body* name data structures and records. Polaris makes no claim of consciousness, subjective experience, general intelligence or artificial life.
+
+## Open questions
+
+- How often does removing one record change a decision, across all records and all ticks?
+- How long does a changed decision last before the trajectories meet again, if they do?
+- What happens when the body's drives are allowed to influence the choice?
+- Which parts of a trajectory survive in a different world with the same birth graph?
+
+[Research notes](docs/RESEARCH.md) explain why each one is open and what would count as an answer.
+
+## Documentation
+
+| Read | To learn |
+|---|---|
+| [Architecture](docs/ARCHITECTURE.md) | What happens in a tick and where it is in the code |
+| [Reproducibility](docs/REPRODUCIBILITY.md) | Every claim with its conditions, evidence and public check |
+| [Research notes](docs/RESEARCH.md) | The question, the method and what remains open |
+| [FAQ](docs/FAQ.md) | Short answers to sceptical questions |
+| [Forecast](FORECAST.md) · [Body audit](BODY_AUDIT.md) · [Release review](REVIEW.md) | The original technical reports |
+| [Node 9 reports](node9/) · [Timing](timing/) | The two smaller experiments. Node 9 protocols are in Russian |
+| [Changelog](CHANGELOG.md) · [Security](SECURITY.md) | Project history and reporting |
+
+## Take part
+
+The most useful contribution is an independent run on your own hardware, whether or not it matches. Criticism of the method is welcome too. Start with [CONTRIBUTING](CONTRIBUTING.md). To cite the project, use [CITATION.cff](CITATION.cff).
 
 ## License
 
-Original Polaris code in this repository is source-available under
-[MITNC-1.0](LICENSE) (`LicenseRef-MITNC-1.0`). It excludes Anthropic and
-other parties defined in Section 2. Read the redistribution and derivative
-work conditions before reuse. Third-party materials retain their own licenses.
-
-See [third-party notices](THIRD_PARTY.md) for vendored code.
+Polaris is **source-available** under [MITNC-1.0](LICENSE) (`LicenseRef-MITNC-1.0`), © 2026 Polaris contributors. The license excludes Anthropic and the other parties defined in Section 2, and its conditions carry over to redistribution and derivative work. It is not an OSI-approved open source license. Third-party components [keep their own licenses](THIRD_PARTY.md).

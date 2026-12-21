@@ -1,0 +1,21 @@
+name: Scientific question
+description: Challenge a claim, a method or an interpretation.
+title: "[Question] "
+body:
+  - type: input
+    id: claim
+    attributes:
+      label: Claim
+      description: Quote or link the statement you want to discuss
+    validations:
+      required: true
+  - type: textarea
+    id: concern
+    attributes:
+      label: Your question or objection
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: What evidence would settle it?
