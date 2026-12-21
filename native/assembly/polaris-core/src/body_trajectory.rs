@@ -211,10 +211,44 @@ fn model_think(g: &mut graph::GraphLife, identity: &str, prior: &Value) -> graph
     step
 }
 
-// Forward model only. No operational authority, archived events, intermediate
-// checkpoints, graph effects, host samples or eviction ranks are inputs.
+// Historical host inputs and tied eviction choices only. In particular, the
+// reader rejects the old Sample format containing an energy effect and hash.
+#[derive(serde::Deserialize)]
+#[serde(deny_unknown_fields)]
+struct Observation {
+    clock: crate::body_replay::Tape,
+    pid: Option<std::num::NonZeroU32>,
+    eviction: Option<usize>,
+}
+
+impl Observation {
+    fn apply<T>(self, tick: usize, step: impl FnOnce() -> T) -> T {
+        assert_eq!(self.pid.is_some(), tick == 200, "PID schedule at {tick}");
+        assert_eq!(self.eviction.is_some(), tick > 1024, "eviction schedule at {tick}");
+        assert!(self.eviction.is_none_or(|rank| rank <= 1024));
+        crate::body_replay::run_with_refresh(
+            self.clock, tick as u64, self.pid.map(|p| p.get()), self.eviction, step,
+        )
+    }
+}
+
 #[test]
-#[ignore = "requires private birth checkpoint"]
+fn observations_reject_archived_outcomes() {
+    let clock = json!({"cycle":1,"unix":1,"wall":1,"phases":vec![0;12],"calls":vec![0;12],
+                       "kernels":[],"order":vec![Vec::<usize>::new();7]});
+    let input = json!({"clock":clock,"pid":null,"eviction":null});
+    assert!(serde_json::from_value::<Observation>(input.clone()).is_ok());
+    for key in ["effect","action","sha","bytes"] {
+        let mut bad = input.clone();
+        bad[key] = json!(0);
+        assert!(serde_json::from_value::<Observation>(bad).is_err());
+    }
+}
+
+// Graph and coupled modes use no per-step historical data. The separate
+// historical mode replays body observations with forward-computed energy.
+#[test]
+#[ignore = "run with the birth fixture and a selected forecast mode"]
 fn birth_forecast() {
     const BODY: &str = "ec7a5da59fe061075e06520405ebe7180908821cbea5d2863660318cd55fbd3d";
     const GRAPH: &str = "aada871330dc255e0eb4d118188f621a5a7d5f66af7fc29989b797fbf2299ad4";
@@ -234,9 +268,15 @@ fn birth_forecast() {
     ep.enter_epoch(1).unwrap();
     let mut draw = graph::forecast_draws(&spec);
     let mut owner_slot;
-    let mut body = match std::env::var("DOT_FORECAST").unwrap().as_str() {
+    use std::io::BufRead;
+    let mode = std::env::var("DOT_FORECAST").unwrap();
+    let mut observations = (mode == "historical").then(|| {
+        std::io::BufReader::new(File::open(dir.join("observations.jsonl")).unwrap()).lines()
+    });
+    let mut body_list = Sha256::new();
+    let mut body = match mode.as_str() {
         "graph" => None,
-        "coupled" => {
+        "coupled" | "historical" => {
             let bytes = fs::read(dir.join("prior.bin")).unwrap();
             assert_eq!(hex(&digest(&bytes)), BODY);
             let (owner, world, controller, cycle, dead) = checkpoint_body::restore_parts(&bytes).unwrap();
@@ -286,14 +326,21 @@ fn birth_forecast() {
                    "draw_bits":shock.map(f64::to_bits),"model_transitions":transitions})
         };
         let row = if let Some(s) = body.as_mut() {
-            crate::body_replay::canonical_cycle(tick as u64, || {
+            let step = || {
                 assert!(!s.dead);
                 assert_eq!(s.owner.metabolism.atp, before);
+                let prior_emission = s.owner.markov_last_emit_cycle;
                 s.cycle += 1;
                 inert_draws(&mut s.world, &mut s.controller).unwrap();
                 s.owner.run_cycle(&Array1::zeros(1024), |_| EvalResult {
                     score: 0.0, event_type: "NRGRAPH10".into(),
                 });
+                let expected_emission = if mode == "historical" && tick % 1000 == 0 {
+                    tick
+                } else {
+                    prior_emission
+                };
+                assert_eq!(s.owner.markov_last_emit_cycle, expected_emission, "telemetry at {tick}");
                 let native = s.owner.metabolism.atp;
                 assert_eq!(native, (before - 1.0).max(0.0));
                 let mut row = advance();
@@ -305,12 +352,35 @@ fn birth_forecast() {
                 s.dead = !s.owner.is_alive();
                 assert_eq!(row["graph"]["dead"], s.dead);
                 let bytes = checkpoint_body::encode_session(s).unwrap();
-                row["canonical_body"] = json!(hex(&digest(&bytes)));
+                let sha = hex(&digest(&bytes));
+                body_list.update(format!("{tick} {sha}\n"));
+                if mode == "historical" {
+                    row["historical_body"] = json!(sha);
+                } else {
+                    row["canonical_body"] = json!(sha);
+                }
                 row
-            })
+            };
+            match observations.as_mut() {
+                None => crate::body_replay::canonical_cycle(tick as u64, step),
+                Some(lines) => {
+                    let line = lines.next().expect("missing observation").unwrap();
+                    serde_json::from_str::<Observation>(&line).unwrap().apply(tick, step)
+                }
+            }
         } else { advance() };
         println!("forecast {row}");
         prior = row;
         prior["before"] = json!(before);
+    }
+    if mode == "coupled" {
+        assert_eq!(hex(&body_list.clone().finalize()),
+            "9b5f80a072714a49fb249db8d2e81824baacc90a89f00ff03cf574d5ced03e66");
+    }
+    if let Some(mut lines) = observations {
+        assert!(lines.next().is_none(), "trailing observations");
+        // Check the ordered historical digests only after all cycles finish.
+        assert_eq!(hex(&body_list.finalize()),
+            "d59eaf7782898a1f895f6c9a6e6f00acfaa49586ef75b7effad30a65916e972b");
     }
 }

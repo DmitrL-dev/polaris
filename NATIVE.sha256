@@ -69,9 +69,9 @@ d2a6c772774e62d4e492707be0a1ec4632c2290400059793552cd3cf5ee08377  ./assembly/pol
 edf7bd8f71c507511bf07b92f375ce0a2b1d8d4995066fa673974af705768dbe  ./assembly/polaris-core/src/birth_funding.inc.rs
 d934841af730c046b0ce5fddd3be0bc198ebf63818d77f6c0f797d146197d7d0  ./assembly/polaris-core/src/bmr_pruning.rs
 270c2e7209b6ac187fddd7548d0035eae74c96822380479f9af5fd82b3cdf45a  ./assembly/polaris-core/src/body_predictive.rs
-5b859858f4056ccb707351ff5dc3126c0847e3c230495b4d65e289b22d5ca188  ./assembly/polaris-core/src/body_replay.rs
+fd05425f5fe0df592aa2618eaabdc105bef7efd93c3ac9f64e456d35a44f7491  ./assembly/polaris-core/src/body_replay.rs
 189768363737331ac144fa69dab48df4a4727ab5d6f9c933ea7b1f54c6984a7a  ./assembly/polaris-core/src/body_schema.rs
-b0f6b44c5fac32b290d4a84b82e27a1adc3582800520a954840031ce72986a18  ./assembly/polaris-core/src/body_trajectory.rs
+70aee0207cce570204c8d854a149f834726e612dc894704aa0b175c562cdda33  ./assembly/polaris-core/src/body_trajectory.rs
 fd922b081f080b59960c260b61fb004d4654cba98b312a3a5c2a513489a67d34  ./assembly/polaris-core/src/bounded_cbor.rs
 4458e3e54162d99f246f5fe6d98610e25de686b2c7b0ae5c1d8bdbe0430997f2  ./assembly/polaris-core/src/bounded_cbor/tests.rs
 89bcbf393c06828a6b42499a6d8e4788800e4e8926b4c91857ab1132c44485a0  ./assembly/polaris-core/src/bridge_dashboard.html
@@ -316,7 +316,7 @@ cce5f2213222dac90f8e027e5b292b94f9b6a01e5f2c741de99a7ea66c7fa002  ./assembly/pol
 7da8ec40ab6e0e09f225bb3673c69bd695e0dd0c32e804335f49a6066aeb7ee2  ./assembly/polaris-core/src/lib.rs
 3aa992234766c320689ae4b9755a341bdfb4cbcfe25f3d25160bba1399d41724  ./assembly/polaris-core/src/life_run_admission.rs
 64f81e1643e0167d1a97b5cc1e205d1d0a070563bcdcdf76172e2ad12636998e  ./assembly/polaris-core/src/life_runtime.inc.rs
-35a48e50d37c76cc8e8f4889492dcec54a0a31ca310b66f050979b7e0847077f  ./assembly/polaris-core/src/lifecycle.rs
+3fbb2df6689d4ae87376a93580ee01554a4e0b3f18e85420fed3bcc3b9409878  ./assembly/polaris-core/src/lifecycle.rs
 fdb5359a88d8a9d06c489cfb78e434a3dc53b4302464088c20c5c2cc06389a5f  ./assembly/polaris-core/src/lifecycle/c1_config.rs
 2fd46dbc1d6a42f329c49b1bfb36a7c8c2f586f1ba97aa1999143a4a8f43fdb1  ./assembly/polaris-core/src/lifecycle/c1_config/tests.rs
 bbc868492d8db4f713459e03f8985a482595ed337672bbdf4ca6ff1545ab926d  ./assembly/polaris-core/src/lifecycle/c1_environment.rs

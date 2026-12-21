@@ -8082,6 +8082,17 @@ impl Organism {
     /// via temp file + rename (best-effort; failures silently swallowed чтобы
     /// не impact её main lifecycle).
     pub fn maybe_emit_markov_blanket(&mut self) {
+        #[cfg(all(test, feature = "astra-continuity-proof", not(feature = "c1-replay-v1")))]
+        if let Some(publish) = crate::body_replay::replay_publication() {
+            if publish {
+                // Exercise the actual writer, including rename and window advancement.
+                let dir = tempfile::tempdir().expect("isolated replay telemetry directory");
+                let path = dir.path().join("markov_blanket.json");
+                assert!(self.maybe_emit_markov_blanket_to(&path), "replay telemetry publication failed");
+                dir.close().expect("remove replay telemetry");
+            }
+            return;
+        }
         self.maybe_emit_markov_blanket_to(std::path::Path::new(
             crate::polaris_path!("state/markov_blanket.json"),
         ));

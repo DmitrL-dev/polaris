@@ -101,6 +101,12 @@ pub(crate) fn canonical_cycle<T>(cycle: u64, f: impl FnOnce() -> T) -> T {
     run_profile(tape, cycle, (cycle == 200).then_some(1), None, true, f)
 }
 
+// The original observations include successful UI emissions. The dry
+// canonical forecast has no UI consumer. Outside replay the host decides.
+pub(crate) fn replay_publication() -> Option<bool> {
+    CURRENT.with(|slot| slot.borrow().as_ref().map(|a| !a.canonical))
+}
+
 pub(crate) fn canonical() -> bool {
     CURRENT.with(|slot| slot.borrow().as_ref().is_some_and(|a| a.canonical))
 }

@@ -84,6 +84,30 @@ to a fresh absolute path in a writable test directory.
 
 ## Candidate validation
 
+The Linux and Mac test builds with Rust 1.98.1 produced zero warnings.
+The additional Linux library check used the four features listed under
+4b157fc and also produced zero warnings. See the [two-machine results](FORECAST.md#continuous-replay-on-two-machines)
+for the graph and body checks and their private inputs.
+
+Linux ran all 2,955 distinct tests, including 20 normally ignored tests.
+The inventory retained every previous name and added a test rejecting
+archived outcomes in the observation input. There were 2,953 passes and
+two expected SIGABRT exits in `crash_child`. Both retry parents and the full
+recovery test passed. The Node 9 report matched the original SHA-256.
+The recorder measured 1,662.75 seconds with unchanged source and inputs.
+Shell checks on names, statuses and file digests ran outside Rust and
+the recorders.
+
+| Artifact | SHA-256 |
+|---|---|
+| Native file manifest | `af7852007bbef44add8e8c6e4de0257fc4d1c2b29581b3453a3d78d1c3f76ce7` |
+| Linux test build | `6f5345c137a8d2f76eda0c148974114a0496e0d0606e8bff223d83209c34dafd` |
+| Mac test build | `ce99db9b7bea6262fac40a6e8d3df6ad11963b5414f9b1338e8fe0d99dc1f37a` |
+| Linux additional library check | `583f42a1272de577d1567b28257bde376d3ecb26afa8bf7b08a5b4b207148475` |
+| Linux full suite | `49e6a417e97c8df8a6ee08784f63a7ce37efe45eabce49d4cc166f063e1b19d0` |
+
+## Validation at local commit 4b157fc
+
 On Linux x86-64 with Rust 1.98.1, both the locked library test build and
 the additional library check completed with zero compiler warnings. The
 latter reproduced 69 warnings before the changes. It used `cargo check

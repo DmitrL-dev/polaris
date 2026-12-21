@@ -79,15 +79,13 @@ byte for byte in four controlled checks. The last one used eight fixture
 files with the original data directory masked. Removing the predecessor
 event stopped verification before a report could be written.
 
-[Private reconstruction](BODY_AUDIT.md#cross-host-reconstruction) matched all
-3,092 serialized bodies on Linux x86-64 and macOS ARM64. It used archived
-clock readings, process metadata, map order, graph energy effects and topic
-eviction choices. Within that historical reconstruction, only ticks 634–655
-included a joint graph and body replay. The separate forward model uses
-synthetic telemetry for its private coupled test. Two Linux runs matched
-each other on every body digest. These digests differ from the archive.
-The public fixture tests the graph decision. It excludes the private body
-and replay inputs. See the [release checklist](REVIEW.md).
+In a [private replay](FORECAST.md#continuous-replay-on-two-machines), the
+graph and body advanced together from birth. All 3,092 body hashes matched
+the archive on Linux x86-64 and macOS ARM64. This required the initial
+body, historical timing, PID, map ordering and recorded tie choices.
+With virtual clocks and a fixed tie rule, both machines agreed at every
+tick but produced different hashes from the archive. The public launcher
+replays the graph alone. See the [release checklist](REVIEW.md).
 
 ## License
 

@@ -90,5 +90,40 @@ and 5,648.10 seconds. Both produced the same 3,092 body hashes. The SHA-256
 of the list (decimal tick, space, lowercase body digest, LF) was
 `9b5f80a072714a49fb249db8d2e81824baacc90a89f00ff03cf574d5ced03e66`.
 Both runs reproduced the graph-only output after removing the additional
-body digest field. The earlier Mac check concerned historical reconstruction.
-The coupled model has been tested on one host.
+body digest field.
+
+## Continuous replay on two machines
+
+The updated test advances the graph and body together for all 3,092 ticks
+on Linux x86-64 and macOS ARM64. Both machines reproduced the coupled list
+above and the same graph output. With `DOT_FORECAST=historical`, both matched
+the historical body list (`d59eaf7782898a1f895f6c9a6e6f00acfaa49586ef75b7effad30a65916e972b`).
+A separate Rust comparison on Linux verified each body digest against its
+event and all 61,840 graph and protocol comparisons. The same operator
+ran both machines. Additional file comparisons used shell tools outside
+Rust and the recorders.
+
+Both private modes start with the original body and compute energy from
+the graph. Historical mode also consumes one private observation per tick
+with clock samples and map ordering, a PID at tick 200 and 2,068 eviction
+ranks from tick 1,025 onward. Those ranks reveal past tie outcomes.
+No later body, action, reward or archived energy delta drives the run.
+The test checks the list digest after the last tick. The public launcher
+requires neither the body nor the observations and runs only the graph.
+
+The first cross-host difference appeared at tick 1,000. A read-only working
+directory prevented telemetry publication on Linux. Only two serialized
+fields differed, `markov_last_emit_cycle` and `markov_prev_breath_phase_bits`.
+Historical replay now requires the real writer and rename to succeed in
+a temporary directory at ticks 1,000, 2,000 and 3,000. Coupled replay skips
+publication. Both check the emission counter every tick. This test hook
+leaves the live writer unchanged.
+
+| Private receipt | SHA-256 |
+|---|---|
+| Tick 1,000 comparison | `dd5063d6b187bd5d02c15b567411c85ed710d9171a96ad141c6a5c3dd1a34379` |
+| Linux historical | `6011bad3d27ee5084ce351e363b3cca9ed304673b6c4adac189b960fd4c6e4c3` |
+| Linux archive comparison | `7dc6364e9199e7a267669090157e7f22eacd79d86054a724e0afcca7c2c1a811` |
+| Mac historical | `1013f2969a9d61132f112a601ff015e3938568258cb2bc1b790fd466fad6f52c` |
+| Linux coupled | `2945c42a617d00c43402b10b927b53f2ae36d1166954cdfc4b06adb2dd913095` |
+| Mac coupled | `2bfeeaf38a1f58f4015d53052ba260451ed9bc283cc86bf8f1df47a8ef5971d6` |

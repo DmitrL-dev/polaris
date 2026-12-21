@@ -122,7 +122,10 @@ These ranks encode historical outcomes. They do not predict them.
 
 The ignored Rust test `archived_body_trajectory` requires private data.
 Its `window` mode replays the graph segment. The `life` mode supplies graph
-effects without eviction ranks. Only `retrospective` uses those ranks.
+effects without eviction ranks. Of these three modes, only `retrospective`
+uses those ranks. A later [continuous replay](FORECAST.md#continuous-replay-on-two-machines)
+uses the same ranks in a separate test, `birth_forecast`, and computes
+graph effects on every tick from birth.
 The Mac used `DOT_BODY_MATH=portable`. The x86-64 run left it unset.
 Source builds used Rust 1.98.1 on both machines. All replay hooks are
 test-only.
