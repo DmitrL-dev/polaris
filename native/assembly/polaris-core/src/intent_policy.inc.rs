@@ -36,7 +36,7 @@ impl CycleGate<'_> {
             #[cfg(all(test, feature = "astra-continuity-proof", not(feature = "c1-replay-v1")))]
             Self::Forecast(view,end,memory,gate) => {
                 memory.begin_tick();
-                let access = motor_inquiry::Access::forecast(o.t, view.uses < super::port::SERVICE);
+                let access = memory.access(o.t, view.uses < super::port::SERVICE);
                 memory.choose(ag,o,*view,*end,access,*gate)
             }
             Self::Intent(view,end,gate)=>{

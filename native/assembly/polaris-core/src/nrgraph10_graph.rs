@@ -217,3 +217,5 @@ include!("think_interval.inc.rs");
 include!("node9_graph_test.inc.rs");
 #[cfg(test)]
 include!("memory_map_graph.inc.rs");
+#[cfg(all(test, feature = "astra-continuity-proof", not(feature = "c1-replay-v1")))]
+include!("hungry_graph.inc.rs");

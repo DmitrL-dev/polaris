@@ -1462,6 +1462,10 @@ mod body_trajectory;
 #[path = "memory_map.rs"]
 mod memory_map;
 
+#[cfg(all(test, feature = "astra-continuity-proof", not(feature = "c1-replay-v1")))]
+#[path = "hungry.rs"]
+mod hungry;
+
 #[cfg(test)]
 #[path = "resident_contract_tests.rs"]
 mod resident_contract_tests;

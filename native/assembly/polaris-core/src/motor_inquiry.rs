@@ -281,6 +281,14 @@ impl Memory {
     pub(super) fn forecast() -> Self {
         Self { retained: Some([None; 2]), ..Self::default() }
     }
+    /// Version 2 has every kind of question from the start. History keeps its windows.
+    pub(super) fn access(&self, tick: usize, ready: bool) -> Access {
+        if self.priced && tick < 2837 {
+            Access { mode: Mode::Failure, ready }
+        } else {
+            Access::forecast(tick, ready)
+        }
+    }
     pub(super) fn set_priced(&mut self) {
         self.priced = true;
     }
