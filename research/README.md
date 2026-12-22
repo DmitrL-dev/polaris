@@ -1,0 +1,56 @@
+# Studies beyond the recording
+
+The front page describes one recorded life. These five studies, made on 21–22
+December 2026, ask what it can and cannot tell us. They include results that
+weaken our own earlier statements.
+
+| Study | Question | Answer |
+|---|---|---|
+| Memory map · [protocol](MEMORY_MAP_PROTOCOL.md) · [result](MEMORY_MAP_RESULT.md) | How often is one record necessary for the action? | In 11.4% of 18,277 cases, on about half of all ticks. In 90% of cases a simple table rule predicts the outcome |
+| Inquiry layer · [protocol](INQUIRY_FIX_PROTOCOL.md) · [result](INQUIRY_FIX_RESULT.md) | What happens after tick 3,092? | The agent starves at tick 3,208. A repaired layer is safe, but useless for feeding |
+| Hungry world · [protocol](HUNGRY_WORLD_PROTOCOL.md) · [confirmation protocol](HUNGRY_WORLD_CONFIRM_PROTOCOL.md) · [result](HUNGRY_WORLD_RESULT.md) | How do other births fare, and does memory help? | 39 of 256 are alive at tick 1,200. Without a map or memory of poison, none |
+| Survival plan · [protocol](SURVIVE_PROTOCOL.md) · [result](SURVIVE_RESULT.md) | Can a better choice save more agents? | Yes: 187 of 1,024 against 136 |
+| Poison · [result](POISON_RESULT.md) | Can the agent avoid poison by checking more? | Not at these prices. 21 variants, none adopted |
+
+The first four had a protocol committed before the scored runs. The poison study
+is exploratory and had none.
+
+## Where the code is
+
+The program on `main` is unchanged, and so are its digests. The code of the
+studies is on the branch [`studies`](https://github.com/DmitrL-dev/polaris/tree/studies).
+Its history shows each protocol before its result. The changed behaviour sits
+behind switches that are off by default and reachable only from test code.
+
+`NATIVE.sha256` does not match on that branch, so `run-node9.sh` and
+`run-forecast.sh` work only on `main`.
+
+## Run a study
+
+You need the tools listed on the [front page](../README.md#check-it-yourself).
+Download the dependencies once, because the script builds offline.
+
+```bash
+git switch studies
+```
+
+```bash
+cargo fetch --locked --manifest-path native/assembly/polaris-core/Cargo.toml
+```
+
+```bash
+mkdir -p out && bash run-memory-map.sh "$PWD/out" memory_map::memory_map
+```
+
+| Last argument | Writes the data of |
+|---|---|
+| `memory_map::memory_map` | Memory map |
+| `memory_map::inquiry_fix` | Inquiry layer |
+| `hungry::hungry_world`, `hungry::hungry_check`, `hungry::hungry_confirm` | Hungry world |
+| `hungry::hungry_improve`, `memory_map::survive_published` | Survival plan |
+
+Compare the files with [data](data/). We got identical files on macOS ARM64 in
+repeated runs. The memory map, the inquiry layer and the survival plan were also
+repeated on Linux x86-64, with identical files. The hungry world was run only on
+macOS and the poison study only on Linux. All runs were made by us; nobody
+has repeated them independently.

@@ -1,0 +1,77 @@
+diff --git a/native/assembly/polaris-core/src/nrgraph10_core_x.rs b/native/assembly/polaris-core/src/nrgraph10_core_x.rs
+index 5bc16a8..a0f4c19 100644
+--- a/native/assembly/polaris-core/src/nrgraph10_core_x.rs
++++ b/native/assembly/polaris-core/src/nrgraph10_core_x.rs
+@@ -768,7 +768,8 @@ impl Agent {
+         if let Some((kind, ready)) = o.src {
+             // Diagnose first (unknown poison, or a wide law interval at a source we harvested), then harvest.
+             if self.inspect && o.atp > 3.0 {
+-                let tox_unknown = self.toxic[kind].is_none() && !self.no_tox_inspect;
++                let tox_unknown = self.toxic[kind].is_none() && !self.no_tox_inspect && self.survive & SURVIVE_BLUNT == 0
++                    && !(self.survive & SURVIVE_TRUST != 0 && self.ptox[kind] > 0.75);
+                 let harvested = self.srcs[o.node].as_ref().and_then(|k| k.harvested).is_some();
+                 let law_wide = !ready && harvested && self.hi[kind] - self.lo[kind] > 2;
+                 if tox_unknown || law_wide {
+diff --git a/native/assembly/polaris-core/src/survive_policy.inc.rs b/native/assembly/polaris-core/src/survive_policy.inc.rs
+index 192b88f..ed8f736 100644
+--- a/native/assembly/polaris-core/src/survive_policy.inc.rs
++++ b/native/assembly/polaris-core/src/survive_policy.inc.rs
+@@ -3,13 +3,18 @@
+ const SURVIVE_FIRST: u8 = 1; // cultivate before eating: the faster regrowth then starts with this meal
+ const SURVIVE_AHEAD: u8 = 2; // plan about 120 ticks of meals and cultivation, not only the next meal
+ const SURVIVE_BOLD: u8 = 4; // no caution about exploring when the known food cannot sustain life
++const SURVIVE_BLUNT: u8 = 8; // never pay to learn about poison: eating tells
++const SURVIVE_TRUST: u8 = 16; // do not pay to confirm a bite
++const SURVIVE_WAY_OUT: u8 = 32; // a meal whose poison would leave no reachable food costs more
++const BITE_WORTH: f64 = 30.0;
++const SWAP_RATE: f64 = 1.0 / 200.0;
+ const PLAN_TICKS: usize = 120;
+ const PLAN_WIDTH: usize = 32;
+ 
+ fn survive_off(v: &u8) -> bool { *v == 0 }
+ 
+ /// One known source as the agent sees it.
+-struct Meal { node: usize, food: f64, regrow: [usize; 2], from: Vec<usize> }
++struct Meal { node: usize, kind: usize, food: f64, regrow: [usize; 2], from: Vec<usize> }
+ 
+ /// A partial plan. `ready` and `cult` follow the order of the known sources.
+ #[derive(Clone, Copy)]
+@@ -48,10 +53,19 @@ impl Agent {
+             ready[meals.len()] = when.ceil() as usize;
+             if v == o.node && o.src.is_some_and(|s| s.1) { ready[meals.len()] = o.t; }
+             cult[meals.len()] = k.cultivated;
+-            meals.push(Meal { node: v, food, regrow: [r.ceil() as usize, (r / 2.0).ceil() as usize], from: self.bfs(v, &self.adj).0 });
++            meals.push(Meal { node: v, kind: k.kind, food, regrow: [r.ceil() as usize, (r / 2.0).ceil() as usize], from: self.bfs(v, &self.adj).0 });
+         }
+         let mut beam = vec![Route { t: start, node: o.node, atp: o.atp + BASE, uses: view.uses as usize, gain: 0.0, spent: 0, ready, cult,
+                                     first: usize::MAX, invest: false }];
++        let wary = self.survive & SURVIVE_WAY_OUT != 0;
++        // Known food of either kind: kind, ripe at, distances.
++        let refuge: Vec<(usize, usize, Vec<usize>)> = if !wary { Vec::new() } else {
++            (0..N).filter_map(|v| self.srcs[v].as_ref().map(|k| {
++                let r = self.r_hat(k.kind);
++                let when = k.harvested.map_or(0.0, |h| h as f64 + if k.cult_h { (r / 2.0).ceil() } else { r });
++                (k.kind, when.ceil() as usize, self.bfs(v, &self.adj).0)
++            })).collect()
++        };
+         let (mut done, mut last): (Option<Course>, Option<(usize, Course)>) = (None, None);
+         let mut pace = 0.0;
+         while !beam.is_empty() {
+@@ -73,6 +87,17 @@ impl Agent {
+                         q.uses = p.uses + acts + 1 - 4 * repairs;
+                         q.atp = (p.atp - cost + m.food).min(CAP);
+                         q.gain += m.food - cost;
++                        if wary {
++                            let odds = (at - p.t) as f64 * SWAP_RATE + if p.first == usize::MAX { self.ptox[m.kind] } else { 0.0 };
++                            let left = p.atp - cost - TOXIC;
++                            let way_out = refuge.iter().any(|(kind, ripe, from)| *kind != m.kind && from[m.node] != usize::MAX && {
++                                let far = from[m.node];
++                                let service = (q.uses + far) / 4;
++                                let ticks = (far + service + 1).max(ripe.saturating_sub(at));
++                                left - ticks as f64 - far as f64 * MOVE - 2.0 * service as f64 > 0.0
++                            });
++                            if !way_out { q.gain -= odds.min(1.0) * BITE_WORTH; }
++                        }
+                         q.cult[i] |= invest;
+                         q.spent += u32::from(invest);
+                         q.ready[i] = at + m.regrow[usize::from(q.cult[i])];

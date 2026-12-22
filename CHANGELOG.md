@@ -1,6 +1,12 @@
 # Changelog
 
-This changelog records the changes in the first public research snapshot.
+This changelog records the public research snapshots.
+
+## Unreleased
+
+- Five [studies beyond the recording](research/README.md), with protocols, data and failed ideas.
+- Corrected the front pages and guides: the recorded agent starves at tick 3,208 when the run is continued, its long life is rare among new births, and the destination 14 depends on how the record was removed.
+- No change to the program, its inputs or the published digests. The code of the studies is on the branch `studies`.
 
 ## v0.1.0
 

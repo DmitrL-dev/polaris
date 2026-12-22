@@ -6,7 +6,7 @@ The birth forecast is a deterministic calculation, and that is the point. A repl
 
 ### Is it surprising that removing a table entry changes a table-based decision?
 
-Not by itself. The value lies in the controls: the same saved state, a sham edit, a byte comparison and an identical outside world. It establishes what one real decision depended on. Whether such dependence is common is an [open question](RESEARCH.md#open-questions).
+Not by itself. The value lies in the controls: the same saved state, a sham edit, a byte comparison and an identical outside world. It establishes what one real decision depended on. A later survey of all records found such dependence on about half of all ticks, and a simple table rule predicts 90% of the outcomes. See the [memory map](../research/MEMORY_MAP_RESULT.md).
 
 ### Does 2,505 bytes contain the whole life?
 
@@ -19,6 +19,10 @@ The history was known while the forward model was being written, so this is a re
 ### Does the agent learn?
 
 It updates a map, food records and a probability of poison using rules written by hand. There is no gradient training in the route choice.
+
+### Does the agent live well?
+
+This one did, until the end. The recording stops 116 ticks before the agent would have starved, and most agents born into new worlds die early. See the [studies](../research/README.md).
 
 ### Does it use a language model?
 

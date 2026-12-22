@@ -68,7 +68,7 @@ The code and the public fixture together explain the result at [tick 654](REPROD
 - Two unvisited nodes lie one step from node 2: 14 and 28. The agent proposes 14, and the exported report names node 14 as the target.
 - Node 9 itself is marked as visited, so it is not a place to explore.
 
-This is our reading of the mechanism. The experiment tested whether the record was necessary, and did not test each step of this explanation separately.
+This is our reading of the mechanism. The experiment tested whether the record was necessary, and did not test each step of this explanation separately. The later [memory map](../research/MEMORY_MAP_RESULT.md) supports it: when the record is hidden but still counted, the agent goes to node 0 and not to 14.
 
 ## The body
 

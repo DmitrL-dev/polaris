@@ -46,7 +46,9 @@ The middle run is the control for the act of editing. In the third run, putting 
 
 **What this shows.** In this saved state, that record was necessary for that choice.
 
-**What it does not show.** The result covers one decision. A simple rule that reads a table would react the same way, and the [selection code](docs/ARCHITECTURE.md#why-node-14) is indeed an explicit scoring rule. The altered branch stops after tick 654, so nobody knows which road was better.
+**What it does not show.** The result covers one decision. A simple rule that reads a table would react the same way, and the [selection code](docs/ARCHITECTURE.md#why-node-14) is indeed an explicit scoring rule.
+
+**What we learned later.** We continued the altered branch for 200 ticks. It ended with 2 fewer harvests and 2.5 less energy. The destination 14 is a product of the way we removed the record: the agent believed that a source was missing and went to look for it. [Memory map](research/MEMORY_MAP_RESULT.md)
 
 [Protocol and controls](docs/REPRODUCIBILITY.md#one-record-one-decision) · [Raw excerpt](node9/decision.json) · [Test hook](node9/intervention/node9_graph_test.inc.rs)
 
@@ -63,9 +65,21 @@ The birth graph is 2,505 bytes. It holds the world, the starting energy and what
 
 This figure is drawn from the output of the public launcher. The agent lives on a map of 32 nodes with two kinds of food. One kind is poisonous, and from time to time the poison silently moves to the other. The hatched bands mark which food is poisonous. The agent never sees them. It finds out by eating or by a noisy inspection, then changes its route.
 
-Across 13 swaps it ate poison 10 times in 660 harvests, never twice between two swaps. This describes one trajectory. There is no comparison group here, so it says nothing about how good the policy is.
+Across 13 swaps it ate poison 10 times in 660 harvests, never twice between two swaps. This describes one trajectory. There is no comparison group here, so it says nothing about how good the policy is. The [later studies](#beyond-the-recording) do have one.
 
 [Inputs, schedule and controls](FORECAST.md)
+
+## Beyond the recording
+
+One recorded life cannot say how other lives would go. Five later studies asked, and some answers are unflattering.
+
+- **The recording stops shortly before a death.** In its last 64 ticks the agent harvested nothing. One layer kept replacing the search for food with waiting. We continued the run, and the agent starved at tick 3,208, which is 116 ticks after the recording ends. [Details](research/INQUIRY_FIX_RESULT.md)
+- **This life was a rare one.** Of 256 agents born into new worlds with the same settings, 39 were alive at tick 1,200. [Details](research/HUNGRY_WORLD_RESULT.md)
+- **Memory keeps agents alive.** Without the map, or without memory of poison, none of the 256 survived. Without harvest dates, 3 did.
+- **Planning for survival helps.** A new version of the choice kept 187 of 1,024 agents alive, against 136 before. [Details](research/SURVIVE_RESULT.md)
+- **Checking for poison more often does not.** We tried 21 variants and adopted none. [Details](research/POISON_RESULT.md)
+
+These runs use the graph alone, without the body. The policy is written by hand and expects its memory, so another design might depend on it less. The program on this branch is unchanged. The code of the studies is [kept separately](research/README.md#where-the-code-is).
 
 ## How Polaris works
 
@@ -156,7 +170,7 @@ A matching digest shows that your run gives our result. It cannot prove where th
 
 ## Limits
 
-- **One trajectory.** All results concern one agent, one world and one history. They give no rates and no estimate for new worlds.
+- **One trajectory.** The two public experiments concern one agent, one world and one history. Rates for new worlds come only from the [later studies](research/README.md), which use one world generator and one set of prices.
 - **A retrospective check.** The history was known when the forward model was written. The result demonstrates reproducibility, not prediction of an unseen future.
 - **Outside inputs are real inputs.** The schedule and the world's random seed cannot be derived from birth.
 - **Private evidence.** The archive, the body and its observations are not published. For those results you can read the method and the digests, but you cannot rerun them.
@@ -164,12 +178,12 @@ A matching digest shows that your run gives our result. It cannot prove where th
 
 ## Open questions
 
-- How often does removing one record change a decision, across all records and all ticks?
-- How long does a changed decision last before the trajectories meet again, if they do?
 - What happens when the body's drives are allowed to influence the choice?
-- Which parts of a trajectory survive in a different world with the same birth graph?
+- Would a policy designed to work without memory survive as well?
+- Can an agent that plans over its own future beliefs avoid more poison?
+- Do these results hold for other world generators and other prices?
 
-[Research notes](docs/RESEARCH.md) explain why each one is open and what would count as an answer.
+[Research notes](docs/RESEARCH.md) explain what is known so far and what would count as an answer.
 
 ## Documentation
 
@@ -178,6 +192,7 @@ A matching digest shows that your run gives our result. It cannot prove where th
 | [Architecture](docs/ARCHITECTURE.md) | What happens in a tick and where it is in the code |
 | [Reproducibility](docs/REPRODUCIBILITY.md) | Every claim with its conditions, evidence and public check |
 | [Research notes](docs/RESEARCH.md) | The question, the method and what remains open |
+| [Studies](research/README.md) | Five studies beyond the recording, with protocols, data and failures |
 | [FAQ](docs/FAQ.md) | Short answers to sceptical questions |
 | [Forecast](FORECAST.md) · [Body audit](BODY_AUDIT.md) · [Release review](REVIEW.md) | The original technical reports |
 | [Node 9 reports](node9/) · [Timing](timing/) | The two smaller experiments. Node 9 protocols are in Russian |

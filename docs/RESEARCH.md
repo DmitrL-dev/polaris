@@ -10,7 +10,7 @@ Two agents can share the same code and still end up as different individuals, be
 
 ## The approach
 
-Many agent evaluations average over runs. Polaris takes one trajectory and makes it inspectable at every step. That suits questions about mechanism and gives up any claim about frequency.
+Many agent evaluations average over runs. Polaris takes one trajectory and makes it inspectable at every step. That suits questions about mechanism and gives up any claim about frequency. The [later studies](../research/README.md) add many births to ask about frequency.
 
 Three choices follow.
 
@@ -24,8 +24,8 @@ Deterministic replay, ablation and sham controls are established methods. What t
 
 | Topic | Supported | Not supported |
 |---|---|---|
-| Trajectory from birth | The recorded decisions follow from the birth graph and the stated inputs | Prediction in an unseen world |
-| Role of memory | One record was necessary for one decision | That memory in general improves survival |
+| Trajectory from birth | The recorded decisions follow from the birth graph and the stated inputs | Prediction in an unseen world. Most agents born into new worlds die early |
+| Role of memory | One record was necessary for one decision. In 256 new worlds, agents without a map, harvest dates or memory of poison died far more often | That a policy designed without memory would do as badly |
 | Continuity | Graph and body can be advanced together through all 3,092 ticks | A restart of the complete running system |
 | Body and environment | Host timing changes an internal drive | That the body changed any decision |
 | Architectures | x86-64 and ARM64 agree when external inputs are fixed | Agreement of ordinary, uncontrolled runs |
@@ -34,13 +34,17 @@ Deterministic replay, ablation and sham controls are established methods. What t
 
 These are questions, not a schedule. The project has made no commitment to dates.
 
-**How common are necessary memories?** Node 9 is a single case chosen by the researchers. A survey would remove each record at each tick and count changed decisions. The count should include every case, with the selection rule fixed in advance.
+**How common are necessary memories?** *Answered for this trajectory.* We removed every record at every tick, 18,277 cases in all. The action changed in 11.4% of them, on about half of all ticks. See the [memory map](../research/MEMORY_MAP_RESULT.md).
 
-**Do changed trajectories meet again?** The altered branch stopped after one tick. Continuing it under the same environment stream would show whether the difference fades, persists or grows. This would also be the first evidence about whether the lost memory was useful.
+**Do changed trajectories meet again?** *Partly answered.* Of 1,609 branches continued for 200 ticks, 126 occupied the same nodes for 20 ticks in a row. The median cost was one harvest.
+
+**Would a policy without memory survive as well?** Our comparison removes memory from a policy that expects it. A fair test needs a policy designed to work without it.
+
+**Can planning over future beliefs avoid more poison?** Simple rules with thresholds [did not](../research/POISON_RESULT.md). A plan that values what an inspection will teach was not tried.
 
 **Can the body matter to the choice?** Today the drive ranking is not passed to the route decision. A version that passes it could be compared with the present one under controlled clocks. Without a change in action, the body would remain a passenger.
 
-**What stays the same in another world?** One birth graph run under many environment seeds would separate what comes from the beginning from what comes from circumstance.
+**What stays the same in another world?** One birth graph run under many environment seeds would separate what comes from the beginning from what comes from circumstance. We have run [new graphs](../research/HUNGRY_WORLD_RESULT.md) and [new environments from tick 2,837](../research/INQUIRY_FIX_RESULT.md), but not this birth graph from tick zero.
 
 **How sensitive is the long run to time?** The CPU comparison covers six ticks. A full trajectory with varied timing has not been measured.
 

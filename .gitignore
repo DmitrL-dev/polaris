@@ -29,6 +29,14 @@
 !/node9/portable/README.md
 !/native/
 !/NATIVE.sha256
+!/research/
+!/research/*.md
+!/research/data/
+!/research/data/*.tsv
+!/research/data/*.tsv.gz
+!/research/data/poison/
+!/research/data/poison/*.tsv
+!/research/data/poison/*.patch
 !/run-node9.sh
 !/run-forecast.sh
 !/FORECAST.md
