@@ -192,8 +192,13 @@ fn hungry_autopsy() {
 #[ignore = "needs MEMORY_MAP_OUT"]
 fn hungry_develop() {
     let out = PathBuf::from(std::env::var_os("MEMORY_MAP_OUT").expect("output directory"));
-    let runs: Vec<(String, Run)> = (0..8).map(|s| (format!("S{s}"), Run::Survive(s, Part::Full))).collect();
-    let rows = sweep("dev", (0..256).map(|i| (i, 8, runs.clone())).collect());
+    let sets = std::env::var("SETS").unwrap_or_else(|_| "0,6".into());
+    let runs: Vec<(String, Run)> = sets.split(',').map(|s| match s.split_at_checked(1) {
+        Some(("K", n)) => (s.into(), Run::Survive(n.parse().unwrap(), Part::KnownPoison)),
+        Some(("F", n)) => (s.into(), Run::Survive(n.parse().unwrap(), Part::FreeCheck)),
+        _ => (format!("S{s}"), Run::Survive(s.parse().unwrap(), Part::Full)),
+    }).collect();
+    let rows = sweep("dev", (0..1024).map(|i| (i, 8, runs.clone())).collect());
     let mut f = File::create(out.join("develop.tsv")).unwrap();
     writeln!(f, "{HEAD}\n{}", rows.join("\n")).unwrap();
 }

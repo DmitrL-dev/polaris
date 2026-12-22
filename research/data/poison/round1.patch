@@ -1,0 +1,136 @@
+diff --git a/native/assembly/polaris-core/src/nrgraph10_core_x.rs b/native/assembly/polaris-core/src/nrgraph10_core_x.rs
+index 5bc16a8..3245f66 100644
+--- a/native/assembly/polaris-core/src/nrgraph10_core_x.rs
++++ b/native/assembly/polaris-core/src/nrgraph10_core_x.rs
+@@ -768,7 +768,8 @@ impl Agent {
+         if let Some((kind, ready)) = o.src {
+             // Diagnose first (unknown poison, or a wide law interval at a source we harvested), then harvest.
+             if self.inspect && o.atp > 3.0 {
+-                let tox_unknown = self.toxic[kind].is_none() && !self.no_tox_inspect;
++                let tox_unknown = self.toxic[kind].is_none() && !self.no_tox_inspect
++                    && !(self.survive & SURVIVE_TRUST != 0 && self.ptox[kind] > 0.75);
+                 let harvested = self.srcs[o.node].as_ref().and_then(|k| k.harvested).is_some();
+                 let law_wide = !ready && harvested && self.hi[kind] - self.lo[kind] > 2;
+                 if tox_unknown || law_wide {
+@@ -778,6 +779,10 @@ impl Agent {
+             }
+             // SURVIVE: with a plan, the plan decides about cultivation.
+             let plan = if self.survive & SURVIVE_AHEAD != 0 { executor.and_then(|v| self.course(o, v)) } else { None };
++            if ready && plan.is_some_and(|c| c.first == o.node && c.sniff) {
++                self.target = Some(o.node);
++                return Action::Inspect;
++            }
+             if plan.is_some_and(|c| c.first == o.node && c.invest) {
+                 self.target = Some(o.node);
+                 return Action::Cultivate;
+diff --git a/native/assembly/polaris-core/src/survive_policy.inc.rs b/native/assembly/polaris-core/src/survive_policy.inc.rs
+index 192b88f..a9cf7df 100644
+--- a/native/assembly/polaris-core/src/survive_policy.inc.rs
++++ b/native/assembly/polaris-core/src/survive_policy.inc.rs
+@@ -3,22 +3,28 @@
+ const SURVIVE_FIRST: u8 = 1; // cultivate before eating: the faster regrowth then starts with this meal
+ const SURVIVE_AHEAD: u8 = 2; // plan about 120 ticks of meals and cultivation, not only the next meal
+ const SURVIVE_BOLD: u8 = 4; // no caution about exploring when the known food cannot sustain life
++const SURVIVE_TRUST: u8 = 8; // after a bite the belief is already clear: do not pay to confirm it
++const SURVIVE_RISK: u8 = 48; // two bits: price a meal by what is left if it turns out to be poison
++const SURVIVE_SNIFF: u8 = 64; // the plan may pay for an inspection before a meal
++const BITE_WORTH: [f64; 4] = [0.0, 30.0, 100.0, 300.0]; // energy that a bite with no way out is taken to cost
++const SWAP_RATE: f64 = 1.0 / 200.0;
++const MISREPORT: f64 = 0.05;
+ const PLAN_TICKS: usize = 120;
+ const PLAN_WIDTH: usize = 32;
+ 
+ fn survive_off(v: &u8) -> bool { *v == 0 }
+ 
+ /// One known source as the agent sees it.
+-struct Meal { node: usize, food: f64, regrow: [usize; 2], from: Vec<usize> }
++struct Meal { node: usize, kind: usize, food: f64, regrow: [usize; 2], from: Vec<usize> }
+ 
+ /// A partial plan. `ready` and `cult` follow the order of the known sources.
+ #[derive(Clone, Copy)]
+ struct Route { t: usize, node: usize, atp: f64, uses: usize, gain: f64, spent: u32, ready: [usize; KSRC], cult: [bool; KSRC],
+-               first: usize, invest: bool }
++               first: usize, invest: bool, sniff: bool }
+ 
+ /// The plan's first source, whether to cultivate there first, the average energy change and whether it lasts.
+ #[derive(Clone, Copy)]
+-struct Course { first: usize, invest: bool, rate: f64, lasts: bool }
++struct Course { first: usize, invest: bool, sniff: bool, rate: f64, lasts: bool }
+ 
+ impl Agent {
+     /// The historical cultivation rule, asked before the meal instead of after it.
+@@ -48,10 +54,19 @@ impl Agent {
+             ready[meals.len()] = when.ceil() as usize;
+             if v == o.node && o.src.is_some_and(|s| s.1) { ready[meals.len()] = o.t; }
+             cult[meals.len()] = k.cultivated;
+-            meals.push(Meal { node: v, food, regrow: [r.ceil() as usize, (r / 2.0).ceil() as usize], from: self.bfs(v, &self.adj).0 });
++            meals.push(Meal { node: v, kind: k.kind, food, regrow: [r.ceil() as usize, (r / 2.0).ceil() as usize], from: self.bfs(v, &self.adj).0 });
+         }
+         let mut beam = vec![Route { t: start, node: o.node, atp: o.atp + BASE, uses: view.uses as usize, gain: 0.0, spent: 0, ready, cult,
+-                                    first: usize::MAX, invest: false }];
++                                    first: usize::MAX, invest: false, sniff: false }];
++        let bite = BITE_WORTH[usize::from((self.survive & SURVIVE_RISK) >> 4)];
++        // Known food of either kind: kind, ripe at, distances.
++        let refuge: Vec<(usize, usize, Vec<usize>)> = if bite == 0.0 { Vec::new() } else {
++            (0..N).filter_map(|v| self.srcs[v].as_ref().map(|k| {
++                let r = self.r_hat(k.kind);
++                let when = k.harvested.map_or(0.0, |h| h as f64 + if k.cult_h { (r / 2.0).ceil() } else { r });
++                (k.kind, when.ceil() as usize, self.bfs(v, &self.adj).0)
++            })).collect()
++        };
+         let (mut done, mut last): (Option<Course>, Option<(usize, Course)>) = (None, None);
+         let mut pace = 0.0;
+         while !beam.is_empty() {
+@@ -60,12 +75,13 @@ impl Agent {
+                 for (i, m) in meals.iter().enumerate() {
+                     let d = m.from[p.node];
+                     if d == usize::MAX { continue; }
+-                    for invest in [false, true] {
++                    for (invest, sniff) in [(false, false), (true, false), (false, true), (true, true)] {
+                         if invest && (p.cult[i] || !self.cultivate) { continue; }
+-                        let acts = d + usize::from(invest);
++                        if sniff && (bite == 0.0 || self.survive & SURVIVE_SNIFF == 0) { continue; }
++                        let acts = d + usize::from(invest) + usize::from(sniff);
+                         let repairs = (p.uses + acts) / 4;
+                         let at = (p.t + acts + repairs + 1).max(p.ready[i]);
+-                        let cost = (at - p.t) as f64 * BASE + d as f64 * MOVE + repairs as f64 * 2.0 + if invest { CULT } else { 0.0 };
++                        let cost = (at - p.t) as f64 * BASE + d as f64 * MOVE + repairs as f64 * 2.0 + if invest { CULT } else { 0.0 } + if sniff { INSPECT } else { 0.0 };
+                         if p.atp - cost <= 0.0 { continue; }
+                         let mut q = *p;
+                         q.t = at;
+@@ -73,12 +89,24 @@ impl Agent {
+                         q.uses = p.uses + acts + 1 - 4 * repairs;
+                         q.atp = (p.atp - cost + m.food).min(CAP);
+                         q.gain += m.food - cost;
++                        if bite > 0.0 {
++                            let since = (at - p.t) as f64 * SWAP_RATE + if p.first == usize::MAX { self.ptox[m.kind] } else { 0.0 };
++                            let odds = since.min(1.0) * if sniff { MISREPORT } else { 1.0 };
++                            let left = p.atp - cost - TOXIC;
++                            let way_out = refuge.iter().any(|(kind, ripe, from)| *kind != m.kind && from[m.node] != usize::MAX && {
++                                let far = from[m.node];
++                                let service = (q.uses + far) / 4;
++                                let ticks = (far + service + 1).max(ripe.saturating_sub(at));
++                                left - ticks as f64 - far as f64 * MOVE - 2.0 * service as f64 > 0.0
++                            });
++                            if !way_out { q.gain -= odds * bite; }
++                        }
+                         q.cult[i] |= invest;
+                         q.spent += u32::from(invest);
+                         q.ready[i] = at + m.regrow[usize::from(q.cult[i])];
+-                        if p.first == usize::MAX { q.first = m.node; q.invest = invest; }
++                        if p.first == usize::MAX { q.first = m.node; q.invest = invest; q.sniff = sniff; }
+                         let rate = q.gain / (q.t - start) as f64;
+-                        let c = Course { first: q.first, invest: q.invest, rate, lasts: q.t >= start + PLAN_TICKS };
++                        let c = Course { first: q.first, invest: q.invest, sniff: q.sniff, rate, lasts: q.t >= start + PLAN_TICKS };
+                         if c.lasts {
+                             if done.is_none_or(|b| rate > b.rate) { done = Some(c); }
+                         } else {
+@@ -92,7 +120,7 @@ impl Agent {
+             pace = next.iter().map(|q| q.gain / (q.t - start) as f64).fold(pace, f64::max);
+             let key = |q: &Route| q.gain - pace * (q.t - start) as f64 + CULT * f64::from(q.spent);
+             next.sort_by(|a, b| key(b).total_cmp(&key(a)));
+-            next.dedup_by(|a, b| a.node == b.node && a.t == b.t && a.gain == b.gain && a.ready == b.ready && a.first == b.first && a.invest == b.invest);
++            next.dedup_by(|a, b| a.node == b.node && a.t == b.t && a.gain == b.gain && a.ready == b.ready && a.first == b.first && a.invest == b.invest && a.sniff == b.sniff);
+             next.truncate(PLAN_WIDTH);
+             beam = next;
+         }

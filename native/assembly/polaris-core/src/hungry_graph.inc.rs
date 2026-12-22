@@ -1,6 +1,6 @@
 // Unit tests only. Births in other graphs with slower food.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
-pub(super) enum Part { Full, NoDates, NoMap, NoPoisonMemory, NoMemory, NoHeritage, KnownPoison, InquiryV2 }
+pub(super) enum Part { Full, NoDates, NoMap, NoPoisonMemory, NoMemory, NoHeritage, KnownPoison, InquiryV2, FreeCheck }
 
 pub(super) struct Hungry { world: World, heritage: Heritage, label: String, index: usize }
 
@@ -44,7 +44,8 @@ impl GraphLife {
         if matches!(part, Part::NoPoisonMemory | Part::NoMemory) {
             c.hm.b = [[0.0, 0.125, 0.125, 0.0]; 4];
         }
-        if part == Part::KnownPoison {
+        // FreeCheck: the truth, but only while standing at a source.
+        if part == Part::KnownPoison || part == Part::FreeCheck && c.sim.w.at[c.sim.node].is_some() {
             let x = usize::from(c.sim.w.tox[0]) + 2 * usize::from(c.sim.w.tox[1]);
             c.hm.b = std::array::from_fn(|_| std::array::from_fn(|i| if i == x { 0.25 } else { 0.0 }));
         }
