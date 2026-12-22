@@ -42,5 +42,11 @@ impl GraphLife {
         g.forecast_memory = m;
         g
     }
+    pub(super) fn map_price_inquiry(&mut self) { self.forecast_memory.as_mut().unwrap().set_priced(); }
+    pub(super) fn map_set_atp(&mut self, atp: f64) {
+        let GenMind::Child(c) = &mut self.life else { panic!("child only") };
+        c.sim.spent += c.sim.atp - atp; // keep the ledger balanced
+        c.sim.atp = atp;
+    }
     pub(super) fn map_stop_inquiry(&mut self) { self.forecast_memory = None; }
 }

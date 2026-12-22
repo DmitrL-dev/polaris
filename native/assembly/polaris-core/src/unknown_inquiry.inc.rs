@@ -121,3 +121,46 @@ impl Memory {
         best
     }
 }
+
+/// Version 2: a test or a use pays the same price as an unknown probe.
+fn affordable(
+    agent: &Agent,
+    o: &Obs,
+    view: ExecutorView,
+    end: usize,
+    scene: Scene,
+    plan: &IntentProposal,
+) -> bool {
+    let (Some(source), Some(direct)) = (plan.target, plan.quote.as_ref()) else {
+        return false;
+    };
+    let Some(food) = agent.srcs.get(source).and_then(Option::as_ref) else {
+        return false;
+    };
+    let income = agent.yield_est(food.kind);
+    if !income.is_finite() || income <= 0.0 || plan.kind != IntentKind::Request {
+        return false;
+    }
+    let (distance, _) = agent.bfs(source, &agent.adj);
+    let via = match scene.motor {
+        Motor::Travel => distance[scene.place]
+            .checked_add(1)
+            .and_then(|d| quote_observed_until(o, view, d, direct.harvest_tick as f64, end)),
+        // One tick passes here. The food plan then starts from this node.
+        Motor::Wait => super::super::budget::route_quote_until(
+            end as u32,
+            o.t as u32,
+            (2.0 * o.atp) as u32,
+            view.uses,
+            distance[o.node].min(N) as u32,
+            direct.harvest_tick as u32,
+        )
+        .ok()
+        .map(|mut q| {
+            q.total_cost_half_before_income += (2.0 * super::BASE) as u64;
+            q
+        }),
+        _ => None,
+    };
+    via.is_some_and(|q| UnknownOffer::price(o.atp + super::BASE, income, direct, &q) == InquiryPrice::Buy)
+}

@@ -22,6 +22,12 @@ pub(super) fn forecast_draws(spec: &EnvironmentSpec) -> impl FnMut() -> f64 {
     move || stream.next()
 }
 
+#[cfg(all(test, feature = "astra-continuity-proof", not(feature = "c1-replay-v1")))]
+pub(super) fn seeded_draws(seed: u64) -> impl FnMut() -> f64 {
+    let mut stream = stand::Uniforms::new(seed);
+    move || stream.next()
+}
+
 include!("nrgraph10_core_x.rs");
 include!("nrgraph10_open_x.rs");
 include!("nrgraph10_a1base.rs");

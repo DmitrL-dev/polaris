@@ -256,6 +256,9 @@ pub(super) struct Memory {
     retained: Option<[Option<Lesson>; 2]>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     failure: Option<failure::Memory>,
+    /// Version 2. Off in every historical state, whose bytes stay unchanged.
+    #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+    priced: bool,
 }
 // The four consecutive 64-step operator windows change which questions
 // may be asked. No observations or actions are specified by this schedule.
@@ -265,7 +268,7 @@ impl Access {
             2837..=2900 => Mode::Questions,
             2901..=2964 => Mode::Retained,
             2965..=3028 => Mode::Unknown,
-            3029..=3092 => Mode::Failure,
+            3029.. => Mode::Failure,
             _ => panic!("outside the forecast inquiry windows"),
         };
         Self { mode, ready }
@@ -277,6 +280,9 @@ impl Memory {
     // The Questions mode cannot use them until recall becomes available.
     pub(super) fn forecast() -> Self {
         Self { retained: Some([None; 2]), ..Self::default() }
+    }
+    pub(super) fn set_priced(&mut self) {
+        self.priced = true;
     }
 }
 
@@ -290,6 +296,7 @@ impl Default for Memory {
             last: Vec::new(),
             retained: None,
             failure: None,
+            priced: false,
         }
     }
 }
@@ -536,6 +543,10 @@ impl Memory {
                 continue;
             }
             for (k, &scene) in menu.iter().enumerate() {
+                // A closed answer teaches nothing, so it cannot displace a plan.
+                if self.priced && recall && k != 0 {
+                    continue;
+                }
                 let v = &estimates[k][i];
                 let (Some(left), Some(right)) = (v[q.left as usize], v[q.right as usize]) else {
                     continue;
@@ -705,6 +716,9 @@ impl Memory {
                 } else {
                     None
                 }
+            });
+            let picked = picked.filter(|(s, _)| {
+                !self.priced || *s == ordinary || affordable(draft.agent, o, view, end, *s, p)
             });
             if let Some((s, c)) = picked {
                 selected = s;

@@ -8,4 +8,4 @@ export CARGO_INCREMENTAL=0 CARGO_PROFILE_TEST_DEBUG=0 CARGO_PROFILE_TEST_OPT_LEV
 export CARGO_PROFILE_TEST_DEBUG_ASSERTIONS=true CARGO_PROFILE_TEST_OVERFLOW_CHECKS=true RUST_MIN_STACK=33554432
 cargo test --manifest-path native/assembly/polaris-core/Cargo.toml --lib --no-default-features \
     --features astra-continuity-proof --locked --offline --jobs "${JOBS:-4}" -- \
-    --exact stakes_life::resident_a1::memory_map::memory_map --ignored --nocapture --test-threads=1
+    --exact stakes_life::resident_a1::memory_map::"${2:-memory_map}" --ignored --nocapture --test-threads=1

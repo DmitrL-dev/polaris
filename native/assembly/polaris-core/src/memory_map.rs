@@ -37,11 +37,10 @@ fn seen(s: &State, x: &graph::GraphStep) -> Seen {
 }
 fn show(t: Option<usize>) -> String { t.map_or("-".into(), |v| v.to_string()) }
 
-#[test]
-#[ignore = "run with the birth fixture and MEMORY_MAP_OUT"]
-fn memory_map() {
+struct Published { identity: [u8; 32], before: Vec<(Vec<u8>, Vec<u8>)>, base: Vec<Seen>, draws: Vec<Option<f64>> }
+
+fn published(extra: usize) -> Published {
     const GRAPH: &str = "aada871330dc255e0eb4d118188f621a5a7d5f66af7fc29989b797fbf2299ad4";
-    let out = PathBuf::from(std::env::var_os("MEMORY_MAP_OUT").expect("output directory"));
     let dir = PathBuf::from(std::env::var_os("DOT_BIRTH").expect("birth fixture"));
     let raw = fs::read(std::env::var_os("DOT_NODE9_CONTEXT").unwrap()).unwrap();
     let context: Value = serde_json::from_slice(&raw).unwrap();
@@ -57,7 +56,7 @@ fn memory_map() {
                          ep: port::Endpoint::new(identity) };
     st.ep.enter_epoch(1).unwrap();
     let mut stream = graph::forecast_draws(&spec);
-    let draws: Vec<Option<f64>> = (0..=TICKS).map(|t| (t > spec.anchor_cycle).then(&mut stream)).collect();
+    let draws: Vec<Option<f64>> = (0..=TICKS + extra).map(|t| (t > spec.anchor_cycle).then(&mut stream)).collect();
 
     // Main pass. Same rows as the public launcher, then the published digest.
     let mut before = vec![(Vec::new(), Vec::new())];
@@ -89,6 +88,21 @@ fn memory_map() {
     }
     assert_eq!(hex(&sum.finalize()), "d82a6818ff09298b72c93b82bbed6250fd8455ceec3ac76512a8d5fda3aced95");
     println!("main pass matches the published digest");
+    Published { identity, before, base, draws }
+}
+
+fn save(out: &Path, name: &str, head: &str, mut rows: Vec<String>) {
+    rows.sort_by_key(|r| r.split('\t').next().unwrap().parse::<usize>().unwrap());
+    let mut f = File::create(out.join(name)).unwrap();
+    writeln!(f, "{head}").unwrap();
+    for r in rows { writeln!(f, "{r}").unwrap(); }
+}
+
+#[test]
+#[ignore = "run with the birth fixture and MEMORY_MAP_OUT"]
+fn memory_map() {
+    let out = PathBuf::from(std::env::var_os("MEMORY_MAP_OUT").expect("output directory"));
+    let Published { identity, before, base, draws } = published(0);
 
     let (before, base, draws) = (&before, &base, &draws);
     let workers = 5;
@@ -133,15 +147,9 @@ fn memory_map() {
             (a, b)
         }).unwrap()).collect::<Vec<_>>().into_iter().map(|h| h.join().unwrap()).collect()
     });
-    let save = |name: &str, head: &str, mut rows: Vec<String>| {
-        rows.sort_by_key(|r| r.split('\t').next().unwrap().parse::<usize>().unwrap());
-        let mut f = File::create(out.join(name)).unwrap();
-        writeln!(f, "{head}").unwrap();
-        for r in rows { writeln!(f, "{r}").unwrap(); }
-    };
     let (a, b): (Vec<_>, Vec<_>) = parts.into_iter().unzip();
-    save("survey.tsv", "tick\tnode\taction\ttarget\trecord\tarm\tnew_action\tnew_target\tnew_atp\tnew_target_unvisited", a.concat());
-    save("branches.tsv", "tick\trecord\tharvests\ttoxic\tatp\trejoined_after\tfinal_atp\tdied", b.concat());
+    save(&out, "survey.tsv", "tick\tnode\taction\ttarget\trecord\tarm\tnew_action\tnew_target\tnew_atp\tnew_target_unvisited", a.concat());
+    save(&out, "branches.tsv", "tick\trecord\tharvests\ttoxic\tatp\trejoined_after\tfinal_atp\tdied", b.concat());
 
     // Study C. Remove the inquiry layer at a window boundary.
     let mut c = Vec::new();
@@ -155,5 +163,65 @@ fn memory_map() {
             c.push(format!("{t}\t{off}\t{}\t{}\t{}\t{}\t{}", r.action, r.node, r.atp, r.harvests, r.toxic));
         }
     }
-    save("inquiry.tsv", "tick\tinquiry_off_from\taction\tnode\tatp\tharvests\ttoxic", c);
+    save(&out, "inquiry.tsv", "tick\tinquiry_off_from\taction\tnode\tatp\tharvests\ttoxic", c);
+}
+
+/// Protocol: research/INQUIRY_FIX_PROTOCOL.md.
+#[test]
+#[ignore = "run with the birth fixture and MEMORY_MAP_OUT"]
+fn inquiry_fix() {
+    const LAST: usize = 3492;
+    let out = PathBuf::from(std::env::var_os("MEMORY_MAP_OUT").expect("output directory"));
+    let p = published(LAST - TICKS);
+    let mut jobs = vec![("published", 0u64)];
+    for seed in 1..=64 { jobs.push(("new", seed)); jobs.push(("hungry", seed)); }
+    let (p, jobs) = (&p, &jobs);
+    let workers = 5;
+    let parts: Vec<(Vec<String>, Vec<String>)> = std::thread::scope(|scope| {
+        (0..workers).map(|w| std::thread::Builder::new().stack_size(32 << 20).spawn_scoped(scope, move || {
+            let (mut rows, mut trace) = (Vec::new(), Vec::new());
+            for (n, &(set, seed)) in jobs.iter().enumerate().filter(|(n, _)| n % workers == w) {
+                let mut stream = graph::seeded_draws(seed);
+                let draws: Vec<f64> = (2837..=LAST).map(|t| if seed == 0 { p.draws[t].unwrap() } else { stream() }).collect();
+                for arm in ["history", "v2", "off"] {
+                    let mut s = unpack(&p.before[2837]);
+                    match arm { "v2" => s.g.map_price_inquiry(), "off" => s.g.map_stop_inquiry(), _ => {} }
+                    if set == "hungry" { s.g.map_set_atp(30.0); }
+                    let start = s.g.now();
+                    let (mut low, mut died) = (s.g.atp(), 0);
+                    let mut notes = [0u32; 6];
+                    let mut last = seen(&s, &start);
+                    for t in 2837..=LAST {
+                        let (x, _) = step(&mut s, p.identity, t, Some(draws[t - 2837]));
+                        last = seen(&s, &x);
+                        low = low.min(last.atp);
+                        if set == "published" {
+                            if arm == "history" && t <= TICKS { assert_eq!(last.trace, p.base[t].trace, "history at {t}"); }
+                            trace.push(format!("{t}\t{arm}\t{}\t{}\t{}\t{}", last.action, last.node, last.atp, last.harvests));
+                        }
+                        for q in s.g.forecast_journal().as_array().into_iter().flatten() {
+                            let i = match q["kind"].as_str().unwrap() {
+                                "opened" => 0, "answered" => 1, "used" => 2, "unknown_answered" => 3,
+                                "chose" if q["selected"] != q["ordinary"] => {
+                                    assert!(arm != "v2" || q["purpose"] != "Recall", "recall displaced a plan");
+                                    4
+                                }
+                                "failure_inquiry" if ["Bought", "Applied"].contains(&q["report"]["status"].as_str().unwrap()) => 5,
+                                _ => continue,
+                            };
+                            notes[i] += 1;
+                        }
+                        if s.g.dead() { died = t; break; }
+                    }
+                    rows.push(format!("{n}\t{set}\t{seed}\t{arm}\t{died}\t{}\t{}\t{}\t{low}\t{}",
+                        last.harvests - start.harvests, last.toxic - start.toxic_harvests, last.atp,
+                        notes.map(|x| x.to_string()).join("\t")));
+                }
+            }
+            (rows, trace)
+        }).unwrap()).collect::<Vec<_>>().into_iter().map(|h| h.join().unwrap()).collect()
+    });
+    let (rows, trace): (Vec<_>, Vec<_>) = parts.into_iter().unzip();
+    save(&out, "fix_runs.tsv", "job\tset\tseed\tarm\tdied\tharvests\ttoxic\tatp\tlowest_atp\topened\tanswered\tused\tunknown_answered\treplaced\tfailure_acts", rows.concat());
+    save(&out, "fix_trace.tsv", "tick\tarm\taction\tnode\tatp\tharvests", trace.concat());
 }

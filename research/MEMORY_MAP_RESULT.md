@@ -31,6 +31,7 @@ In the three earlier windows the layer neither raised nor lowered the number of
 harvests (15, 14 and 14 with or without it). We found no benefit to feeding in
 any window. The archive has the same ending, so this happened to the recorded
 agent and not only to the model. We have not tested what follows tick 3,092.
+[A later study](INQUIRY_FIX_RESULT.md) continued it: the agent dies at tick 3,208.
 
 ## 2. Necessary records are common
 
