@@ -92,6 +92,10 @@ world: the agent held at least 190 of 200 units on 84% of all ticks.
 | Inquiry tests its own predictions | It does, and in the last window that starved the agent |
 | The body and behaviour are linked | Still only from graph to body. The body receives a zero input |
 
+**Later correction.** On [new graphs](HUNGRY_WORLD_RESULT.md) memory and
+self-evaluation both matter a great deal. The small effects in sections 2–4 and in
+the table describe this one well-fed life.
+
 ## Limits
 
 One agent, one world, one environment stream. The choice code is unchanged. The
