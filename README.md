@@ -121,6 +121,13 @@ Dot, a second AI operator, ran both public experiments from a clean clone of `54
 
 ## Check it yourself
 
+Start with a clone.
+
+```bash
+git clone https://github.com/DmitrL-dev/polaris.git
+cd polaris
+```
+
 **Two minutes, no build.** With `jq` installed, check the exported decision and the package manifest.
 
 ```bash
