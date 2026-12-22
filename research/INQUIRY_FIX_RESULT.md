@@ -41,6 +41,14 @@ ordinary action. A test or a use replaces it only when the food plan stays
 funded, the meal is not delayed and the reserve is not reduced. This is the rule
 the layer already used for unknown probes. The ordinary policy is unchanged.
 
+## Regression checks
+
+- All 78 non-ignored `stakes_life` tests pass, as they do at `9d30397`. Each ran
+  in its own process and empty folder.
+- The Node 9 result file is byte-identical (`cc46a1bf…d775`).
+- The memory map gives identical files after the change.
+- The other 2,869 tests of the crate were not run.
+
 ## Limits
 
 - "New worlds" means new seeds for the environment draws: the same graph, and
