@@ -179,7 +179,7 @@ fn archived_body_trajectory() {
 // The two operator windows in think_window.inc.rs require a paid interval
 // first, followed by an ordinary step. Build its receipt from the preceding
 // model step. No operational Image, worker settlement or lease is produced.
-fn model_think(g: &mut graph::GraphLife, identity: &str, prior: &Value) -> graph::GraphStep {
+pub(super) fn model_think(g: &mut graph::GraphLife, identity: &str, prior: &Value) -> graph::GraphStep {
     let cycle = g.t();
     assert_eq!(prior["cycle"], cycle);
     let history = hex(&digest(&serde_json::to_vec(prior).unwrap()));

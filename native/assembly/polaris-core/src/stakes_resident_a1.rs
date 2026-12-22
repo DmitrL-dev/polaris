@@ -1458,6 +1458,10 @@ include!("node9_resident_test.inc.rs");
 #[path = "body_trajectory.rs"]
 mod body_trajectory;
 
+#[cfg(all(test, feature = "astra-continuity-proof", not(feature = "c1-replay-v1")))]
+#[path = "memory_map.rs"]
+mod memory_map;
+
 #[cfg(test)]
 #[path = "resident_contract_tests.rs"]
 mod resident_contract_tests;

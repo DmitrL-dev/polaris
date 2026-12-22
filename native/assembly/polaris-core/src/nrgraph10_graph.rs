@@ -209,3 +209,5 @@ include!("think_interval.inc.rs");
 
 #[cfg(test)]
 include!("node9_graph_test.inc.rs");
+#[cfg(test)]
+include!("memory_map_graph.inc.rs");

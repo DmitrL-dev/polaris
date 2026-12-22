@@ -154,6 +154,8 @@ impl A1Life {
             }
             #[cfg(test)]
             dot_node9_before_choice(ag,&o);
+            #[cfg(test)]
+            memory_map_before_choice(ag);
             let choice = match admit.choose(ag,&o) { Ok(a) => a, Err(_) => return Action::Idle };
             if !choice.request {return Action::Idle;}
             let act=choice.action;
