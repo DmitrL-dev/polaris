@@ -71,9 +71,9 @@ Across 13 swaps it ate poison 10 times in 660 harvests, never twice between two 
 
 ## Beyond the recording
 
-One recorded life cannot say how other lives would go. Five later studies asked, and some answers are unflattering.
+One recorded life cannot say how other lives would go. Five later studies asked, and some answers are unflattering. [Watch the recorded life and 256 others in 3D](https://dmitrl-dev.github.io/polaris/).
 
-- **The recording stops shortly before a death.** In its last 64 ticks the agent harvested nothing. One layer kept replacing the search for food with waiting. We continued the run, and the agent starved at tick 3,208, which is 116 ticks after the recording ends. [Details](research/INQUIRY_FIX_RESULT.md)
+- **The recording stops shortly before a death.** In its last 64 ticks the agent harvested nothing. One layer kept replacing the search for food with waiting. We continued the run. The agent used up its energy, ate poisoned food with 2 units left and died at tick 3,208, which is 116 ticks after the recording ends. [Details](research/INQUIRY_FIX_RESULT.md)
 - **This life was a rare one.** Of 256 agents born into new worlds with the same settings, 39 were alive at tick 1,200. [Details](research/HUNGRY_WORLD_RESULT.md)
 - **Memory keeps agents alive.** Without the map, or without memory of poison, none of the 256 survived. Without harvest dates, 3 did.
 - **Planning for survival helps.** A new version of the choice kept 187 of 1,024 agents alive, against 136 before. [Details](research/SURVIVE_RESULT.md)

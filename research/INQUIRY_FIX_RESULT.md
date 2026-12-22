@@ -22,6 +22,12 @@ Ticks 2,837–3,492. The last window was continued past tick 3,092 by our choice
 
 The published history stops 116 ticks before the death we found by continuing it.
 
+**Correction, 22 December 2026.** "Starves" is not exact for the published world.
+Waiting ran the energy down from 119.5 at tick 3,092 to 2 at tick 3,207. The
+agent then ate at node 3. The food was poisonous and took the energy to −5. A
+safe meal would have kept it alive at that tick. The numbers in the table are
+unchanged. See [fix_trace.tsv](data/fix_trace.tsv).
+
 ## Verdict
 
 **Safety: passed.** v2 had no deaths, and its harvests were 99.92% of `off` in

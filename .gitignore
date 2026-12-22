@@ -57,6 +57,10 @@
 !/assets/src/
 !/assets/src/figures.py
 !/assets/src/trajectory.py
+!/assets/src/page/
+!/assets/src/page/data.py
+!/assets/src/page/page.html
+!/assets/src/page/build.sh
 !/docs/
 !/docs/ARCHITECTURE.md
 !/docs/REPRODUCIBILITY.md

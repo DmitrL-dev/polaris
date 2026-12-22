@@ -22,7 +22,7 @@ It updates a map, food records and a probability of poison using rules written b
 
 ### Does the agent live well?
 
-This one did, until the end. The recording stops 116 ticks before the agent would have starved, and most agents born into new worlds die early. See the [studies](../research/README.md).
+This one did, until the end. The recording stops 116 ticks before the agent dies when the run is continued, and most agents born into new worlds die early. See the [studies](../research/README.md).
 
 ### Does it use a language model?
 

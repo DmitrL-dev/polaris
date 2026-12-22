@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zvezdochka: one recorded life in 3D</title>
+<meta name="description" content="An interactive 3D view of the recorded life of Zvezdochka, a small rule-based agent. Every move comes from published data.">
+<meta property="og:title" content="Zvezdochka: one recorded life in 3D">
+<meta property="og:description" content="Follow the agent’s recorded moves, erase one memory, and see what happens after the recording ends.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://dmitrl-dev.github.io/polaris/">
+<meta property="og:image" content="https://dmitrl-dev.github.io/polaris/preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+:root{color-scheme:dark;--bg:#05070d;--ink:#eef4ff;--soft:#a9b6cc;--line:#ffffff24;--ice:#8fd0ff;--a:#5fe3b0;--b:#ffc15a;--bad:#ff5a6e}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,-apple-system,"Segoe UI",system-ui,sans-serif}
+#gl{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
+#gl:active{cursor:grabbing}
+#labels{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+#labels span{position:absolute;left:0;top:0;font-size:13px;font-weight:600;font-variant-numeric:tabular-nums;color:var(--soft);text-shadow:0 0 6px #05070d,0 0 3px #05070d;white-space:nowrap}
+#labels .hot{color:var(--ink);font-size:15px}
+#labels .bad{color:#ff8d9b}
+button{font:inherit;color:inherit;background:#0c1428cc;border:1px solid var(--line);border-radius:8px;min-height:40px;padding:6px 14px;cursor:pointer}
+button:disabled{opacity:.4;cursor:default}
+button:not(:disabled):hover{border-color:var(--ice)}
+button[aria-pressed=true]{background:var(--ice);border-color:var(--ice);color:#071225}
+:focus-visible{outline:2px solid var(--ice);outline-offset:2px}
+#story{position:fixed;left:32px;top:32px;width:min(372px,calc(100vw - 32px))}
+#story h1{font-size:30px;line-height:1.15;letter-spacing:-.015em;margin:0 0 12px;text-wrap:balance}
+#story p{margin:0 0 12px;color:#d3dcec;text-wrap:pretty}
+#acts{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
+#acts:empty{display:none}
+#result{min-height:1.5em;font-weight:600}
+#result:empty{display:none}
+#nav{display:flex;gap:8px;align-items:center;margin-top:20px}
+#nav span{color:var(--soft);font-size:14px;font-variant-numeric:tabular-nums;margin-left:6px}
+#hud{position:fixed;right:32px;top:32px;text-align:right;font-variant-numeric:tabular-nums}
+#hud b{display:block;font-size:30px;line-height:1.1;font-weight:650}
+#hud small{display:block;color:var(--soft);font-size:14px;margin-bottom:12px}
+#key{display:grid;gap:4px;justify-items:end;color:var(--soft);font-size:14px}
+#key i{display:inline-block;width:10px;height:10px;margin-left:8px;border-radius:50%;background:var(--a)}
+#key .kb i{border-radius:1px;transform:rotate(45deg);background:var(--b)}
+#key em{font-style:normal}
+#key .kp i{background:none;border:2px solid var(--bad)}
+#time{position:fixed;left:32px;right:32px;bottom:22px;display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:end}
+#time::before{content:'';position:absolute;inset:-36px -32px -22px;background:linear-gradient(#05070d00,#05070dd9 45%);pointer-events:none;z-index:-1}
+#ctl{display:flex;gap:8px}
+#play{width:92px}
+#wrap{position:relative;height:74px}
+#chart{width:100%;height:100%;display:block}
+#seek{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize}
+#wrap:has(#seek:focus-visible){outline:2px solid var(--ice);outline-offset:4px;border-radius:4px}
+a{color:var(--ice)}
+#no{display:none;position:fixed;inset:0;place-content:center;padding:32px;text-align:center}
+@media(max-width:760px){
+ #story{left:0;right:0;width:auto;top:auto;bottom:108px;background:linear-gradient(#05070d00,#05070de6 28px);padding:32px 16px 12px}
+ #time::before{inset:0 -16px -12px;background:#05070de6}
+ #story h1{font-size:23px;margin-bottom:6px}#story p{font-size:15px;line-height:1.42;margin-bottom:8px}
+ #nav{margin-top:10px}#acts{margin:10px 0}#acts button{padding:4px 10px;font-size:14px}
+ #hud{right:16px;left:16px;top:12px;display:grid;grid-template-columns:auto auto 1fr;gap:0 14px;text-align:left;align-items:start}
+ #hud b{font-size:20px}#hud small{font-size:12px;margin:0}#key{font-size:12px;gap:0;grid-row:1;grid-column:3;white-space:nowrap}#key em{display:none}
+ #time{left:16px;right:16px;bottom:12px;grid-template-columns:1fr;gap:6px}#wrap{height:50px;order:-1}#ctl button{min-height:36px;padding:2px 12px}
+}
+</style>
+<canvas id="gl" aria-label="3D map of the agent's world. The same information is in the text and in the timeline."></canvas>
+<div id="labels" aria-hidden="true"></div>
+<section id="story" aria-live="polite">
+ <h1 id="title"></h1><div id="text"></div><div id="acts"></div><div id="result"></div>
+ <div id="nav"><button id="prev">Back</button><button id="next">Next</button><span id="where"></span></div>
+</section>
+<aside id="hud">
+ <div><b id="energy"></b><small id="energyL">energy of 200</small></div><div><b id="tick"></b><small id="tickL">tick</small></div>
+ <div id="key"><span class="ka">Food, kind A<i></i></span><span class="kb">Food, kind B<i></i></span><span class="kp">Poisonous now<em>. She can’t see this</em><i></i></span></div>
+</aside>
+<section id="time">
+ <div id="ctl"><button id="play">Play</button><button id="speed" aria-label="Playback speed"></button></div>
+ <div id="wrap"><canvas id="chart"></canvas><input id="seek" type="range" min="0" step="1" aria-label="Tick"></div>
+</section>
+<div id="no"><p>This page needs WebGL 2, which your browser has turned off.<br>The data and the text are at <a href="https://github.com/DmitrL-dev/polaris">github.com/DmitrL-dev/polaris</a>.</p></div>
+<script>
+const D=/*DATA*/null;
+const $=i=>document.getElementById(i),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const fmt=n=>Math.round(n).toLocaleString('en-US');
+const Y=1.9,P=D.pos.map(p=>[p[0]*1.12,p[1]*Y,p[2]*1.12]),SPLIT=2837,END=3092,DEATH=3208,LAST=3492;
+const KNOWN=[0,1,2,3,5,6,7,8,10,11,13,15,16,17,19,20,21,22,23,25,27];
+const firstSeen=Array(32).fill(1e9);KNOWN.forEach(n=>firstSeen[n]=0);D.life.forEach((r,t)=>{if(firstSeen[r[0]]>t)firstSeen[r[0]]=t});
+/* ---------- state ---------- */
+let ch=0,t=0,playing=false,stopAt=null,rate=6,layerOff=false,fork=null,forkT=0,arm='Full',bt=0;
+const row=i=>{i=Math.max(0,i);if(layerOff&&i>=SPLIT)return D.alt[Math.min(i,LAST)-SPLIT];return D.life[Math.min(i,DEATH)]};
+const altRow=i=>D.alt[Math.min(Math.max(i,SPLIT),LAST)-SPLIT];
+const maxT=()=>layerOff?LAST:DEATH;
+function poison(i){let k=0;for(const[a,b]of D.swaps)if(a<=i)k=b;if(layerOff)for(const[a,b]of D.swapsLater)if(a<=i)k=b;return k}
+const CH=[
+{h:'Meet Zvezdochka',p:['Her name is Russian for “little star”. She is a small software agent that follows hand-written rules.','She has no body. The star is our drawing, and so is the shape of her map. The moves are real: they come from her recorded life. “Life” and “memory” are working terms here.'],from:0,to:34,rate:4,cam:[.7,.5,11.5]},
+{h:'Born with a map',p:['She starts out knowing 21 of the 32 places and four of the six food sources. Those are the bright ones.','Her glow is her energy. She begins with 40 units of 200, and every tick costs her some.'],from:0,to:210,rate:22,cam:[1.5,.75,11]},
+{h:'The poison moves',p:['One kind of food is always poisonous. At tick 226 the poison jumped to the other kind, with no sign she could see.','At tick 228 she took a bite and lost energy. That is how she found out.'],from:219,to:236,rate:1.6,cam:[2.3,.5,8],on:5},
+{h:'One memory, one road',p:['Tick 654. She stands at node 2, next to food she remembers at node 9.','Run the same moment again with that one record erased.'],from:653,to:653,rate:2,cam:[.2,.62,8.2],on:2,acts:[['Keep the record',()=>doFork(9)],['Erase it',()=>doFork(14)]]},
+{h:'She stops eating',p:['At tick 2,837 a new layer was switched on. It asks questions and reuses the answers.','One of those answers stays true as long as she does nothing. So the layer told her to wait: it overruled her on 60 of the last 64 recorded ticks.'],from:3010,to:END,rate:9,cam:[.9,.55,9]},
+{h:'After the recording',p:['The recording ends at tick 3,092, with 119.5 units left. We let the same program run on.','At tick 3,207 she had 2 units. She ate, and the food was poisonous. She died at tick 3,208, 116 ticks after the recording stops.'],from:END,to:DEATH,rate:13,cam:[1.6,.5,8]},
+{h:'The same days without it',p:['Same world, same moment, with the layer switched off. Nothing else is different.','From tick 2,837 to 3,492 she makes 147 harvests and stays alive. With the layer on, she makes 44 and dies. After the recording ends, the poison marks are inferred from her meals.'],from:3029,to:LAST,rate:26,off:true,cam:[2.4,.6,10]},
+{h:'Was she typical? No',p:['Here are 256 other agents with the same settings, each born in a world of its own. Half are dead by tick 59. At tick 1,200, 39 are alive.','Take away one kind of memory and start them again.'],births:true,cam:[.4,.85,16.5],acts:[['Full memory','Full'],['No food dates','NoDates'],['No heritage','NoHeritage'],['No map','NoMap'],['No memory of poison','NoPoisonMemory']]}
+];
+function doFork(n){fork=n;forkT=0;playing=false;t=653;ui();$('result').textContent=n==9?'She goes to node 9. Energy after the move: 185.5.':'She goes to node 14. Energy after the move: 185.5.';
+ [...$('acts').children].forEach((b,i)=>b.setAttribute('aria-pressed',(i==0)==(n==9)))}
+function setArm(a){arm=a;bt=0;playing=true;stopAt=1200;[...$('acts').children].forEach((b,i)=>b.setAttribute('aria-pressed',CH[ch].acts[i][1]==a));chart();ui()}
+function go(i,quiet){
+ ch=Math.min(CH.length-1,Math.max(0,i));const c=CH[ch];fork=null;layerOff=!!c.off;
+ $('title').textContent=c.h;$('text').replaceChildren(...c.p.map(s=>Object.assign(document.createElement('p'),{textContent:s})));
+ if(c.births){const p=document.createElement('p');p.innerHTML='Code and data: <a href="https://github.com/DmitrL-dev/polaris">github.com/DmitrL-dev/polaris</a>';$('text').append(p)}
+ $('result').textContent='';$('acts').replaceChildren(...(c.acts||[]).map(([n,f])=>{const b=document.createElement('button');b.textContent=n;b.setAttribute('aria-pressed','false');b.onclick=()=>typeof f=='string'?setArm(f):f();return b}));
+ $('where').textContent=`${ch+1} of ${CH.length}`;$('prev').disabled=ch==0;$('next').disabled=ch==CH.length-1;
+ $('hud').querySelector('#key').style.display=c.births?'none':'';
+ aim=c.cam.slice();if(c.on!=null)aim.push(...P[c.on]);rate=c.rate||120;
+ if(c.births){setArm('Full');if(calm){bt=1200;playing=false}}
+ else{t=calm?c.to:c.from;stopAt=c.to;playing=!calm&&c.to>c.from}
+ if(!quiet)history.replaceState(null,'','#'+(ch+1));chart();ui()}
+const RATES=[2,6,25,100];
+function ui(){const c=CH[ch];
+ if(c.births){const v=D.births[arm],al=v.filter(x=>x>bt).length;$('energy').textContent=`${al} of 256`;$('energyL').textContent='alive';$('tick').textContent=fmt(bt);$('tickL').textContent='tick'}
+ else{const i=Math.floor(t),r=row(i);let e=r[1];if(fork&&forkT>=1)e=185.5;$('energy').textContent=e<=0?'0':String(e);$('energyL').textContent='energy of 200';$('tick').textContent=fmt(fork&&forkT>=1?654:i);
+  $('tickL').textContent=i>=DEATH&&!layerOff?'dead':i>END?'tick, after the recording':'tick'}
+ $('play').textContent=playing?'Pause':'Play';$('speed').textContent=(c.births?120:rate)+' ticks/s';$('speed').disabled=!!c.births;
+ const s=$('seek');s.max=c.births?1200:LAST;s.value=c.births?bt:t;s.setAttribute('aria-valuetext','tick '+fmt(c.births?bt:t))}
+$('prev').onclick=()=>go(ch-1);$('next').onclick=()=>go(ch+1);
+$('play').onclick=()=>{fork=null;$('result').textContent='';if(CH[ch].births){if(bt>=1200)bt=0;playing=!playing}else{if(t>=maxT()){t=CH[ch].from}playing=!playing;if(playing&&t>=stopAt)stopAt=null}ui()};
+$('speed').onclick=()=>{rate=RATES.find(r=>r>rate)||RATES[0];ui()};
+$('seek').oninput=e=>{fork=null;$('result').textContent='';playing=false;stopAt=null;if(CH[ch].births)bt=+e.target.value;else t=Math.min(+e.target.value,maxT());ui()};
+addEventListener('hashchange',()=>go((parseInt(location.hash.slice(1))||1)-1,true));
+/* ---------- timeline ---------- */
+let base=null;
+function chart(){const c=$('chart'),k=Math.min(devicePixelRatio||1,2),w=c.clientWidth,h=c.clientHeight;if(!w)return;base=document.createElement('canvas');base.width=c.width=w*k;base.height=c.height=h*k;
+ const g=base.getContext('2d');g.scale(k,k);const top=16,H=h-top-4;g.font='12px system-ui';
+ if(CH[ch].births){const v=D.births[arm];g.beginPath();g.moveTo(0,top+H);for(let x=0;x<=w;x++){const T=x/w*1200;g.lineTo(x,top+H-H*v.filter(q=>q>T).length/256)}g.lineTo(w,top+H);g.fillStyle='#8fd0ff55';g.fill();g.fillStyle='#a9b6cc';g.fillText('Agents alive',0,11);return}
+ const X=i=>i/LAST*w,line=(get,a,b,fill,stroke,dash)=>{g.beginPath();for(let i=a;i<=b;i+=1)g[i==a?'moveTo':'lineTo'](X(i),top+H-H*Math.max(0,get(i))/200);g.strokeStyle=stroke;g.lineWidth=1.25;g.setLineDash(dash||[]);g.stroke();g.setLineDash([]);if(fill){g.lineTo(X(b),top+H);g.lineTo(X(a),top+H);g.fillStyle=fill;g.fill()}};
+ if(layerOff){line(i=>D.life[i][1],0,SPLIT,'#8fd0ff33','#8fd0ff');line(i=>altRow(i)[1],SPLIT,LAST,'#8fd0ff33','#8fd0ff');line(i=>D.life[i][1],SPLIT,DEATH,null,'#ff8d9b',[3,3])}
+ else line(i=>D.life[i][1],0,DEATH,'#8fd0ff33','#8fd0ff');
+ g.fillStyle='#ff5a6e';for(const[i]of(layerOff?D.altBites.concat(D.bites.filter(b=>b[0]<SPLIT)):D.bites))g.fillRect(X(i)-1,top+H-1,2,5);
+ g.fillStyle='#ffffff66';g.fillRect(X(END),top-4,1,H+4);
+ g.fillStyle='#a9b6cc';g.fillText('Energy. Red marks: poisoned meals',0,11);if(w>620){g.textAlign='right';g.fillText('Recording ends',X(END)-6,11);g.textAlign='left'}}
+function head(){const c=$('chart');if(!base)return;const g=c.getContext('2d');g.clearRect(0,0,c.width,c.height);g.drawImage(base,0,0);const x=(CH[ch].births?bt/1200:t/LAST)*c.width,k=Math.min(devicePixelRatio||1,2);g.fillStyle='#fff';g.fillRect(Math.min(x,c.width-2*k),12*k,2*k,c.height)}
+/* ---------- WebGL ---------- */
+const cv=$('gl'),gl=cv.getContext('webgl2',{antialias:true,alpha:false});
+let aim=[.7,.5,11.5],cam=[.7,.35,17,0,0,0],drag=0;
+if(!gl){$('no').style.display='grid';for(const i of['story','hud','time'])$(i).style.display='none'}else boot();
+function boot(){
+const prog=(v,f)=>{const p=gl.createProgram();for(const[k,s]of[[gl.VERTEX_SHADER,v],[gl.FRAGMENT_SHADER,f]]){const o=gl.createShader(k);gl.shaderSource(o,'#version 300 es\nprecision highp float;\n'+s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(o));gl.attachShader(p,o)}gl.bindAttribLocation(p,0,'a');gl.bindAttribLocation(p,1,'n');gl.linkProgram(p);const u={};for(let i=0;i<gl.getProgramParameter(p,gl.ACTIVE_UNIFORMS);i++){const q=gl.getActiveUniform(p,i).name;u[q]=gl.getUniformLocation(p,q)}return{p,u}};
+const solid=prog(`in vec3 a,n;uniform mat4 V,M;uniform vec3 S;out vec3 w,m;void main(){vec4 q=M*vec4(a,1);w=q.xyz;m=mat3(M)*(n/(S*S));gl_Position=V*q;}`,
+`in vec3 w,m;uniform vec3 E,C,G,L;uniform float K,A;out vec4 o;void main(){vec3 N=normalize(m),v=normalize(E-w),l=normalize(vec3(.4,1.,.3));float d=.5+.5*dot(N,l),r=pow(1.-max(dot(N,v),0.),2.5),s=pow(max(dot(N,normalize(l+v)),0.),K);
+vec3 q=L-w;float z=1.2/(1.+dot(q,q)*.9),b=max(dot(N,normalize(q)),0.);vec3 c=C*(d*d*.85+.12+b*z*1.6)+vec3(.55,.78,1.)*(r*.35+s*.6)+G;float f=smoothstep(9.,30.,length(E-w));o=vec4(mix(c,vec3(.03,.055,.115),f),A);}`);
+const glow=prog(`in vec3 a;uniform mat4 V;uniform vec3 Q,R,U;uniform float Z;out vec2 c;void main(){c=a.xy;gl_Position=V*vec4(Q+(R*a.x+U*a.y)*Z,1);}`,
+`in vec2 c;uniform vec3 C;uniform float H;out vec4 o;void main(){float r=length(c);float g=pow(max(1.-r,0.),2.6);float h=smoothstep(.1,.0,abs(r-.62));o=vec4(C*mix(g,h,H),1);}`);
+const sky=prog(`in vec3 a;out vec2 c;void main(){c=a.xy;gl_Position=vec4(a.xy,.9999,1);}`,
+`in vec2 c;uniform vec2 F;out vec4 o;void main(){vec2 q=(c-vec2(F.x,.05))*vec2(1.,.9);float d=length(q);vec3 k=mix(vec3(.066,.13,.275),vec3(.02,.028,.052),smoothstep(0.,1.15,d));float n=fract(sin(dot(gl_FragCoord.xy,vec2(12.9898,78.233)))*43758.5453);o=vec4(k+(n-.5)/200.,1);}`);
+const dots=prog(`in vec3 a;uniform mat4 V;uniform float k;out float b;void main(){gl_Position=V*vec4(a,1);b=.25+.6*fract(a.x*7.13);gl_PointSize=k*(1.+1.4*fract(a.y*3.7));}`,`in float b;out vec4 o;void main(){vec2 p=gl_PointCoord-.5;o=vec4(vec3(.62,.78,1.)*b*smoothstep(.5,.1,length(p)),1);}`);
+const mesh=(p,ix)=>{const n=new Float32Array(p.length);for(let i=0;i<ix.length;i+=3){const[a,b,c]=[ix[i]*3,ix[i+1]*3,ix[i+2]*3],u=[0,1,2].map(k=>p[b+k]-p[a+k]),v=[0,1,2].map(k=>p[c+k]-p[a+k]),x=[u[1]*v[2]-u[2]*v[1],u[2]*v[0]-u[0]*v[2],u[0]*v[1]-u[1]*v[0]];for(const q of[a,b,c])for(let k=0;k<3;k++)n[q+k]+=x[k]}
+ const o=gl.createVertexArray();gl.bindVertexArray(o);[[p,0],[n,1]].forEach(([d,l])=>{gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(d),gl.STATIC_DRAW);gl.enableVertexAttribArray(l);gl.vertexAttribPointer(l,3,gl.FLOAT,false,0,0)});gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,new Uint16Array(ix),gl.STATIC_DRAW);return{o,c:ix.length}};
+/* A ball is |x|^e+|y|^e+|z|^e=1 with e=2. With e<1 the same surface becomes a star with a point on every axis. */
+const ball=(R,S,e)=>{const p=[],ix=[],f=v=>Math.sign(v)*Math.abs(v)**(2/e);for(let i=0;i<=R;i++)for(let j=0;j<=S;j++){const a=Math.PI*i/R,b=2*Math.PI*j/S;p.push(f(Math.sin(a))*f(Math.cos(b)),f(Math.cos(a)),f(Math.sin(a))*f(Math.sin(b)))}
+ for(let i=0;i<R;i++)for(let j=0;j<S;j++){const a=i*(S+1)+j,b=a+S+1;ix.push(a,a+1,b,b,a+1,b+1)}return mesh(p,ix)};
+const flat=(v,fs)=>{const p=[],ix=[];fs.forEach(f=>f.forEach(i=>{ix.push(p.length/3);p.push(...v[i])}));return mesh(p,ix)};
+const sphere=ball(16,24,2),star=ball(64,128,.56),starS=ball(16,32,.6);
+const octa=flat([[1,0,0],[-1,0,0],[0,1.35,0],[0,-1.35,0],[0,0,1],[0,0,-1]],[[2,4,0],[2,0,5],[2,5,1],[2,1,4],[3,0,4],[3,5,0],[3,1,5],[3,4,1]]);
+const tube=(()=>{const p=[],ix=[];for(let j=0;j<=10;j++){const a=j/10*2*Math.PI;p.push(Math.cos(a),0,Math.sin(a),Math.cos(a),1,Math.sin(a))}for(let j=0;j<10;j++){const a=j*2;ix.push(a,a+1,a+2,a+2,a+1,a+3)}return mesh(p,ix)})();
+const quad=mesh([-1,-1,0,1,-1,0,-1,1,0,1,1,0],[0,1,2,2,1,3]);
+const field=(()=>{const p=[];let s=7;const r=()=>(s=(s*16807)%2147483647)/2147483647;for(let i=0;i<700;i++){const a=r()*6.283,z=r()*2-1,q=Math.sqrt(1-z*z),d=30+r()*14;p.push(q*Math.cos(a)*d,z*d,q*Math.sin(a)*d)}const o=gl.createVertexArray();gl.bindVertexArray(o);gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(p),gl.STATIC_DRAW);gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,3,gl.FLOAT,false,0,0);return o})();
+const sub=(a,b)=>a.map((x,i)=>x-b[i]),nrm=a=>{const l=Math.hypot(...a)||1;return a.map(x=>x/l)},cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],mix=(a,b,k)=>a.map((x,i)=>x+(b[i]-x)*k),mix1=(a,b,k)=>a+(b-a)*k;
+const mul=(a,b)=>{const o=new Float32Array(16);for(let c=0;c<4;c++)for(let r=0;r<4;r++)for(let k=0;k<4;k++)o[c*4+r]+=a[k*4+r]*b[c*4+k];return o};
+let VP,eye,right,up,W,H,shift=0;
+function view(){const k=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;if(cv.width!=(W*k|0)||cv.height!=(H*k|0)){cv.width=W*k;cv.height=H*k;chart()}gl.viewport(0,0,cv.width,cv.height);
+ const wide=W>760,[y,p,d0,X,Yy,Z]=cam,d=d0*(wide?Math.max(1,1.45/(W/H)):Math.max(1.15,1.02/(W/H)*.62));eye=[X+d*Math.cos(p)*Math.sin(y),Yy+d*Math.sin(p),Z+d*Math.cos(p)*Math.cos(y)];const f=nrm(sub([X,Yy,Z],eye));right=nrm(cross(f,[0,1,0]));up=cross(right,f);
+ const L=new Float32Array([right[0],up[0],-f[0],0,right[1],up[1],-f[1],0,right[2],up[2],-f[2],0,-dot(right,eye),-dot(up,eye),dot(f,eye),1]),s=1/Math.tan(.36),n=.1,F=90;
+ const Pm=new Float32Array([s/(W/H),0,0,0,0,s,0,0,wide?-.24:0,wide?.1:-.3,(F+n)/(n-F),-1,0,0,2*F*n/(n-F),0]);VP=mul(Pm,L);shift=wide?.24:0}
+const proj=p=>{const w=VP[3]*p[0]+VP[7]*p[1]+VP[11]*p[2]+VP[15];return[(1+(VP[0]*p[0]+VP[4]*p[1]+VP[8]*p[2]+VP[12])/w)*W/2,(1-(VP[1]*p[0]+VP[5]*p[1]+VP[9]*p[2]+VP[13])/w)*H/2,w]};
+const M=(p,s,ry=0,ax)=>{const S=Array.isArray(s)?s:[s,s,s];let X=[Math.cos(ry),0,-Math.sin(ry)],Yy=[0,1,0],Z=[Math.sin(ry),0,Math.cos(ry)];if(ax){Yy=ax;X=nrm(cross(Math.abs(ax[1])>.9?[1,0,0]:[0,1,0],ax));Z=cross(X,ax)}return[new Float32Array([...X.map(v=>v*S[0]),0,...Yy.map(v=>v*S[1]),0,...Z.map(v=>v*S[2]),0,...p,1]),S]};
+const draw=(m,[mat,S],C,G=[0,0,0],K=30,A=1)=>{const u=solid.u;gl.uniformMatrix4fv(u.M,false,mat);gl.uniform3fv(u.S,S);gl.uniform3fv(u.C,C);gl.uniform3fv(u.G,G);gl.uniform1f(u.K,K);gl.uniform1f(u.A,A);gl.bindVertexArray(m.o);gl.drawElements(gl.TRIANGLES,m.c,gl.UNSIGNED_SHORT,0)};
+const lit=(p,c,z,h=0)=>{const u=glow.u;gl.uniform3fv(u.Q,p);gl.uniform3fv(u.C,c);gl.uniform1f(u.Z,z);gl.uniform1f(u.H,h);gl.drawElements(gl.TRIANGLES,quad.c,gl.UNSIGNED_SHORT,0)};
+const COL=[[.22,.78,.57],[.95,.64,.2]],BAD=[1,.24,.34],HOVER=.62,ease=k=>k<.5?2*k*k:1-2*(1-k)**2;
+const above=(n,h=HOVER)=>[P[n][0],P[n][1]+h,P[n][2]];
+const where=(get,T)=>{const i=Math.floor(T),a=get(i),b=get(i+1);if(a[0]==b[0])return above(a[0]);const k=ease(T-i),p=mix(above(a[0]),above(b[0]),k);p[1]+=Math.sin(k*Math.PI)*.22;return p};
+const spots=[...Array(256)].map((_,i)=>{const a=i*2.39996,r=.42*Math.sqrt(i+.6);return[r*Math.cos(a),Math.sin(i*1.7)*.18,r*Math.sin(a)]});
+const tags=[...Array(32)].map((_,i)=>{const s=document.createElement('span');s.textContent=i;$('labels').append(s);return s}),me=document.createElement('span'),gh=document.createElement('span');me.className='hot';gh.textContent='layer off';$('labels').append(me,gh);
+const put=(el,p,show,dx=0,dy=0)=>{if(!show){el.style.display='none';return}const q=proj(p);el.style.display='';el.style.transform=`translate(${q[0]+dx}px,${q[1]+dy}px) translate(-50%,-50%)`};
+let last=performance.now(),uiAt=0,trail=[];
+function frame(now){const dt=Math.min(.05,(now-last)/1000);last=now;const c=CH[ch],B=!!c.births;
+ if(playing){if(B){bt=Math.min(1200,bt+dt*(bt<100?22:130));if(bt>=1200){playing=false;ui()}}else{t+=dt*rate;const e=Math.min(stopAt??1e9,maxT());if(t>=e){t=e;playing=false;ui()}}}
+ if(fork)forkT=Math.min(1,forkT+dt*(calm?9:.8));if(fork&&forkT==1&&!fork.done&&$('tick').textContent!='654')ui();
+ if(now-uiAt>60&&(playing)){uiAt=now;ui()}
+ const pos=fork?(()=>{const k=ease(forkT),p=mix(above(2),above(fork),k);p[1]+=Math.sin(k*Math.PI)*.22;return p})():where(row,t);
+ const tgt=[aim[0],aim[1],aim[2],...(aim.length>3?aim.slice(3,6):B?[0,-1.5,0]:mix([0,0,0],pos,.25))],k=calm?1:1-Math.exp(-dt*2.4);
+ if(!drag&&!calm&&aim.length<9)aim[0]+=dt*.035;for(let i=0;i<6;i++)cam[i]=mix1(cam[i],tgt[i],drag&&i<2?1:k);
+ view();gl.enable(gl.DEPTH_TEST);gl.disable(gl.BLEND);gl.depthMask(false);
+ gl.useProgram(sky.p);gl.uniform2f(sky.u.F,shift,0);gl.bindVertexArray(quad.o);gl.drawElements(gl.TRIANGLES,6,gl.UNSIGNED_SHORT,0);
+ gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE);gl.useProgram(dots.p);gl.uniformMatrix4fv(dots.u.V,false,VP);gl.uniform1f(dots.u.k,Math.min(devicePixelRatio||1,2)*1.3);gl.bindVertexArray(field);gl.drawArrays(gl.POINTS,0,700);
+ gl.disable(gl.BLEND);gl.depthMask(true);gl.clear(gl.DEPTH_BUFFER_BIT);gl.useProgram(solid.p);gl.uniformMatrix4fv(solid.u.V,false,VP);gl.uniform3fv(solid.u.E,eye);gl.uniform3fv(solid.u.L,B?[0,40,0]:pos);
+ const G=[],spin=calm?.35:now/2600;
+ if(B){const v=D.births[arm];spots.forEach((s,i)=>{const a=Math.min(1,Math.max(0,(bt-v[i])/26)),alive=v[i]>bt,p=[s[0],s[1]-a*1.5,s[2]],z=mix1(.34,.15,a);
+   draw(starS,M(p,[z*.72,z,z*.45],cam[0]+Math.sin(spin*.8+i)*.5),mix([.75,.88,1],[.12,.15,.24],a),mix([.28,.38,.5],[0,0,0],a),18);if(a<1)G.push([p,mix([.3,.5,.8],[.5,.05,.08],Math.min(1,a*3)).map(x=>x*(1-a)),.42])});tags.forEach(s=>s.style.display='none');me.style.display=gh.style.display='none'}
+ else{const i=Math.floor(t),r=row(i),bad=poison(i),nx=row(i+1),f=t-i,E=Math.max(0,fork?186:mix1(r[1],nx[1],f)),dead=!layerOff&&t>=DEATH,e=dead?0:.12+.88*Math.min(1,E/200);
+  for(const[a,b]of D.edges){const A=P[a],q=sub(P[b],A),l=Math.hypot(...q),kn=firstSeen[a]<=t&&firstSeen[b]<=t;draw(tube,M(A,[kn?.022:.012,l,kn?.022:.012],0,nrm(q)),kn?[.3,.5,.78]:[.14,.2,.33],kn?[.03,.06,.11]:[0,0,0])}
+  P.forEach((p,n)=>{const kn=firstSeen[n]<=t;draw(sphere,M(p,kn?.105:.07),kn?[.55,.76,1]:[.2,.27,.42],kn?[.05,.09,.15]:[0,0,0]);const k=D.food[n];
+   if(k!=null){const hit=!fork&&i>0&&r[2]==2&&r[0]==n?1-f:0,isBad=k==bad,C=COL[k];for(let j=0;j<3;j++){const a=j*2.094+spin*.5,q=[p[0]+Math.cos(a)*.17,p[1]+.17+j*.07,p[2]+Math.sin(a)*.17],z=(k?.1:.105)*(1-hit*.7);draw(k?octa:sphere,M(q,z,a),C,C.map(x=>x*.22),50)}
+    if(isBad)G.push([[p[0],p[1]+.24,p[2]],BAD.map(x=>x*.75),.62,1]);if(hit)G.push([[p[0],p[1]+.3,p[2]],(isBad?BAD:C).map(x=>x*hit*1.3),1.2])}
+   const lab=k!=null||(fork==14&&n==14)||(ch==3&&n==14);tags[n].className=k!=null&&k==bad?'bad':'';const tx=n==9&&fork==14?'9, record erased':String(n);if(tags[n].textContent!=tx)tags[n].textContent=tx;put(tags[n],p,lab,0,18)});
+  const fall=dead&&!calm?Math.min(1,(now-(deadAt??=now))/1400):dead?1:0;if(!dead)deadAt=null;
+  const sp=[pos[0],pos[1]+(calm||dead?0:Math.sin(now/620)*.04)-fall*.5,pos[2]],z=.68*(.82+.18*e),face=Math.atan2(eye[0]-sp[0],eye[2]-sp[2])+(calm?.35:Math.sin(now/1500)*.55),away=nrm(sub(sp,eye));
+  draw(star,M(sp,[z*.72,z,z*.4],face),mix([.13,.15,.2],[.8,.9,1],e),[.2*e,.3*e,.46*e],24);
+  G.push([sp.map((x,i)=>x+away[i]*.45),[.3*e*e,.5*e*e,.85*e*e],1.4+e*.5]);
+  if(playing){trail.push(pos);if(trail.length>46)trail.shift()}else if(trail.length&&!fork)trail.shift();if(Math.hypot(...sub(pos,trail.at(-1)||pos))>4)trail=[];trail.forEach((q,j)=>G.push([q,[.1,.17,.28].map(x=>x*j/trail.length*e),.2]));
+  const ghost=!layerOff&&t>3029&&ch>=4;if(ghost){const q=where(altRow,t);draw(starS,M(q,[.27,.38,.17],cam[0]+.3),[.35,.6,.55],[.05,.16,.12]);G.push([q,[.08,.3,.22],.6]);put(gh,q,Math.hypot(...sub(q,pos))>.5,0,-34)}else gh.style.display='none';
+  me.textContent=dead?'dead':({1:'moves',2:row(i)[1]<row(i-1)[1]?'eats poison':'eats',3:'inspects',4:'tends the food',5:'thinks'})[(fork?0:r[2])]||'waits';put(me,[sp[0],sp[1]+z*1.15,sp[2]],ch!=3&&(rate<=30||!playing),0,-12)}
+ gl.enable(gl.BLEND);gl.depthMask(false);gl.useProgram(glow.p);gl.uniformMatrix4fv(glow.u.V,false,VP);gl.uniform3fv(glow.u.R,right);gl.uniform3fv(glow.u.U,up);gl.bindVertexArray(quad.o);G.forEach(g=>lit(...g));gl.depthMask(true);
+ head();requestAnimationFrame(frame)}
+let deadAt=null;
+/* ---------- camera by hand ---------- */
+const pts=new Map();let pinch=0;
+cv.onpointerdown=e=>{cv.setPointerCapture(e.pointerId);pts.set(e.pointerId,[e.clientX,e.clientY]);drag=pts.size;pinch=0};
+cv.onpointermove=e=>{const o=pts.get(e.pointerId);if(!o)return;if(pts.size==1){aim[0]-=(e.clientX-o[0])*.007;aim[1]=Math.min(1.45,Math.max(.08,aim[1]+(e.clientY-o[1])*.006))}pts.set(e.pointerId,[e.clientX,e.clientY]);if(pts.size==2){const[a,b]=[...pts.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]);if(pinch)aim[2]=Math.min(24,Math.max(3.5,aim[2]*pinch/d));pinch=d}};
+cv.onpointerup=cv.onpointercancel=e=>{pts.delete(e.pointerId);drag=pts.size;pinch=0};
+cv.addEventListener('wheel',e=>{e.preventDefault();aim[2]=Math.min(24,Math.max(3.5,aim[2]*Math.exp(e.deltaY*.001)))},{passive:false});
+addEventListener('keydown',e=>{if(e.target.matches('input,button,a'))return;if(e.key==' '){e.preventDefault();$('play').click()}if(e.key=='ArrowRight')go(ch+1);if(e.key=='ArrowLeft')go(ch-1)});
+addEventListener('resize',chart);
+window.__shot=(c,T,A)=>{go(c);if(A)aim=A.concat(P[3]);if(T!=null){playing=false;if(CH[c].births)bt=T;else t=T;ui()}};
+go((parseInt(location.hash.slice(1))||1)-1,true);requestAnimationFrame(frame)}
+</script>
+</html>

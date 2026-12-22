@@ -7,7 +7,7 @@ weaken our own earlier statements.
 | Study | Question | Answer |
 |---|---|---|
 | Memory map · [protocol](MEMORY_MAP_PROTOCOL.md) · [result](MEMORY_MAP_RESULT.md) | How often is one record necessary for the action? | In 11.4% of 18,277 cases, on about half of all ticks. In 90% of cases a simple table rule predicts the outcome |
-| Inquiry layer · [protocol](INQUIRY_FIX_PROTOCOL.md) · [result](INQUIRY_FIX_RESULT.md) | What happens after tick 3,092? | The agent starves at tick 3,208. A repaired layer is safe, but useless for feeding |
+| Inquiry layer · [protocol](INQUIRY_FIX_PROTOCOL.md) · [result](INQUIRY_FIX_RESULT.md) | What happens after tick 3,092? | The agent runs down its energy and dies at tick 3,208. A repaired layer is safe, but useless for feeding |
 | Hungry world · [protocol](HUNGRY_WORLD_PROTOCOL.md) · [confirmation protocol](HUNGRY_WORLD_CONFIRM_PROTOCOL.md) · [result](HUNGRY_WORLD_RESULT.md) | How do other births fare, and does memory help? | 39 of 256 are alive at tick 1,200. Without a map or memory of poison, none |
 | Survival plan · [protocol](SURVIVE_PROTOCOL.md) · [result](SURVIVE_RESULT.md) | Can a better choice save more agents? | Yes: 187 of 1,024 against 136 |
 | Poison · [result](POISON_RESULT.md) | Can the agent avoid poison by checking more? | Not at these prices. 21 variants, none adopted |
