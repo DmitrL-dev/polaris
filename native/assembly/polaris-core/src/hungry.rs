@@ -9,12 +9,13 @@ const FLOORS: [u32; 5] = [8, 24, 32, 40, 48];
 const PARTS: [Part; 8] = [Part::Full, Part::NoDates, Part::NoMap, Part::NoPoisonMemory, Part::NoMemory,
                           Part::NoHeritage, Part::KnownPoison, Part::InquiryV2];
 #[derive(Clone, Copy)]
-enum Run { Part(Part), Flags(usize), SelfEvaluation }
+enum Run { Part(Part), Flags(usize), SelfEvaluation, Base(Part) }
 
 fn live(w: &graph::Hungry, series: &str, index: usize, run: Run) -> String {
-    let part = if let Run::Part(p) = run { p } else { Part::Full };
+    let part = if let Run::Part(p) | Run::Base(p) = run { p } else { Part::Full };
     let mut g = w.birth(part);
     if let Run::Flags(i) = run { g.set_lineage_flags([i & 1 != 0, i & 2 != 0, i & 4 != 0]); }
+    if let Run::Base(_) = run { g.set_lineage_flags([false, true, false]); }
     let mut ep = port::Endpoint::new([0; 32]);
     let draws = graph::nl1_draws(&format!("HUNGRY1|{series}|swaps|{index}"), LAST);
     let (mut fees, mut notes, mut switched, mut imagined) = (0, [0u32; 3], 0, 0);
@@ -78,10 +79,11 @@ fn hungry_smoke() {
     println!("smoke: {} runs completed", rows.len());
 }
 
+const HEAD: &str = "series\tworld\tfloor\tarm\talive\tlife\tharvests\ttoxic\tmoves\tinspects\tcultivations\tatp\trepairs\tused\treplaced\tunknown_answered\tswitched\timagined";
+
 #[test]
 #[ignore = "needs MEMORY_MAP_OUT"]
 fn hungry_world() {
-    const HEAD: &str = "series\tworld\tfloor\tarm\talive\tlife\tharvests\ttoxic\tmoves\tinspects\tcultivations\tatp\trepairs\tused\treplaced\tunknown_answered\tswitched\timagined";
     let out = PathBuf::from(std::env::var_os("MEMORY_MAP_OUT").expect("output directory"));
     let mut all = sweep("pick", FLOORS.iter().flat_map(|&f| (0..128).map(move |i| (i, f, vec![("Full".into(), Run::Part(Part::Full))]))).collect());
     let alive = |f: u32| all.iter().map(|r| r.split('\t').collect::<Vec<_>>())
@@ -99,4 +101,50 @@ fn hungry_world() {
     all.extend(sweep("test", jobs));
     let mut file = File::create(out.join("hungry.tsv")).unwrap();
     writeln!(file, "{HEAD}\n{}", all.join("\n")).unwrap();
+}
+
+/// Exploratory, written after the main result. Checks the bench against the historical birth and
+/// asks whether these worlds can be survived at all.
+#[test]
+#[ignore = "needs MEMORY_MAP_OUT"]
+fn hungry_check() {
+    let out = PathBuf::from(std::env::var_os("MEMORY_MAP_OUT").expect("output directory"));
+    let next = std::sync::atomic::AtomicUsize::new(0);
+    let next = &next;
+    let mut rows: Vec<String> = std::thread::scope(|scope| {
+        (0..5).map(|_| std::thread::Builder::new().stack_size(32 << 20).spawn_scoped(scope, move || {
+            let mut rows = Vec::new();
+            loop {
+                let n = next.fetch_add(1, std::sync::atomic::Ordering::Relaxed);
+                if n < 257 {
+                    // The historical life in core: its own swaps, self-evaluation, 400 ticks.
+                    let k = if n == 256 { TERRITORY_INDEX } else { n };
+                    let heritage = graph::stand_heritage(TERRITORY, k, 2);
+                    let (s, log, _) = lineage_life_core(k, heritage.as_ref(), false);
+                    rows.push(format!("historical\t{k}\t8\t{}\t{}\t{}", s["surv"], s["alive_at_400"], log["switches"].as_array().unwrap().len()));
+                } else if n < 257 + 5 * 64 {
+                    let (i, f) = ((n - 257) % 64, FLOORS[(n - 257) / 64]);
+                    let w = graph::Hungry::new("HUNGRY1|test|world", i, f);
+                    let life = w.solvable(&graph::nl1_draws(&format!("HUNGRY1|test|swaps|{i}"), LAST), LAST);
+                    rows.push(format!("planner\t{i}\t{f}\t{life}\t{}\t0", life >= 400));
+                } else { break rows; }
+            }
+        }).unwrap()).collect::<Vec<_>>().into_iter().flat_map(|h| h.join().unwrap()).collect()
+    });
+    rows.sort();
+    let mut f = File::create(out.join("hungry_check.tsv")).unwrap();
+    writeln!(f, "source\tworld\tfloor\tlife\talive_400\tswitches\n{}", rows.join("\n")).unwrap();
+}
+
+/// Protocol: research/HUNGRY_WORLD_CONFIRM_PROTOCOL.md.
+#[test]
+#[ignore = "needs MEMORY_MAP_OUT"]
+fn hungry_confirm() {
+    let out = PathBuf::from(std::env::var_os("MEMORY_MAP_OUT").expect("output directory"));
+    let mut runs: Vec<(String, Run)> = PARTS.iter().map(|p| (format!("{p:?}"), Run::Base(*p))).collect();
+    runs.push(("Old".into(), Run::Flags(1)));
+    runs.push(("SelfEvaluation".into(), Run::SelfEvaluation));
+    let rows = sweep("confirm", (0..256).map(|i| (i, 8, runs.clone())).collect());
+    let mut f = File::create(out.join("hungry_confirm.tsv")).unwrap();
+    writeln!(f, "{HEAD}\n{}", rows.join("\n")).unwrap();
 }

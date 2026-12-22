@@ -50,3 +50,64 @@ impl GraphLife {
         }
     }
 }
+
+/// Exploratory. Can a planner that knows the whole world and all future swaps stay alive?
+/// Beam search under the same prices and executor service; a failure is not a proof.
+#[derive(Clone)]
+struct Plan { atp: f64, node: usize, uses: u32, ready: [usize; KSRC], cult: [bool; KSRC] }
+impl Hungry {
+    pub(super) fn solvable(&self, draws: &[f64], last: usize) -> usize {
+        const PER_NODE: usize = 24;
+        let w = &self.world;
+        let (mut tox, mut r) = (w.tox, w.r);
+        let mut beam = vec![Plan { atp: START, node: 0, uses: 0, ready: [0; KSRC], cult: [false; KSRC] }];
+        for t in 1..=last {
+            if draws[t - 1] < 1.0 / 200.0 { tox.swap(0, 1); }
+            if t == w.t_switch { r = w.r2; }
+            let mut next: Vec<Vec<Plan>> = vec![Vec::new(); N];
+            for p in &beam {
+                let mut p = p.clone();
+                p.atp -= BASE;
+                if p.atp <= 0.0 { continue; }
+                if p.uses == super::port::SERVICE {
+                    p.atp -= 2.0;
+                    p.uses = 0;
+                    if p.atp > 0.0 { next[p.node].push(p); }
+                    continue;
+                }
+                next[p.node].push(p.clone());
+                p.uses += 1;
+                for &to in &w.adj[p.node] {
+                    let mut q = p.clone();
+                    q.atp -= MOVE;
+                    q.node = to;
+                    if q.atp > 0.0 { next[to].push(q); }
+                }
+                if let Some(s) = w.at[p.node] {
+                    let k = w.src[s].kind;
+                    if t >= p.ready[s] && !tox[k] {
+                        let mut q = p.clone();
+                        q.atp = (q.atp + YIELD).min(CAP);
+                        q.ready[s] = t + if q.cult[s] { (r[k] as usize + 1) / 2 } else { r[k] as usize };
+                        next[q.node].push(q);
+                    }
+                    if !p.cult[s] && p.atp > CULT {
+                        let mut q = p;
+                        q.atp -= CULT;
+                        q.cult[s] = true;
+                        next[q.node].push(q);
+                    }
+                }
+            }
+            for list in &mut next {
+                let score = |p: &Plan| p.atp + 5.0 * p.cult.iter().filter(|c| **c).count() as f64;
+                list.sort_by(|a, b| score(b).total_cmp(&score(a)));
+                list.dedup_by(|a, b| a.atp == b.atp && a.uses == b.uses && a.ready == b.ready && a.cult == b.cult);
+                list.truncate(PER_NODE);
+            }
+            beam = next.into_iter().flatten().collect();
+            if beam.is_empty() { return t - 1; }
+        }
+        last
+    }
+}
