@@ -448,6 +448,9 @@ struct Agent {
     /// serialized then).
     #[serde(default = "nl1_one2", skip_serializing_if = "nl1_is_one2")]
     safe_frac: [f64; 2],
+    /// SURVIVE (survive_policy.inc.rs): a set of switches. 0 is the historical choice; not serialized then.
+    #[serde(default, skip_serializing_if = "survive_off")]
+    survive: u8,
 }
 
 /// What a child gets from its parent (RGRAPH6): the territory as the parent knew it and its beliefs.
@@ -519,6 +522,7 @@ impl Agent {
             two_leg: false,
             belief_cult: false,
             safe_frac: [1.0; 2],
+            survive: 0,
         }
     }
 
@@ -772,6 +776,16 @@ impl Agent {
                     return Action::Inspect;
                 }
             }
+            // SURVIVE: with a plan, the plan decides about cultivation.
+            let plan = if self.survive & SURVIVE_AHEAD != 0 { executor.and_then(|v| self.course(o, v)) } else { None };
+            if plan.is_some_and(|c| c.first == o.node && c.invest) {
+                self.target = Some(o.node);
+                return Action::Cultivate;
+            }
+            if self.survive & SURVIVE_FIRST != 0 && ready && self.wants_cultivation(o, kind, end) {
+                self.target = Some(o.node);
+                return Action::Cultivate;
+            }
             if ready && self.yield_est(kind) > 0.0 && executor.map_or(true,|v|quote_observed_until(o,v,0,o.t as f64,end).is_some_and(|q|q.funded)) {
                 if executor.is_some(){self.target=Some(o.node);}
                 return Action::Harvest;
@@ -781,7 +795,7 @@ impl Agent {
             // NBCULT1: with belief_cult the kind condition is the belief's expected safe share of the rest of life, not
             // the current label; off, the core.
             let kind_ok = if self.belief_cult { self.safe_frac[kind] > 0.0 } else { self.toxic[kind] == Some(false) };
-            if self.cultivate && kind_ok && o.atp - CULT >= (self.r_hat(kind) / 2.0).ceil() + 5.0 && (!self.need_driven || self.known_income() < NEED) && (!self.after_explore || self.explored()) && (!self.expected_need || self.expected_income() / self.n_agents < NEED) {
+            if self.survive & SURVIVE_AHEAD == 0 && self.cultivate && kind_ok && o.atp - CULT >= (self.r_hat(kind) / 2.0).ceil() + 5.0 && (!self.need_driven || self.known_income() < NEED) && (!self.after_explore || self.explored()) && (!self.expected_need || self.expected_income() / self.n_agents < NEED) {
                 if let Some(k) = self.srcs[o.node].as_ref() {
                     if !k.cultivated {
                         let r = self.r_hat(kind);
@@ -840,6 +854,13 @@ impl Agent {
             }
         }
         let value = self.discovery_until(t,end);
+        let mut starving = best.is_none_or(|b| b.0 < 0.0);
+        if let (true, Some(view)) = (self.survive & SURVIVE_AHEAD != 0, executor) {
+            let c = self.course(o, view);
+            best = c.map(|c| (c.rate, c.first));
+            starving = c.is_none_or(|c| !c.lasts || c.rate < 0.0);
+        }
+        let bold = self.survive & SURVIVE_BOLD != 0 && executor.is_some() && starving;
         // v3 caution: with a good source known, a short reserve means harvest only — no exploration, no bridge.
         let d_good = cands.iter().filter(|c| c.2 > 0.0 && d[c.0] != usize::MAX).map(|c| d[c.0]).min();
         let caution = if let Some(view)=executor {
@@ -862,7 +883,7 @@ impl Agent {
                     }
                 }
             }
-            None if !caution => {
+            None if !caution || bold => {
                 let unvisited = self.visited.iter().filter(|x| !**x).count();
                 let known_src = cands.len();
                 if unvisited > 0 && known_src < KSRC {
@@ -874,7 +895,7 @@ impl Agent {
                         let mut score=if let Some(view)=executor {priced_score(o,view,dm,0.0,value*p,0.0,end)} else {Some(value*p/(dm as f64+1.0))};
                         // NTWO1: the return leg. With a known positive source, the exploration is admissible only if
                         // the own quote of "to the frontier, then to that source, wait, harvest" is funded.
-                        if let (true, Some(view), Some(_)) = (self.two_leg, executor, score) {
+                        if let (true, Some(view), Some(_)) = (self.two_leg && !bold, executor, score) {
                             let lifelines: Vec<(usize, f64)> = cands.iter().filter(|c| c.2 > 0.0 && d[c.0] != usize::MAX && self.blocked != Some(c.0)).map(|c| (c.0, c.1)).collect();
                             if !lifelines.is_empty() && !lifelines.iter().any(|&(s, ready)| {
                                 let back = self.bfs(s, &self.adj).0[pick];

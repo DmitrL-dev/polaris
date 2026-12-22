@@ -9,13 +9,14 @@ const FLOORS: [u32; 5] = [8, 24, 32, 40, 48];
 const PARTS: [Part; 8] = [Part::Full, Part::NoDates, Part::NoMap, Part::NoPoisonMemory, Part::NoMemory,
                           Part::NoHeritage, Part::KnownPoison, Part::InquiryV2];
 #[derive(Clone, Copy)]
-enum Run { Part(Part), Flags(usize), SelfEvaluation, Base(Part) }
+enum Run { Part(Part), Flags(usize), SelfEvaluation, Base(Part), Survive(u8, Part) }
 
 fn live(w: &graph::Hungry, series: &str, index: usize, run: Run) -> String {
-    let part = if let Run::Part(p) | Run::Base(p) = run { p } else { Part::Full };
+    let part = if let Run::Part(p) | Run::Base(p) | Run::Survive(_, p) = run { p } else { Part::Full };
     let mut g = w.birth(part);
     if let Run::Flags(i) = run { g.set_lineage_flags([i & 1 != 0, i & 2 != 0, i & 4 != 0]); }
-    if let Run::Base(_) = run { g.set_lineage_flags([false, true, false]); }
+    if let Run::Survive(set, _) = run { g.hungry_survive(set); }
+    if let Run::Base(_) | Run::Survive(..) = run { g.set_lineage_flags([false, true, false]); }
     let mut ep = port::Endpoint::new([0; 32]);
     let draws = graph::nl1_draws(&format!("HUNGRY1|{series}|swaps|{index}"), LAST);
     let (mut fees, mut notes, mut switched, mut imagined) = (0, [0u32; 3], 0, 0);
@@ -146,5 +147,74 @@ fn hungry_confirm() {
     runs.push(("SelfEvaluation".into(), Run::SelfEvaluation));
     let rows = sweep("confirm", (0..256).map(|i| (i, 8, runs.clone())).collect());
     let mut f = File::create(out.join("hungry_confirm.tsv")).unwrap();
+    writeln!(f, "{HEAD}\n{}", rows.join("\n")).unwrap();
+}
+
+/// Exploratory autopsy on development worlds. One line per tick, with the hidden world.
+#[test]
+#[ignore = "needs MEMORY_MAP_OUT"]
+fn hungry_autopsy() {
+    let out = PathBuf::from(std::env::var_os("MEMORY_MAP_OUT").expect("output directory"));
+    let next = std::sync::atomic::AtomicUsize::new(0);
+    let next = &next;
+    let mut rows: Vec<(usize, String)> = std::thread::scope(|scope| {
+        (0..5).map(|_| std::thread::Builder::new().stack_size(32 << 20).spawn_scoped(scope, move || {
+            let mut rows = Vec::new();
+            loop {
+                let i = next.fetch_add(1, std::sync::atomic::Ordering::Relaxed);
+                if i >= 64 { break rows; }
+                let w = graph::Hungry::new("HUNGRY1|dev|world", i, 8);
+                let draws = graph::nl1_draws(&format!("HUNGRY1|dev|swaps|{i}"), LAST);
+                let best = w.solvable(&draws, LAST);
+                let mut g = w.birth(Part::Full);
+                g.set_lineage_flags([false, true, false]);
+                g.hungry_survive(std::env::var("SURVIVE").map_or(0, |v| v.parse().unwrap()));
+                let mut ep = port::Endpoint::new([0; 32]);
+                while !g.dead() && g.t() < LAST {
+                    let t = g.t() + 1;
+                    if draws[t - 1] < 1.0 / 200.0 { g.swap_imagined_poison(); }
+                    let clock = (t > 400).then_some(temporal::ClockPolicy::Rolling399After400 {});
+                    let auth = intent_executor::Authority { identity: [0; 32], epoch: 0, operation: t as u64 };
+                    let (x, _, e) = intent_executor::cycle_with_clock(&mut g, &mut ep, auth, None, &mut |_, _, _| Ok(()), true, clock).unwrap();
+                    rows.push((i, format!("{i}\t{best}\t{t}\t{}\t{}\t{}\t{}\t{}\t{}", x.action, e.repair.is_some(), x.node, x.atp, x.toxic_harvests, g.autopsy())));
+                }
+            }
+        }).unwrap()).collect::<Vec<_>>().into_iter().flat_map(|h| h.join().unwrap()).collect()
+    });
+    rows.sort_by_key(|r| r.0);
+    let mut f = File::create(out.join("autopsy.tsv")).unwrap();
+    writeln!(f, "world\tplanner\tt\taction\trepair\tnode\tatp\ttoxic\ttarget\tptox\tsources").unwrap();
+    for r in rows { writeln!(f, "{}", r.1).unwrap(); }
+}
+
+/// Development only: combinations of the switches on worlds that are never used for a claim.
+#[test]
+#[ignore = "needs MEMORY_MAP_OUT"]
+fn hungry_develop() {
+    let out = PathBuf::from(std::env::var_os("MEMORY_MAP_OUT").expect("output directory"));
+    let runs: Vec<(String, Run)> = (0..8).map(|s| (format!("S{s}"), Run::Survive(s, Part::Full))).collect();
+    let rows = sweep("dev", (0..256).map(|i| (i, 8, runs.clone())).collect());
+    let mut f = File::create(out.join("develop.tsv")).unwrap();
+    writeln!(f, "{HEAD}\n{}", rows.join("\n")).unwrap();
+}
+
+const V4: u8 = 6;
+
+/// Protocol: research/SURVIVE_PROTOCOL.md.
+#[test]
+#[ignore = "needs MEMORY_MAP_OUT"]
+fn hungry_improve() {
+    let out = PathBuf::from(std::env::var_os("MEMORY_MAP_OUT").expect("output directory"));
+    let jobs = (0..1024).map(|i| {
+        let mut runs: Vec<(String, Run)> = vec![("Base".into(), Run::Survive(0, Part::Full)), ("V4".into(), Run::Survive(V4, Part::Full)),
+            ("CultivateFirst".into(), Run::Survive(1, Part::Full)), ("PlanOnly".into(), Run::Survive(2, Part::Full))];
+        if i < 256 {
+            runs.extend([Part::NoDates, Part::NoMap, Part::NoPoisonMemory, Part::NoHeritage, Part::KnownPoison]
+                .map(|p| (format!("V4{p:?}"), Run::Survive(V4, p))));
+        }
+        (i, 8, runs)
+    }).collect();
+    let rows = sweep("improve", jobs);
+    let mut f = File::create(out.join("improve.tsv")).unwrap();
     writeln!(f, "{HEAD}\n{}", rows.join("\n")).unwrap();
 }

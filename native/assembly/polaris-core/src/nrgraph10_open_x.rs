@@ -21,7 +21,7 @@ fn clone_agent(a: &Agent) -> Agent {
         rng: clone_u(&a.rng), know_map: a.know_map, know_laws: a.know_laws, plank_at: a.plank_at, inherit: a.inherit.clone(),
         calibrated: a.calibrated, blocked: a.blocked, target: a.target, cultivate: a.cultivate, need_driven: a.need_driven,
         after_explore: a.after_explore, expected_need: a.expected_need, n_agents: a.n_agents, eta: a.eta,
-        ptox: a.ptox, filter_owned: a.filter_owned, no_tox_inspect: a.no_tox_inspect, two_leg: a.two_leg, belief_cult: a.belief_cult, safe_frac: a.safe_frac }
+        ptox: a.ptox, filter_owned: a.filter_owned, no_tox_inspect: a.no_tox_inspect, two_leg: a.two_leg, belief_cult: a.belief_cult, safe_frac: a.safe_frac, survive: a.survive }
 }
 
 /// The effect of action `a` in cycle `sim.t` (the base cost already paid): the action half of `GraphSim::cycle`.

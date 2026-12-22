@@ -29,6 +29,7 @@ pub(super) fn seeded_draws(seed: u64) -> impl FnMut() -> f64 {
 }
 
 include!("nrgraph10_core_x.rs");
+include!("survive_policy.inc.rs");
 include!("nrgraph10_open_x.rs");
 include!("nrgraph10_a1base.rs");
 include!("public_observation.inc.rs");

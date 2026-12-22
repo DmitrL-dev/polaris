@@ -111,3 +111,18 @@ impl Hungry {
         last
     }
 }
+impl GraphLife {
+    pub(super) fn hungry_survive(&mut self, set: u8) {
+        let GenMind::Child(c) = &mut self.life else { panic!("child only") };
+        c.agent.survive = set;
+    }
+    /// target, belief about poison, and for each source: node, kind, poisonous, ticks to ripe, cultivated, known, distance on the known map.
+    pub(super) fn autopsy(&self) -> String {
+        let GenMind::Child(c) = &self.life else { panic!("child only") };
+        let (d, _) = c.agent.bfs(c.sim.node, &c.agent.adj);
+        let (dw, _) = c.agent.bfs(c.sim.node, &c.sim.w.adj);
+        let s: Vec<String> = c.sim.w.src.iter().map(|s| format!("{}:{}:{}:{}:{}:{}:{}:{}", s.node, s.kind, u8::from(c.sim.w.tox[s.kind]),
+            s.ready_at.saturating_sub(c.sim.t), u8::from(s.cultivated), u8::from(c.agent.srcs[s.node].is_some()), d[s.node].min(99), dw[s.node])).collect();
+        format!("{:?}\t{:.3},{:.3}\t{}", c.agent.target, c.agent.ptox[0], c.agent.ptox[1], s.join(" "))
+    }
+}

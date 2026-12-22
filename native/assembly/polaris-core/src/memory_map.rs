@@ -225,3 +225,43 @@ fn inquiry_fix() {
     save(&out, "fix_runs.tsv", "job\tset\tseed\tarm\tdied\tharvests\ttoxic\tatp\tlowest_atp\topened\tanswered\tused\tunknown_answered\treplaced\tfailure_acts", rows.concat());
     save(&out, "fix_trace.tsv", "tick\tarm\taction\tnode\tatp\tharvests", trace.concat());
 }
+
+/// Protocol: research/SURVIVE_PROTOCOL.md. Version 4 in the life of the published agent.
+#[test]
+#[ignore = "run with the birth fixture and MEMORY_MAP_OUT"]
+fn survive_published() {
+    const LAST: usize = 3492;
+    let out = PathBuf::from(std::env::var_os("MEMORY_MAP_OUT").expect("output directory"));
+    let p = published(LAST - TICKS);
+    // Set, seed, first tick. Seed 0 keeps the published draws.
+    let mut jobs = vec![("published", 0u64, 437usize)];
+    for seed in 1..=64 { jobs.push(("new", seed, 2837)); }
+    let (p, jobs) = (&p, &jobs);
+    let rows: Vec<String> = std::thread::scope(|scope| {
+        (0..5).map(|w| std::thread::Builder::new().stack_size(32 << 20).spawn_scoped(scope, move || {
+            let mut rows = Vec::new();
+            for (n, &(set, seed, first)) in jobs.iter().enumerate().filter(|(n, _)| n % 5 == w) {
+                let mut stream = graph::seeded_draws(seed);
+                let draws: Vec<f64> = (first..=LAST).map(|t| if seed == 0 { p.draws[t].unwrap() } else { stream() }).collect();
+                for (arm, set_v4) in [("base", 0), ("v4", 6)] {
+                    let mut s = unpack(&p.before[first]);
+                    s.g.map_stop_inquiry();
+                    s.g.hungry_survive(set_v4);
+                    let start = s.g.now();
+                    let (mut low, mut sum) = (s.g.atp(), 0.0);
+                    for t in first..=LAST {
+                        if s.g.dead() { break; }
+                        let (x, _) = step(&mut s, p.identity, t, Some(draws[t - first]));
+                        low = low.min(x.atp);
+                        sum += x.atp;
+                    }
+                    let e = s.g.now();
+                    rows.push(format!("{n}\t{set}\t{seed}\t{arm}\t{}\t{}\t{}\t{}\t{}\t{low}\t{:.2}", u8::from(!s.g.dead()), s.g.surv(),
+                        e.harvests - start.harvests, e.toxic_harvests - start.toxic_harvests, e.moves - start.moves, sum / (LAST - first + 1) as f64));
+                }
+            }
+            rows
+        }).unwrap()).collect::<Vec<_>>().into_iter().flat_map(|h| h.join().unwrap()).collect()
+    });
+    save(&out, "survive_published.tsv", "job\tset\tseed\tarm\talive\tlife\tharvests\ttoxic\tmoves\tlowest_atp\tmean_atp", rows);
+}
