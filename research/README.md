@@ -20,8 +20,8 @@ private, so that study cannot be repeated outside the project.
 
 ## Where the code is
 
-The program on `main` is unchanged, and so are its digests. The code of the
-studies is on the branch [`studies`](https://github.com/DmitrL-dev/polaris/tree/studies).
+The decision code on `main` is unchanged, and so are the digests that the launchers
+expect. The code of the studies is on the branch [`studies`](https://github.com/DmitrL-dev/polaris/tree/studies).
 Its history shows each protocol before its result. The changed behaviour sits
 behind switches that are off by default and reachable only from test code.
 

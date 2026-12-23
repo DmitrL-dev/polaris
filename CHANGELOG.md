@@ -9,7 +9,8 @@ This changelog records the public research snapshots.
 - An interactive [3D page](https://dmitrl-dev.github.io/polaris/) drawn from the published data. Its source is in `assets/src/page`.
 - Corrected the inquiry study: the last step before the death was a poisoned meal, not plain starvation.
 - A [study of the body](research/BODY_RESULT.md): it slept through the recording, what its parts reach when awake, and the first organ that takes part in a choice in a test. The 3D page now shows the anatomy.
-- No change to the program, its inputs or the published digests. The code of the studies is on the branch `studies`.
+- Security: the optional telepathy server no longer prints its session key. It used to appear in the start banner and in every login attempt. The key lasts until the server restarts, so restart it if its logs were shared. The launchers do not build this server. `NATIVE.sha256` changed for this one file, so its own digest no longer equals the one recorded in `REVIEW.md`.
+- No change to the decision code, its inputs or the expected digests of the two launchers. The code of the studies is on the branch `studies`.
 
 ## v0.1.0
 

@@ -79,7 +79,7 @@ One recorded life cannot say how other lives would go. Five later studies asked,
 - **Planning for survival helps.** A new version of the choice kept 187 of 1,024 agents alive, against 136 before. [Details](research/SURVIVE_RESULT.md)
 - **Checking for poison more often does not.** We tried 21 variants and adopted none. [Details](research/POISON_RESULT.md)
 
-These runs use the graph alone, without the body. The policy is written by hand and expects its memory, so another design might depend on it less. The program on this branch is unchanged. The code of the studies is [kept separately](research/README.md#where-the-code-is).
+These runs use the graph alone, without the body. The policy is written by hand and expects its memory, so another design might depend on it less. The decision code on this branch is unchanged. The code of the studies is [kept separately](research/README.md#where-the-code-is).
 
 ## How Polaris works
 
