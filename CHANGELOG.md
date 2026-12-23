@@ -8,6 +8,7 @@ This changelog records the public research snapshots.
 - Corrected the front pages and guides: the recorded agent dies at tick 3,208 when the run is continued, its long life is rare among new births, and the destination 14 depends on how the record was removed.
 - An interactive [3D page](https://dmitrl-dev.github.io/polaris/) drawn from the published data. Its source is in `assets/src/page`.
 - Corrected the inquiry study: the last step before the death was a poisoned meal, not plain starvation.
+- A [study of the body](research/BODY_RESULT.md): it slept through the recording, what its parts reach when awake, and the first organ that takes part in a choice in a test. The 3D page now shows the anatomy.
 - No change to the program, its inputs or the published digests. The code of the studies is on the branch `studies`.
 
 ## v0.1.0

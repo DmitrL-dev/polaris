@@ -1,6 +1,6 @@
 # Studies beyond the recording
 
-The front page describes one recorded life. These five studies, made on 21–22
+The front page describes one recorded life. These studies, made in
 December 2026, ask what it can and cannot tell us. They include results that
 weaken our own earlier statements.
 
@@ -11,9 +11,12 @@ weaken our own earlier statements.
 | Hungry world · [protocol](HUNGRY_WORLD_PROTOCOL.md) · [confirmation protocol](HUNGRY_WORLD_CONFIRM_PROTOCOL.md) · [result](HUNGRY_WORLD_RESULT.md) | How do other births fare, and does memory help? | 39 of 256 are alive at tick 1,200. Without a map or memory of poison, none |
 | Survival plan · [protocol](SURVIVE_PROTOCOL.md) · [result](SURVIVE_RESULT.md) | Can a better choice save more agents? | Yes: 187 of 1,024 against 136 |
 | Poison · [result](POISON_RESULT.md) | Can the agent avoid poison by checking more? | Not at these prices. 21 variants, none adopted |
+| Body · [result](BODY_RESULT.md) | Which parts of the body do anything, and can one of them help a choice? | It slept through the recording. Awake it has 103 links instead of 28. The first organ raises mean life from 41 to 171 ticks in a test, less than a plain note |
 
 The first four had a protocol committed before the scored runs. The poison study
-is exploratory and had none.
+is exploratory and had none. In the body study the protocols are not published and
+the map of links is a measurement without a pass criterion. The body itself is
+private, so that study cannot be repeated outside the project.
 
 ## Where the code is
 

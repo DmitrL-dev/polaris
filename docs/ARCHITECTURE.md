@@ -72,7 +72,7 @@ This is our reading of the mechanism. The experiment tested whether the record w
 
 ## The body
 
-The body is a separate, larger state that advances once per tick. In these experiments it receives a zero input vector and a constant evaluation score. After the graph acts, the body's energy is set to match the graph's.
+The body is a separate, larger state that advances once per tick. In these experiments it receives a zero input vector and a constant evaluation score. After the graph acts, the body's energy is set to match the graph's. With this input and this energy scale the body falls asleep on the first tick and does not wake. A later [study](../research/BODY_RESULT.md) wakes it and maps its links.
 
 The body times its own phases in [substrate_sensor.rs](../native/assembly/polaris-core/src/substrate_sensor.rs). [hypothalamus.rs](../native/assembly/polaris-core/src/hypothalamus.rs) turns the slowdown relative to the best cycle so far into the `Substrate` drive. This is how host speed enters the state.
 

@@ -52,6 +52,7 @@
 !/assets/
 !/assets/*.svg
 !/assets/social-preview.png
+!/assets/*.jpg
 !/assets/data/
 !/assets/data/trajectory.tsv
 !/assets/src/
@@ -61,6 +62,7 @@
 !/assets/src/page/data.py
 !/assets/src/page/page.html
 !/assets/src/page/build.sh
+!/assets/src/page/organs.tsv
 !/docs/
 !/docs/ARCHITECTURE.md
 !/docs/REPRODUCIBILITY.md

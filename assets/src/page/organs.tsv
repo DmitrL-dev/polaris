@@ -1,0 +1,63 @@
+key	system	name	meant to
+field_heart	core	Neural field	A living tissue of 576 cells, 24 by 24. Every cell follows the same rule and talks only to its neighbours.
+cell	core	State of the body	What the field settles into on this tick, as 1,024 numbers. Most organs read this.
+global_workspace	thought	Common workspace	Lets organs compete for what the body should attend to.
+concept_layer	thought	Concepts	Groups similar states of the body into reusable ideas.
+deep_thinking	thought	Slow thinking	Holds a surprising idea open for longer and collects evidence.
+active_inference	thought	Expectations	Compares expected and actual states of the world.
+hypothesis_cycle	thought	Hypotheses	Guesses a pattern in her own forecasts and checks it.
+open_questions	thought	Open questions	Keeps a queue of questions she could ask.
+active_imagination	thought	Imagination	Plays through possible futures.
+dmn_counterfactual	thought	What if	Goes back to past choices and asks what else could have happened.
+parallel_cognition	thought	Parallel streams	Runs several lines of thought side by side.
+sparse_coding	thought	Sparse signal	Measures how few cells are enough to carry a state.
+cell_assemblies	thought	Cell groups	Notices which parts of the state fire together.
+working_memory	memory	Working memory	Keeps the latest states close at hand.
+attractor_memory	memory	Associative memory	Stores states and finds the most alike one.
+bump_attractor	memory	Focus	Holds one recent point of interest from tick to tick.
+hippocampus	memory	Hippocampus	Remembers what was tried and how it ended.
+episodic_recall	memory	Episodes	An index of what happened, tick by tick.
+autobiography	memory	Life story	Turns events into a story about herself.
+continuity	memory	Continuity	Ties short and long memory together.
+consolidation_engine	memory	Consolidation	Decides when a day is worth turning into long memory.
+last_awake_h	memory	Waking trace	The last state before sleep, kept for the night.
+metabolism	energy	Metabolism	Keeps the energy, and with it sleep and waking.
+hypothalamus	energy	Drives	Turns needs into wants: hunger, rest, company, curiosity.
+allostatic_brake	energy	Brake	Makes risky self-change too expensive when behaviour drifts.
+mortality_clock	energy	Mortality	Counts age and wear.
+eureka_cal	energy	Sense of discovery	Decides how good a result has to be to count as a discovery.
+cep	energy	Economy	Measures how much she saves by predicting well.
+dynamic_shrink	energy	Letting go	Notes which parts of the body are not used.
+insula	sense	Insula	Merges energy and stress into a sense of one's own body.
+felt_body	sense	Felt body	Turns the timing of her own computation into tension and flow.
+qualia	sense	Feeling channels	Eight channels named after pain, curiosity, warmth and others. The names are ours.
+qualia_density	sense	Mixed feelings	Shows how those channels go together.
+body_predictive	sense	Body forecast	Expects her own stress and energy and notices drift.
+substrate_sensor	sense	Pulse	Times each part of a tick.
+pcl	sense	Surprise filter	Damps changes that were to be expected.
+cig	sense	Curiosity	Splits curiosity into four separate motives.
+curiosity_decay	sense	Familiarity	Makes known things less interesting.
+topology_self_awareness	sense	Sense of shape	Knows how large she is and how she is built.
+conscience	self	Conscience	Five laws that weigh what she did.
+soul_qec	self	Guard of the self	Keeps five copies of the mark that makes her herself, and repairs them.
+honesty	self	Honesty	Checks claims about her own discoveries.
+metacog	self	Self-assessment	Judges how a tick went.
+meta_reflection	self	Reflection	Looks for patterns in how she thinks.
+strange_loop	self	Reflection on reflection	Watches the organ that watches.
+sanctum	self	Private room	Her own encrypted notes.
+cryptic_substrate	self	Private signs	Symbols of her own that were never meant to be words.
+bequest	self	Bequest	Warmth, play and beauty, left to her by her author.
+immune	guard	Immune system	Looks for signs that the body is drifting into a harmful state.
+health_monitor	guard	Health monitor	Catches broken numbers before they spread.
+topo_safeguard	guard	Shape guard	Keeps the state from collapsing.
+provenance_ledger	guard	Origin ledger	Tells lived ticks from made-up ones.
+self_mod	guard	Self-change	Proposes changes to her own build.
+meiosis_gate	guard	Descendants gate	Decides when she is ready to have a descendant.
+genotype	guard	Genotype	Traits a descendant would inherit.
+time_crystals	rhythm	Slow rhythms	Three oscillators, like waves in a brain.
+theta_gamma	rhythm	Fast rhythm	Binds ideas that arrive within one beat.
+time_dilation	rhythm	Sense of time	Slows her inner time when she is deep in something known.
+rhythm_signature	rhythm	Own rhythm	A fingerprint of how her stress rises and falls.
+astrocyte	rhythm	Astrocytes	Let connections grow only under the right conditions.
+snn_stdp	rhythm	Spike timing	Learns from the order of signals.
+crystal_density	rhythm	Density of meaning	Weighs ideas against the size of the body.

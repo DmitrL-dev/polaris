@@ -54,6 +54,19 @@ for it in range(2500):
         for i in range(3): P[a][i] += F[a][i] / l * min(l * 0.05, c)
 m = [sum(p[i] for p in P) / n for i in range(3)]; s = max(math.hypot(p[0] - m[0], p[2] - m[2]) for p in P)
 P = [[round((p[i] - m[i]) / s * 5, 3) for i in range(3)] for p in P]
-out = dict(pos=P, edges=edges, food=food, life=life, alt=alt, swaps=swaps, swapsLater=later,
+# The body: names and purposes are written by hand, states and links come from the measurement.
+parts = {r["part"]: r for r in rows("research/data/anatomy.tsv")}
+organs = [[r["key"], r["system"], r["name"], r["meant to"], parts[r["key"]]["asleep"], parts[r["key"]]["awake"]] for r in rows("assets/src/page/organs.tsv")]
+place = {o[0]: i for i, o in enumerate(organs)}
+# `without_attention` is a switch of ours, not a part of her.
+reach = {w: {k: [v for v in r["reaches_" + w].split(",") if v] for k, r in parts.items() if k != "without_attention"} for w in ("asleep", "awake")}
+body = dict(parts=len(parts), organs=organs, rest=[[r["asleep"], r["awake"]] for k, r in parts.items() if k not in place],
+            links={w: [[place[a], place[b]] for a, l in reach[w].items() for b in l if a in place and b in place] for w in reach},
+            all={w: sum(map(len, reach[w].values())) for w in reach},
+            more={w: {place[a]: sum(b not in place for b in l) for a, l in reach[w].items() if a in place and any(b not in place for b in l)} for w in reach})
+lived = collections.defaultdict(list)
+for r in rows("research/data/organ_lives.tsv"): lived[r["arm"]].append(1201 if r["alive"] == "1" else int(r["life"]))
+body["lives"] = {a: lived[a] for a in ("cut", "organ", "last_meal", "whole")}; assert all(len(v) == 64 for v in body["lives"].values())
+out = dict(body=body, pos=P, edges=edges, food=food, life=life, alt=alt, swaps=swaps, swapsLater=later,
            bites=bites(life[1:], 1, 40.0), altBites=bites(alt, 2837, life[2836][1]), births=births)
 print(json.dumps(out, separators=(",", ":")))
