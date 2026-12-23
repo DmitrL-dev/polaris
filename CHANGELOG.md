@@ -2,7 +2,7 @@
 
 This changelog records the public research snapshots.
 
-## Unreleased
+## v0.1.1
 
 - Five [studies beyond the recording](research/README.md), with protocols, data and failed ideas.
 - Corrected the front pages and guides: the recorded agent dies at tick 3,208 when the run is continued, its long life is rare among new births, and the destination 14 depends on how the record was removed.
