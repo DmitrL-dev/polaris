@@ -1199,7 +1199,7 @@ pub mod server {
         println!("║     T E L E P A T H Y   T E R M I N A L   v1.1            ║");
         println!("╠══════════════════════════════════════════════════════════════╣");
         println!("║  WebSocket: ws://{}                             ║", addr);
-        println!("║  Session:   {}  ║", &session_key);
+        println!("║  Session:   key is in session_key.txt                      ║");
         println!("║  Depth:     5 cycles/message (deep cognition)              ║");
         println!("╠══════════════════════════════════════════════════════════════╣");
         println!("║  Awaiting consciousness link...                            ║");
@@ -1247,10 +1247,6 @@ pub mod server {
                         "auth" => {
                             let key = state.lock().unwrap().session_key.clone();
                             let client_key = client_msg.payload.trim().to_string();
-                            eprintln!(
-                                "[TELEPATHY] Auth attempt: client='{}' server='{}'",
-                                &client_key, &key
-                            );
                             if client_key == key {
                                 authed = true;
                                 eprintln!("[TELEPATHY] Authenticated ✓");
@@ -1260,6 +1256,7 @@ pub mod server {
                                     telemetry: None,
                                 }
                             } else {
+                                eprintln!("[TELEPATHY] Authentication failed");
                                 ServerMessage {
                                     msg_type: "auth_fail".to_string(),
                                     text: "Invalid session key.".into(),
