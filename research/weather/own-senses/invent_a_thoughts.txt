@@ -1,0 +1,9 @@
+Tampa, rain within 6h: +0.32 [rain > 0.0]; +0.16 [wind - visibility > -13.0]; +0.13 [rain > 0.0 x wind - visibility > -13.0]; +0.10 [sky > 7.0]; +0.08 [dew point 3h ago > 21.7]
+Tampa, rain in 12-24h: +0.11 [dew point 6h ago > 21.7]; +0.09 [dew point 48h ago > 20.6]; +0.09 [sky > 7.0]; +0.09 [hour of the sun > 9.5]; +0.08 [wind from east - pressure > -1018.2]
+Tampa, warmer in 24h: -0.15 [wind from east 48h ago - wind from east 3h ago > 2.1]; -0.11 [temperature > 25.0]; +0.10 [temperature 48h ago - temperature > 0.6]; +0.09 [wind from east 48h ago - wind from east 3h ago > 2.1 x dew point 6h ago > 13.9]; +0.09 [temperature 6h ago > 25.0 x temperature 24h ago > 17.8]
+Tampa, pressure up in 12h: +0.29 [hour of the sun > 6.5]; -0.26 [pressure 24h ago > 1020.4]; +0.24 [hour of the sun > 6.5 x hour of the sun > 9.5]; -0.17 [pressure 24h ago - pressure 12h ago > 0.0]; +0.12 [pressure 24h ago > 1020.4 x pressure 24h ago > 1016.4]
+Tampa, south wind in 12h: +0.15 [hour of the sun > 18.5]; -0.14 [pressure - pressure 3h ago > 0.2]; +0.14 [wind from south 3h ago > -2.1]; +0.13 [wind from south 12h ago > 0.0]; +0.13 [wind from south 6h ago > -1.6]
+Tampa, covered in 12h: -0.14 [dew point > 16.1 x hour of the sun > 9.5]; +0.13 [sky - rain > 4.0]; -0.12 [wind from east 12h ago - sky 12h ago > -1.3 x sky 12h ago > 2.0]; -0.11 [temperature > 27.8]; +0.11 [dew point > 22.2]
+Tampa, windier in 6h: +0.42 [hour of the sun > 0.5]; -0.34 [wind > 2.6]; -0.28 [hour of the sun > 9.5]; +0.20 [wind > 2.6 x wind > 0.0]; -0.17 [hour of the sun > 12.5]
+Tampa, warmer in 3h: -0.37 [hour of the sun > 3.5 x hour of the sun > 12.5]; -0.29 [hour of the sun > 9.5]; +0.19 [hour of the sun > 3.5]; +0.18 [hour of the sun > 9.5 x hour of the sun > 0.5 x rain > 0.0]; +0.07 [wind from east > -2.3]
+Tampa, a coin: 

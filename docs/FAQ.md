@@ -18,7 +18,7 @@ The history was known while the forward model was being written, so this is a re
 
 ### Does the agent learn?
 
-It updates a map, food records and a probability of poison using rules written by hand. There is no gradient training in the route choice.
+It updates a map, food records and a probability of poison using rules written by hand. There is no gradient training in the route choice. A separate organ does learn from experience. It sat [ten exams on real weather](../research/weather/README.md) and is not connected to the recorded agent.
 
 ### Does the agent live well?
 
@@ -26,7 +26,7 @@ This one did, until the end. The recording stops 116 ticks before the agent dies
 
 ### Does it use a language model?
 
-Neither public experiment does. The crate contains optional modules that can talk to external models. They are outside both experiments.
+Neither public experiment does, and neither do the exams on real weather. The crate contains optional modules that can talk to external models. They are outside both experiments.
 
 ### Is Polaris conscious or alive?
 
@@ -42,7 +42,7 @@ Only under fixed external inputs. Ordinary runs read clocks and process IDs and 
 
 ### Can I run it on macOS or Windows?
 
-The launchers are documented and tested for Linux x86-64. The graph calculation has been reproduced on macOS ARM64 by the project. Windows has not been tested.
+The launchers are documented and tested for Linux x86-64. The graph calculation has been reproduced on macOS ARM64 by the project. Of the [exams on real weather](../research/weather/README.md#repeat-an-exam), 1 to 7 gave the same rows on both systems. Windows has not been tested.
 
 ### Is it open source?
 

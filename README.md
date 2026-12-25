@@ -128,6 +128,19 @@ Later we took the body apart to see which of its 232 parts do anything. The star
 
 The recorded actions never used the body, so they are unchanged. The body is not public, so these runs cannot be repeated outside the project. [Method, tables and limits](research/BODY_RESULT.md)
 
+## On real weather
+
+<p><a href="research/weather/README.md"><img src="assets/weather-west-en.jpg" width="100%" alt="Map of the United States with 22 cities as stars. Lines show which other cities each of them listens to when it looks half a day ahead or more. Most lines are blue and come from the west. 84% of the weight a city gives to the others goes further west, on average. With equal weights it would be 52%."></a></p>
+
+Another organ learns how the world works. It had passed every exam in worlds that we had made up. Those exams are not published. In December 2026 it sat its first ten on real weather, from the hourly records of 87 U.S. airports.
+
+- **As it was, it failed at once.** In all 12 cities of the first exam its forecasts were worse than an answer that never changes. The repaired version knows more than the calendar if it looks twice a day.
+- **It builds its own senses.** From raw readings it scored 0.252, and from the signs we had made, learned in the same way, 0.218. One would mean always right, zero no better than a constant answer. With a look only every two days the two were level. Its children are born with these senses.
+- **It listens to the west.** It could use the instruments of 63 cities, and nobody told it where they are. Looking half a day ahead or more, a city gives on average 84% of the weight it puts on others to cities further west.
+- **It decides how much to think.** When every thought costs food, its own choice beat the best of 480 fixed schedules that we had tried.
+
+Seven exams passed in full and two in part. One failed: in eight cities a memory shared by all was no better than a separate one in each. The automated forecast of the US National Weather Service is far better at rain in the next six hours, the one question we compared. Ordinary regression on the same readings is also still more accurate, and four of our schedules, one for each range of prices, did as well as the organ's own choice. Where thinking costs food, it understood about as much as the usual weather of the month and hour would tell. The organ is tested alone and is not connected to the recorded agent. You can repeat these exams with `rustc` and a 57 MB download. [All ten, with programs and results](research/weather/README.md)
+
 ## What is reproduced, and under which conditions
 
 <p>
@@ -189,7 +202,7 @@ A matching digest shows that your run gives our result. It cannot prove where th
 - **A retrospective check.** The history was known when the forward model was written. The result demonstrates reproducibility, not prediction of an unseen future.
 - **Outside inputs are real inputs.** The schedule and the world's random seed cannot be derived from birth.
 - **Private evidence.** The archive, the body and its observations are not published. For those results you can read the method and the digests, but you cannot rerun them.
-- **Working vocabulary.** *Birth*, *life*, *memory* and *body* name data structures and records. Polaris makes no claim of consciousness, subjective experience, general intelligence or artificial life.
+- **Working vocabulary.** *Birth*, *life*, *children*, *memory*, *senses*, *thoughts* and *body* name data structures and records. Polaris makes no claim of consciousness, subjective experience, general intelligence or artificial life.
 
 ## Open questions
 
@@ -208,6 +221,7 @@ A matching digest shows that your run gives our result. It cannot prove where th
 | [Reproducibility](docs/REPRODUCIBILITY.md) | Every claim with its conditions, evidence and public check |
 | [Research notes](docs/RESEARCH.md) | The question, the method and what remains open |
 | [Studies](research/README.md) | Studies beyond the recording, with protocols, data and failures |
+| [Exams on real weather](research/weather/README.md) | Ten exams of an organ that learns how its world works, and a script that repeats them. The protocols are in Russian |
 | [FAQ](docs/FAQ.md) | Short answers to sceptical questions |
 | [Forecast](FORECAST.md) · [Body audit](BODY_AUDIT.md) · [Release review](REVIEW.md) | The original technical reports |
 | [Node 9 reports](node9/) · [Timing](timing/) | The two smaller experiments. Node 9 protocols are in Russian |

@@ -1,0 +1,4 @@
+#!/bin/bash
+# sum_far.sh PAIRC FILE: skill by question, then paired differences by city over the eight real questions.
+t=$(mktemp); awk -F'\t' -v t="$t" 'BEGIN{N=split("alone all false ruler_alone ruler_all",n," ");print "series\tworld\tarm\ta\tskill">t}NR>1{s[$3,$4]+=$5;c[$3,$4]++;q[$3]=1;p[$2]=1;h[$4]+=$6;o[$4]+=$7;z[$4]++;if($3!="a coin"){w[$2,$4]+=$5;m[$2,$4]++}}END{printf "%-18s","ask";for(i=1;i<=N;i++)printf " %11s",n[i];print "";for(k in q){printf "%-18s",k;for(i=1;i<=N;i++)printf " %11.3f",s[k,n[i]]/c[k,n[i]];print ""}printf "%-18s","ALL EIGHT";for(i=1;i<=N;i++){x=0;y=0;for(k in p)if(m[k,n[i]]==8){x+=w[k,n[i]]/8;y++;print "w\t"k"\t"n[i]"\t0\t"w[k,n[i]]/8>t}printf " %11.3f",x/y}printf "  cities %d\n",y;for(i=1;i<=3;i++)printf "%s: thoughts %.1f, with other bodies %.1f\n",n[i],h[n[i]]/z[n[i]],o[n[i]]/z[n[i]]}' "$2"
+"$1" "$t" 5 all alone all false false alone all ruler_all alone ruler_alone; rm "$t"

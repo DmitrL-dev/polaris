@@ -14,7 +14,7 @@ Every claim made on the front page is listed here with its conditions, its evide
 
 ## Claims
 
-**Public** means that this repository contains everything needed. **Private** means that the inputs are withheld and only the method and digests are available.
+**Public** means that this repository and the files of its releases contain everything needed. **Private** means that the inputs are withheld and only the method and digests are available.
 
 | Claim | Conditions | Check | Evidence |
 |---|---|---|---|
@@ -24,6 +24,7 @@ Every claim made on the front page is listed here with its conditions, its evide
 | Historical body matches on 3,092 ticks on two architectures | Initial body and archived external observations | Private | [FORECAST](../FORECAST.md#continuous-replay-on-two-machines) |
 | Virtual clocks give one body on two architectures, unlike the historical one | Initial body, synthetic time, fixed tie rule | Private | [FORECAST](../FORECAST.md#private-body-check) |
 | One nanosecond changes the body hash and not the decision | First tick of the diagnostic model | Private | [Below](#the-body-and-the-clock) |
+| Ten exams of an organ that learns, on real weather: seven passed in full, two in part, one failed | Hourly records of 87 airports. The tables are a file of release v0.2.0 and can also be made from the files of NOAA | Public | [Exams](../research/weather/README.md) |
 | A CPU limit changes `Substrate` on five of six ticks and no action | One pair of runs, ticks 634–639 | Exported values are public | [Timing](../timing/DECISIONS.md) |
 
 The public forecast proves that this program and these inputs give this sequence. That the sequence equals the archive is our report, because the archive is private.
@@ -115,6 +116,7 @@ The graph's full output, including the action Move(3), was the same in all four 
 | Both public experiments at commit `54b04e9` | First operator | Linux x86-64 server | Digests match |
 | Both public experiments from a clean clone of `54b04e9` | Dot, a second AI operator | The same VPS | Digests match |
 | Graph forecast | First operator | macOS ARM64 | Same output, byte for byte |
+| Ten exams on real weather, `paid` with one lineage of twelve | First operator | Linux x86-64 server | Every row the same |
 | Independent operator on separate hardware | | | **Open** |
 
 This is a repeat by another member of the same effort. It is not an independent scientific review. If you complete the last row, please [tell us](../CONTRIBUTING.md#report-a-reproduction).
@@ -131,6 +133,7 @@ At `54b04e9`, all 2,955 tests ended as expected on Linux x86-64. Of these, 2,953
 | Node 9 | [decision.json](../node9/decision.json) and the roads in the birth graph. Positions are chosen for legibility |
 | Reproducibility | The claims in this document |
 | Architecture | Conceptual diagram, simplified from the code |
+| Map of the west | [words.tsv](../research/weather/west/words.tsv) and [stations.tsv](../research/weather/data/stations.tsv). The small dots are the stations of GHCNh in the contiguous states |
 
 In the star trails, each ring is a node and one full turn is 3,092 ticks. Very short stays are widened slightly so that they remain visible.
 

@@ -1,0 +1,76 @@
+series	world	arm	a	skill	coin	newcomer
+w	Anchorage	apart	0	0.1034	0.0002	0
+w	Atlanta	apart	0	0.0616	0.0003	0
+w	Dallas	apart	0	0.1459	-0.0015	0
+w	Las Vegas	apart	0	0.0704	0.0000	0
+w	Salt Lake City	apart	0	0.1422	0.0002	0
+w	Detroit	apart	0	0.1472	-0.0003	0
+w	St Louis	apart	0	0.1662	0.0001	0
+w	Billings	apart	0	0.1264	-0.0035	0
+w	Portland ME	apart	0	0.1597	-0.0001	0
+w	Albuquerque	apart	0	0.1332	-0.0000	0
+w	Los Angeles	apart	0	0.1644	-0.0002	0
+w	Key West	apart	0	0.1321	-0.0002	0
+w	Duluth	apart	0	0.1564	-0.0000	0
+w	Boise	apart	0	0.1422	-0.0035	0
+w	Nashville	apart	0	0.1529	0.0004	0
+w	Anchorage	mind	0	0.1266	0.0002	0
+w	Atlanta	mind	0	0.1900	0.0003	0
+w	Dallas	mind	0	0.2158	-0.0000	0
+w	Las Vegas	mind	0	0.0926	0.0000	0
+w	Salt Lake City	mind	0	0.1880	0.0002	0
+w	Detroit	mind	0	0.1710	-0.0003	0
+w	St Louis	mind	0	0.2051	0.0001	0
+w	Billings	mind	0	0.1640	0.0002	0
+w	Portland ME	mind	0	0.1918	-0.0001	0
+w	Albuquerque	mind	0	0.1476	-0.0000	0
+w	Los Angeles	mind	0	0.1421	-0.0002	0
+w	Key West	mind	0	0.0787	-0.0002	0
+w	Duluth	mind	0	0.1706	-0.0000	0
+w	Boise	mind	0	0.1795	0.0002	0
+w	Nashville	mind	0	0.1970	0.0004	0
+w	Anchorage	stranger	0	0.0849	0.0002	0
+w	Atlanta	stranger	0	0.1685	-0.0001	0
+w	Dallas	stranger	0	0.1907	-0.0001	0
+w	Las Vegas	stranger	0	0.0649	-0.0002	0
+w	Salt Lake City	stranger	0	0.1217	0.0002	0
+w	Detroit	stranger	0	0.1416	-0.0004	0
+w	St Louis	stranger	0	0.1889	-0.0001	0
+w	Billings	stranger	0	0.1489	-0.0000	0
+w	Portland ME	stranger	0	0.1615	-0.0002	0
+w	Albuquerque	stranger	0	0.1272	0.0000	0
+w	Los Angeles	stranger	0	0.1258	-0.0001	0
+w	Key West	stranger	0	0.0184	-0.0001	0
+w	Duluth	stranger	0	0.1477	-0.0003	0
+w	Boise	stranger	0	0.1410	0.0002	0
+w	Nashville	stranger	0	0.1676	0.0004	0
+w	Anchorage	home	0	0.1449	0.0002	0
+w	Atlanta	home	0	0.1888	-0.0001	0
+w	Dallas	home	0	0.2203	-0.0001	0
+w	Las Vegas	home	0	0.1254	-0.0002	0
+w	Salt Lake City	home	0	0.2027	0.0002	0
+w	Detroit	home	0	0.1836	-0.0004	0
+w	St Louis	home	0	0.2025	-0.0001	0
+w	Billings	home	0	0.1730	-0.0000	0
+w	Portland ME	home	0	0.1899	-0.0002	0
+w	Albuquerque	home	0	0.1515	-0.0011	0
+w	Los Angeles	home	0	0.2080	-0.0001	0
+w	Key West	home	0	0.1287	-0.0002	0
+w	Duluth	home	0	0.1766	-0.0003	0
+w	Boise	home	0	0.2021	0.0002	0
+w	Nashville	home	0	0.2135	0.0004	0
+w	Anchorage	placed	0	0.1212	0.0002	0
+w	Atlanta	placed	0	0.1844	0.0003	0
+w	Dallas	placed	0	0.2129	-0.0000	0
+w	Las Vegas	placed	0	0.1168	0.0000	0
+w	Salt Lake City	placed	0	0.1719	0.0002	0
+w	Detroit	placed	0	0.1771	-0.0003	0
+w	St Louis	placed	0	0.1857	0.0001	0
+w	Billings	placed	0	0.1598	0.0002	0
+w	Portland ME	placed	0	0.1778	-0.0001	0
+w	Albuquerque	placed	0	0.1584	-0.0000	0
+w	Los Angeles	placed	0	0.1774	-0.0002	0
+w	Key West	placed	0	0.1138	-0.0002	0
+w	Duluth	placed	0	0.1728	-0.0000	0
+w	Boise	placed	0	0.1847	0.0002	0
+w	Nashville	placed	0	0.2081	0.0004	0

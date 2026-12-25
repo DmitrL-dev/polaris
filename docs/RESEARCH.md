@@ -28,6 +28,7 @@ Deterministic replay, ablation and sham controls are established methods. What t
 | Role of memory | One record was necessary for one decision. In 256 new worlds, agents without a map, harvest dates or memory of poison died far more often | That a policy designed without memory would do as badly |
 | Continuity | Graph and body can be advanced together through all 3,092 ticks | A restart of the complete running system |
 | Body and environment | Host timing changes an internal drive | That the body changed any decision |
+| Real weather | An organ that learns knows more than the calendar when it looks twice a day, and decides how much to think when thinking costs food. See the [ten exams](../research/weather/README.md) | A forecast as good as that of a weather service or of ordinary regression. Anything about the recorded agent, which does not use this organ |
 | Architectures | x86-64 and ARM64 agree when external inputs are fixed | Agreement of ordinary, uncontrolled runs |
 
 ## Open questions
@@ -48,7 +49,7 @@ These are questions, not a schedule. The project has made no commitment to dates
 
 **How sensitive is the long run to time?** The CPU comparison covers six ticks. A full trajectory with varied timing has not been measured.
 
-**Will it repeat elsewhere?** Both public experiments still need an independent operator on separate hardware. This is the most useful open item and needs no new code.
+**Will it repeat elsewhere?** Both public experiments and the [exams on real weather](../research/weather/README.md#repeat-an-exam) still need an independent operator on separate hardware. This is the most useful open item and needs no new code.
 
 ## Vocabulary
 

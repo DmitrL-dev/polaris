@@ -1,0 +1,49 @@
+series	world	arm	a	skill	coin	newcomer
+w	New York	mind	0	0.1738	0.0003	0
+w	Denver	mind	0	0.1220	0.0000	0
+w	Miami	mind	0	0.1489	0.0000	0
+w	Seattle	mind	0	0.1813	0.0001	0
+w	Phoenix	mind	0	0.1017	0.0003	0
+w	Fairbanks	mind	0	0.1148	-0.0001	0
+w	Honolulu	mind	0	0.0932	-0.0001	0
+w	Chicago	mind	0	0.1695	-0.0003	0
+w	New Orleans	mind	0	0.1501	0.0001	1
+w	San Francisco	mind	0	0.1837	-0.0000	1
+w	Minneapolis	mind	0	0.1800	-0.0000	1
+w	Boston	mind	0	0.1736	0.0001	1
+w	New York	apart	0	0.1050	-0.0035	0
+w	Denver	apart	0	0.1023	0.0000	0
+w	Miami	apart	0	0.1407	0.0000	0
+w	Seattle	apart	0	0.1965	0.0001	0
+w	Phoenix	apart	0	0.1630	-0.0032	0
+w	Fairbanks	apart	0	0.1193	-0.0007	0
+w	Honolulu	apart	0	0.1652	-0.0001	0
+w	Chicago	apart	0	0.1224	-0.0003	0
+w	New Orleans	apart	0	0.1670	0.0001	1
+w	San Francisco	apart	0	0.1677	-0.0082	1
+w	Minneapolis	apart	0	0.1430	-0.0000	1
+w	Boston	apart	0	0.1447	0.0001	1
+w	New York	jumbled	0	0.1703	0.0003	0
+w	Denver	jumbled	0	0.1181	0.0000	0
+w	Miami	jumbled	0	0.1476	0.0000	0
+w	Seattle	jumbled	0	0.1721	0.0001	0
+w	Phoenix	jumbled	0	0.1093	0.0003	0
+w	Fairbanks	jumbled	0	0.1114	-0.0001	0
+w	Honolulu	jumbled	0	0.0773	-0.0001	0
+w	Chicago	jumbled	0	0.1619	-0.0003	0
+w	New Orleans	jumbled	0	0.1433	0.0001	1
+w	San Francisco	jumbled	0	0.1839	-0.0000	1
+w	Minneapolis	jumbled	0	0.1749	-0.0000	1
+w	Boston	jumbled	0	0.1724	0.0001	1
+w	New York	placed	0	0.1737	0.0003	0
+w	Denver	placed	0	0.1506	0.0000	0
+w	Miami	placed	0	0.1492	0.0000	0
+w	Seattle	placed	0	0.1913	0.0001	0
+w	Phoenix	placed	0	0.1722	0.0003	0
+w	Fairbanks	placed	0	0.1360	-0.0001	0
+w	Honolulu	placed	0	0.1342	-0.0001	0
+w	Chicago	placed	0	0.1570	-0.0003	0
+w	New Orleans	placed	0	0.1327	0.0001	1
+w	San Francisco	placed	0	0.1877	-0.0000	1
+w	Minneapolis	placed	0	0.1717	-0.0000	1
+w	Boston	placed	0	0.1580	0.0001	1

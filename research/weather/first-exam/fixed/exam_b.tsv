@@ -1,0 +1,109 @@
+station	ask	yes	usual	one_sign	pairs	pairs_same_looks	as_is	grown	ghost	looks	why
+Fairbanks	rain within 6h	0.12	0.006	0.236	0.291	0.189	-0.055	0.239	-0.002	1022	-0.49 rain in last 3h; -0.10 sky covered x rain in last 3h; -0.07 rain in last 3h x warm half of year; -0.37 always
+Fairbanks	rain in 12-24h	0.19	0.015	0.027	0.073	0.011	-0.464	-0.028	0.005	1022	-0.60 rain in last 3h; -0.08 pressure fell 3h; -0.15 rain in last 3h x warm half of year
+Fairbanks	warmer in 24h	0.46	0.002	0.019	0.094	-0.013	-0.009	0.041	-0.009	1027	+0.11 warmer than usual; -0.17 air damper than usual; +0.16 sky covered
+Fairbanks	pressure up in 12h	0.50	0.044	0.146	0.258	0.174	-0.730	0.214	0.013	1027	+0.36 pressure fell 3h; -0.14 pressure below usual x poor visibility; -0.12 second half of day; +0.15 wind from east half
+Fairbanks	south wind in 12h	0.38	0.080	0.037	0.144	0.011	-0.553	0.018	-0.032	889	-0.24 rain in last 3h
+Fairbanks	covered in 12h	0.70	0.020	0.125	0.171	0.058	-0.591	0.125	-0.037	1027	-0.39 sky covered; +0.23 always
+Fairbanks	windier in 6h	0.36	0.061	0.069	0.111	0.004	-0.565	0.084	-0.000	1027	-0.26 always; +0.23 wind above usual; +0.19 second half of day
+Fairbanks	warmer in 3h	0.43	0.448	0.268	0.371	0.299	-0.020	0.241	0.235	1027	+0.59 second half of day
+Fairbanks	a coin	0.50	-0.006	-0.001	-0.012	-0.134	-0.000	-0.000	-0.000	1027	
+Boston	rain within 6h	0.17	-0.001	0.275	0.410	0.311	-3.207	0.354	-0.006	1077	-0.37 poor visibility; -0.07 air damper than usual; -0.05 pressure fell 3h x poor visibility; -0.14 sky covered x poor visibility; -0.43 rain in last 3h
+Boston	rain in 12-24h	0.26	-0.002	0.040	0.110	0.023	-0.443	0.055	0.014	1077	-0.16 rain in last 3h; -0.17 sky covered x rain in last 3h; -0.29 always; -0.20 wind from east half
+Boston	warmer in 24h	0.49	-0.000	0.067	0.155	0.068	-0.001	0.102	-0.009	1078	+0.07 air damper than usual x second half of day; +0.19 warmer than usual; +0.17 pressure below usual
+Boston	pressure up in 12h	0.50	0.028	0.111	0.288	0.196	-0.000	0.202	-0.007	1077	-0.20 pressure below usual; +0.16 damper than yesterday; -0.13 wind above usual; -0.08 wind from south half x second half of day; +0.13 sky covered x rain in last 3h; +0.27 pressure fell 3h; -0.13 poor visibility x second half of day
+Boston	south wind in 12h	0.47	0.034	0.097	0.190	0.122	-0.001	0.125	-0.001	1076	-0.26 wind from south half; +0.17 pressure below usual
+Boston	covered in 12h	0.57	0.007	0.079	0.141	0.061	-0.011	0.089	-0.011	1078	-0.23 sky covered; -0.18 air damper than usual
+Boston	windier in 6h	0.44	0.100	0.100	0.184	0.059	-0.015	0.134	0.065	1078	+0.20 second half of day; +0.27 wind above usual
+Boston	warmer in 3h	0.39	0.411	0.204	0.367	0.227	-0.788	0.239	0.260	1078	-0.18 wind from east half x day; +0.29 second half of day; +0.10 air damper than usual x second half of day; -0.28 poor visibility; -0.30 day
+Boston	a coin	0.50	-0.004	-0.000	-0.008	-0.139	0.000	-0.001	0.000	1078	-0.02 pressure fell 3h x pressure below usual x warmer than usual x air damper than usual x damper than yesterday x wind above usual x sky covered x rain in last 3h x poor visibility x second half of day x warm half of year
+Denver	rain within 6h	0.08	0.015	0.201	0.328	0.146	-4.071	0.192	0.038	1072	-0.06 pressure below usual x warmer than usual x rain in last 3h x poor visibility; +0.07 warmer than usual x rain in last 3h; +0.06 sky covered x poor visibility x day; -0.38 rain in last 3h; -0.05 pressure below usual; -0.47 always; +0.07 wind from south half
+Denver	rain in 12-24h	0.13	0.016	0.029	0.076	-0.136	-1.644	0.030	-0.005	1074	-0.70 always; -0.11 sky covered
+Denver	warmer in 24h	0.51	-0.002	0.112	0.188	0.098	-0.587	0.126	-0.000	1076	+0.36 pressure below usual; -0.11 air damper than usual
+Denver	pressure up in 12h	0.46	0.055	0.068	0.198	0.085	-0.005	0.117	-0.029	1076	-0.11 second half of day; +0.13 warmer than yesterday; -0.21 pressure below usual; +0.16 wind from south half; +0.12 wind above usual x poor visibility x day
+Denver	south wind in 12h	0.61	0.103	0.057	0.118	0.007	-0.753	0.053	0.055	1075	-0.26 poor visibility x day; +0.13 pressure below usual; +0.26 always
+Denver	covered in 12h	0.46	0.046	0.043	0.109	-0.009	-0.011	0.044	-0.011	1076	-0.19 sky covered; -0.15 rain in last 3h
+Denver	windier in 6h	0.45	0.027	0.170	0.202	0.096	-0.495	0.166	-0.026	1076	+0.51 wind above usual; +0.11 air damper than usual; -0.14 always
+Denver	warmer in 3h	0.42	0.564	0.374	0.500	0.461	-0.025	0.402	0.355	1076	-0.23 always; +0.46 second half of day; -0.19 day; -0.05 poor visibility x day x second half of day; +0.02 rain in last 3h x poor visibility x day; -0.33 day x second half of day
+Denver	a coin	0.50	-0.006	-0.000	-0.010	-0.185	0.000	0.000	-0.005	1076	
+Chicago	rain within 6h	0.16	-0.002	0.226	0.319	0.238	-0.992	0.269	0.040	1074	-0.57 rain in last 3h; -0.24 poor visibility; -0.13 sky covered x rain in last 3h; -0.11 pressure fell 3h
+Chicago	rain in 12-24h	0.24	-0.004	0.031	0.070	-0.018	-1.228	0.027	-0.002	1075	-0.52 always; -0.12 sky covered
+Chicago	warmer in 24h	0.50	-0.001	0.077	0.161	0.038	-0.712	0.103	-0.000	1076	+0.12 sky covered x second half of day; +0.17 pressure below usual; +0.18 warmer than usual; +0.15 wind above usual
+Chicago	pressure up in 12h	0.49	0.040	0.086	0.264	0.187	-0.630	0.143	0.001	1076	-0.23 wind above usual; -0.29 pressure below usual; +0.21 wind from south half; -0.10 wind from east half x sky covered; +0.15 pressure fell 3h
+Chicago	south wind in 12h	0.51	-0.004	0.137	0.199	0.090	-0.002	0.157	-0.013	1069	-0.34 wind from south half; +0.14 sky covered; -0.03 pressure fell 24h x warmer than usual x warmer than yesterday x damper than yesterday x wind from south half x sky covered x rain in last 3h x poor visibility; +0.13 pressure below usual
+Chicago	covered in 12h	0.62	0.026	0.080	0.134	0.044	-0.047	0.076	-0.002	1076	-0.21 sky covered; +0.23 always; -0.13 pressure fell 3h
+Chicago	windier in 6h	0.45	0.141	0.097	0.195	0.127	-0.918	0.144	-0.021	1076	-0.11 rain in last 3h x day; +0.28 second half of day; +0.25 wind above usual
+Chicago	warmer in 3h	0.39	0.474	0.221	0.417	0.373	-0.519	0.173	0.251	1076	-0.40 rain in last 3h x day; +0.25 second half of day; -0.14 warm half of year; -0.09 wind from south half; +0.14 sky covered x rain in last 3h
+Chicago	a coin	0.50	-0.004	-0.001	-0.007	-0.145	-0.000	-0.000	-0.000	1076	
+San Francisco	rain within 6h	0.08	0.077	0.347	0.507	0.458	-5.318	0.363	0.069	1064	-0.77 rain in last 3h; -0.16 wind from east half; -0.17 sky covered x rain in last 3h x poor visibility; +0.12 wind from east half x sky covered
+San Francisco	rain in 12-24h	0.12	0.106	0.114	0.284	0.187	-1.943	0.163	0.055	1061	-0.11 poor visibility; -0.14 sky covered x rain in last 3h; -0.17 wind from east half; -0.05 pressure fell 3h x rain in last 3h x second half of day; -0.08 wind from south half; -0.45 rain in last 3h
+San Francisco	warmer in 24h	0.43	-0.002	0.061	0.084	-0.039	-0.836	0.059	-0.020	1068	-0.19 always; +0.22 warmer than usual
+San Francisco	pressure up in 12h	0.49	0.124	0.065	0.215	0.115	-0.392	0.053	0.093	1068	-0.36 second half of day
+San Francisco	south wind in 12h	0.33	0.106	0.057	0.167	0.065	-0.897	0.068	-0.103	1057	-0.24 wind from south half; -0.15 rain in last 3h x second half of day x warm half of year; -0.33 second half of day; -0.21 poor visibility; +0.15 pressure fell 3h x second half of day x warm half of year
+San Francisco	covered in 12h	0.40	0.043	0.112	0.196	0.070	-0.832	0.096	-0.041	1068	-0.31 sky covered; -0.13 air damper than usual x sky covered x rain in last 3h
+San Francisco	windier in 6h	0.43	0.304	0.130	0.315	0.238	-0.217	0.165	0.113	1068	-0.07 always; -0.07 wind from east half; +0.26 wind above usual; +0.36 rain in last 3h x second half of day
+San Francisco	warmer in 3h	0.38	0.641	0.314	0.558	0.448	-1.586	0.216	0.239	1068	-0.06 wind from east half; +0.07 pressure fell 3h; +0.21 rain in last 3h x second half of day; +0.61 second half of day
+San Francisco	a coin	0.50	-0.004	-0.000	-0.007	-0.152	-0.000	-0.000	-0.009	1068	
+Minneapolis	rain within 6h	0.14	0.002	0.223	0.315	0.205	-2.035	0.234	0.001	1066	-0.21 poor visibility; -0.06 rain in last 3h x day x second half of day; -0.11 sky covered; -0.54 rain in last 3h; -0.08 pressure fell 3h
+Minneapolis	rain in 12-24h	0.22	0.002	0.032	0.075	-0.119	-1.473	0.012	-0.002	1065	-0.07 poor visibility; -0.07 sky covered x poor visibility x second half of day; -0.50 always; -0.11 pressure fell 3h
+Minneapolis	warmer in 24h	0.50	-0.001	0.058	0.148	-0.044	-0.000	0.061	-0.000	1068	+0.21 warmer than usual; -0.08 air damper than usual x poor visibility x day; +0.17 wind above usual x rain in last 3h; +0.22 sky covered
+Minneapolis	pressure up in 12h	0.49	0.041	0.102	0.294	0.162	-0.569	0.194	-0.001	1068	+0.14 wind from east half; +0.13 wind from south half x rain in last 3h; -0.21 pressure below usual; +0.27 pressure fell 3h; -0.20 wind above usual x rain in last 3h
+Minneapolis	south wind in 12h	0.52	0.011	0.158	0.262	0.074	-0.831	0.196	-0.002	1059	-0.34 wind from south half; +0.18 pressure below usual; -0.15 wind from east half
+Minneapolis	covered in 12h	0.56	0.031	0.090	0.158	-0.033	-0.908	0.080	0.010	1068	-0.29 sky covered; +0.15 day x second half of day; -0.12 pressure fell 24h
+Minneapolis	windier in 6h	0.44	0.111	0.092	0.188	0.049	-1.162	0.068	-0.015	1068	-0.00 poor visibility x day; +0.32 wind above usual
+Minneapolis	warmer in 3h	0.39	0.546	0.361	0.474	0.268	-1.014	-0.127	-0.117	1068	-0.49 day x second half of day; -0.10 air damper than usual x poor visibility x day; -0.13 wind from south half
+Minneapolis	a coin	0.50	-0.004	-0.000	-0.006	-0.161	-0.000	-0.000	-0.000	1068	
+Seattle	rain within 6h	0.23	0.071	0.292	0.406	0.327	-0.446	0.310	0.067	1064	-0.71 rain in last 3h; -0.18 sky covered x rain in last 3h x poor visibility
+Seattle	rain in 12-24h	0.33	0.099	0.097	0.238	0.145	-1.417	0.178	0.052	1066	-0.50 rain in last 3h; +0.17 warm half of year; -0.11 wind from south half x rain in last 3h; -0.16 sky covered x rain in last 3h
+Seattle	warmer in 24h	0.47	0.004	0.036	0.114	0.010	-0.004	0.052	-0.004	1070	+0.20 warmer than usual; +0.12 sky covered x day; +0.15 pressure below usual
+Seattle	pressure up in 12h	0.48	0.057	0.082	0.223	0.152	-0.771	0.160	-0.008	1070	+0.33 pressure fell 3h; +0.05 warmer than yesterday x air damper than usual x rain in last 3h; -0.21 pressure below usual; +0.08 wind from east half; -0.16 second half of day
+Seattle	south wind in 12h	0.63	0.044	0.160	0.261	0.208	-0.278	0.213	0.031	1065	-0.36 wind from south half; -0.07 sky covered x poor visibility; -0.13 pressure below usual; +0.18 always; +0.13 wind from south half x wind above usual
+Seattle	covered in 12h	0.67	0.097	0.143	0.276	0.191	-0.676	0.191	0.059	1070	-0.35 sky covered; -0.19 wind from south half; +0.16 always; +0.10 wind from south half x wind above usual
+Seattle	windier in 6h	0.44	0.058	0.117	0.163	0.062	-0.015	0.135	0.018	1070	+0.30 wind above usual; +0.12 second half of day; -0.19 always
+Seattle	warmer in 3h	0.40	0.572	0.186	0.425	0.269	-0.746	0.246	0.235	1070	-0.05 pressure fell 3h x pressure below usual x warmer than yesterday x air damper than usual x wind from south half x sky covered x rain in last 3h x second half of day; -0.06 pressure fell 3h x rain in last 3h; -0.60 day; +0.24 second half of day
+Seattle	a coin	0.50	-0.003	-0.001	-0.008	-0.142	0.000	0.000	-0.000	1070	
+New York	rain within 6h	0.16	-0.001	0.278	0.390	0.317	-0.808	0.307	-0.004	1077	-0.42 poor visibility; -0.08 wind from east half x day; +0.06 rain in last 3h x day; -0.15 sky covered x poor visibility; +0.07 wind from east half x sky covered x day; -0.46 rain in last 3h
+New York	rain in 12-24h	0.25	-0.005	0.043	0.114	-0.029	-1.406	-0.004	-0.064	1076	-0.49 poor visibility; -0.20 sky covered x poor visibility
+New York	warmer in 24h	0.50	-0.000	0.066	0.139	0.032	0.000	0.103	0.000	1078	+0.20 pressure below usual; -0.05 pressure below usual x warmer than usual x warmer than yesterday x air damper than usual x damper than yesterday x wind from south half x rain in last 3h x poor visibility; +0.21 warmer than usual
+New York	pressure up in 12h	0.50	0.042	0.091	0.298	0.236	-0.711	0.072	-0.013	1078	+0.05 poor visibility; +0.36 pressure fell 3h; -0.07 pressure fell 3h x pressure fell 24h x warmer than usual x warmer than yesterday x wind above usual x poor visibility; +0.17 wind from south half x rain in last 3h
+New York	south wind in 12h	0.41	0.052	0.068	0.194	0.096	-0.873	0.039	-0.040	1077	-0.20 poor visibility; -0.35 wind from south half
+New York	covered in 12h	0.62	0.009	0.078	0.148	0.026	-0.048	0.100	-0.002	1078	-0.20 sky covered; +0.24 always; -0.17 wind from east half
+New York	windier in 6h	0.44	0.084	0.105	0.182	0.065	-0.604	0.091	-0.003	1078	-0.22 always; +0.29 wind above usual; -0.09 pressure fell 3h x pressure below usual x warmer than usual x warmer than yesterday x air damper than usual x damper than yesterday x wind from south half x poor visibility; -0.14 pressure below usual
+New York	warmer in 3h	0.39	0.462	0.153	0.416	0.428	-0.104	-0.200	-0.042	1078	-0.28 rain in last 3h; -0.04 damper than yesterday x rain in last 3h; -0.03 warmer than yesterday; -0.45 always; -0.14 air damper than usual x rain in last 3h x day
+New York	a coin	0.51	-0.004	-0.001	-0.007	-0.126	0.000	-0.004	0.000	1078	-0.08 sky covered x rain in last 3h x day
+Phoenix	rain within 6h	0.03	-0.001	0.158	0.226	0.161	-16.214	0.170	-0.002	1071	-0.16 rain in last 3h x poor visibility; -0.20 always; -0.12 second half of day; +0.05 day; -0.23 poor visibility; -0.35 rain in last 3h; +0.11 rain in last 3h x poor visibility x second half of day; -0.03 rain in last 3h x poor visibility x day; -0.05 sky covered
+Phoenix	rain in 12-24h	0.05	-0.003	0.046	0.066	-0.018	-6.131	0.024	-0.002	1071	-0.37 rain in last 3h x poor visibility; -0.03 wind from east half; -0.49 always; -0.04 air damper than usual; -0.09 sky covered
+Phoenix	warmer in 24h	0.49	0.006	0.026	0.103	0.049	-0.001	0.039	-0.001	1074	+0.13 pressure fell 24h; +0.16 pressure below usual
+Phoenix	pressure up in 12h	0.49	0.460	0.350	0.469	0.390	-0.134	0.378	0.380	1074	-0.53 second half of day; +0.23 day
+Phoenix	south wind in 12h	0.65	0.043	0.016	0.029	-0.054	-0.776	0.002	0.000	1056	+0.33 always
+Phoenix	covered in 12h	0.33	0.033	0.130	0.144	0.045	-1.032	0.132	-0.015	1074	-0.35 sky covered; -0.24 poor visibility
+Phoenix	windier in 6h	0.44	0.069	0.157	0.192	0.113	-0.523	0.127	-0.017	1074	+0.00 pressure fell 24h x warmer than usual x sky covered; +0.34 wind above usual
+Phoenix	warmer in 3h	0.42	0.764	0.251	0.559	0.415	-0.030	0.444	0.452	1074	+0.38 second half of day; +0.10 pressure below usual x rain in last 3h; -0.11 pressure below usual x poor visibility x second half of day; -0.58 day
+Phoenix	a coin	0.50	-0.004	-0.000	-0.008	-0.081	0.000	0.000	0.000	1074	
+Honolulu	rain within 6h	0.08	0.004	0.091	0.159	0.076	-5.868	0.111	0.001	1069	-0.26 rain in last 3h; -0.58 always; -0.09 sky covered
+Honolulu	rain in 12-24h	0.15	0.008	0.015	0.036	-0.035	-2.219	-0.001	-0.012	1067	-0.70 always
+Honolulu	warmer in 24h	0.38	0.004	0.139	0.185	0.096	-0.854	0.150	-0.005	1071	+0.30 warmer than usual; +0.12 wind from east half x wind from south half x rain in last 3h x poor visibility; -0.16 rain in last 3h x poor visibility
+Honolulu	pressure up in 12h	0.48	0.308	0.171	0.277	0.214	-0.714	0.248	0.223	1069	-0.43 second half of day; -0.25 poor visibility x day; -0.19 pressure below usual x rain in last 3h x poor visibility; +0.17 pressure fell 24h
+Honolulu	south wind in 12h	0.14	0.119	0.107	0.237	0.159	-0.856	0.069	-0.006	1068	-0.63 always; +0.19 wind from east half x wind from south half x rain in last 3h
+Honolulu	covered in 12h	0.34	0.010	0.026	0.045	-0.057	-0.741	-0.001	-0.084	1071	-0.32 rain in last 3h
+Honolulu	windier in 6h	0.44	0.379	0.284	0.367	0.328	-0.175	0.313	0.262	1071	+0.57 second half of day; +0.22 wind above usual
+Honolulu	warmer in 3h	0.35	0.722	0.446	0.549	0.480	-0.234	0.337	0.333	1071	+0.77 second half of day
+Honolulu	a coin	0.50	-0.004	0.000	-0.007	-0.123	-0.000	-0.000	-0.000	1071	
+New Orleans	rain within 6h	0.14	0.013	0.151	0.238	0.150	-1.537	0.191	0.000	1073	-0.35 rain in last 3h; -0.43 always; -0.06 pressure fell 24h; -0.12 sky covered
+New Orleans	rain in 12-24h	0.23	0.011	0.050	0.111	0.013	-0.990	0.061	-0.007	1073	-0.56 always; -0.17 sky covered; -0.13 wind from south half
+New Orleans	warmer in 24h	0.49	0.005	0.067	0.134	0.027	-0.000	0.071	-0.000	1075	-0.11 air damper than usual x rain in last 3h; +0.23 warmer than usual; +0.14 sky covered
+New Orleans	pressure up in 12h	0.47	0.235	0.176	0.319	0.251	-0.215	0.223	0.173	1074	-0.41 second half of day; -0.16 pressure below usual; +0.14 pressure fell 24h x rain in last 3h
+New Orleans	south wind in 12h	0.56	0.092	0.112	0.259	0.177	-0.714	0.163	-0.004	1048	-0.34 wind from south half; +0.20 rain in last 3h x second half of day; -0.18 warmer than usual x rain in last 3h
+New Orleans	covered in 12h	0.55	0.031	0.093	0.183	0.074	-0.455	0.137	0.011	1075	-0.28 sky covered; -0.18 air damper than usual; +0.16 day
+New Orleans	windier in 6h	0.42	0.192	0.095	0.281	0.179	-0.026	0.191	0.135	1074	-0.16 always; +0.20 wind above usual x poor visibility; +0.37 second half of day; +0.17 day
+New Orleans	warmer in 3h	0.39	0.513	0.383	0.490	0.433	-0.394	0.360	0.364	1075	-0.10 always; +0.70 rain in last 3h x second half of day; +0.48 air damper than usual x rain in last 3h x second half of day; -0.42 air damper than usual x second half of day
+New Orleans	a coin	0.50	-0.003	-0.001	-0.010	-0.168	0.000	0.000	0.000	1075	
+Miami	rain within 6h	0.17	0.033	0.101	0.189	0.036	-1.278	0.033	0.001	1076	-0.63 rain in last 3h; -0.16 sky covered x rain in last 3h x poor visibility; -0.11 day
+Miami	rain in 12-24h	0.28	0.062	0.047	0.110	-0.009	-0.285	0.041	0.034	1075	-0.40 rain in last 3h; +0.22 pressure fell 3h x day x second half of day x warm half of year; -0.18 sky covered x rain in last 3h x poor visibility
+Miami	warmer in 24h	0.45	0.003	0.093	0.134	0.029	-0.801	0.091	0.017	1077	+0.30 warmer than usual
+Miami	pressure up in 12h	0.47	0.084	0.047	0.187	0.089	-0.591	0.130	0.060	1077	+0.27 pressure fell 24h; -0.12 second half of day; -0.20 pressure below usual; +0.17 day
+Miami	south wind in 12h	0.57	0.096	0.183	0.259	0.138	-0.815	0.185	-0.052	1021	-0.34 wind from south half; -0.14 warmer than usual
+Miami	covered in 12h	0.55	0.074	0.031	0.124	0.043	0.001	0.069	0.032	1077	+0.06 wind above usual x rain in last 3h x second half of day; -0.24 sky covered; -0.09 wind from south half; -0.22 pressure fell 3h x rain in last 3h x poor visibility x second half of day; +0.14 rain in last 3h x poor visibility x second half of day
+Miami	windier in 6h	0.42	0.323	0.226	0.313	0.189	-0.494	0.196	0.156	1077	-0.34 always; +0.21 second half of day; +0.16 wind above usual
+Miami	warmer in 3h	0.36	0.541	0.268	0.496	0.439	-1.162	0.423	0.068	1078	-0.41 rain in last 3h x poor visibility; +0.43 poor visibility x second half of day; -0.35 day; -0.29 day x second half of day
+Miami	a coin	0.50	-0.003	-0.000	-0.007	-0.164	0.000	0.000	0.000	1078	

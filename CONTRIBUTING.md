@@ -4,9 +4,9 @@ The best way to help is to try to prove us wrong.
 
 ## Report a reproduction
 
-Run either [public experiment](docs/REPRODUCIBILITY.md#run-the-public-experiments) and open a **Reproduction report** issue. A mismatch is as valuable as a match.
+Run either [public experiment](docs/REPRODUCIBILITY.md#run-the-public-experiments), or one of the [exams on real weather](research/weather/README.md#repeat-an-exam), and open a **Reproduction report** issue. A mismatch is as valuable as a match.
 
-Include the commit, operating system, CPU model, Rust version and the digest you obtained. If the result differs, keep the output directory. Before attaching logs, remove user names, host names and paths that you do not want to publish.
+Include the commit, operating system, CPU model, Rust version and the digest you obtained. For a weather exam, give its name and what `rerun.sh` said about the rows. If the result differs, keep the output directory. Before attaching logs, remove user names, host names and paths that you do not want to publish.
 
 An independent run on separate hardware would close an item that is still open in the [release review](REVIEW.md#scope-of-the-candidate).
 

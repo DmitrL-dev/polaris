@@ -20,3 +20,21 @@ See [Cargo.lock](native/assembly/polaris-core/Cargo.lock) for exact registry
 versions and checksums. Cargo downloads registry sources separately. This
 package ships source only. No permission to relicense another project's
 work is implied by use of the top-level license.
+
+## Data
+
+The exams on real weather use public records of others. The MITNC-1.0 grant does not
+cover those records, only our work on them.
+
+- **Hourly observations.** Menne, Matthew J.; Noone, Simon; Casey, Nancy W.; Dunn,
+  Robert H.; McNeill, Shelley; Kantor, Diana; Thorne, Peter W.; Orcutt, Karen;
+  Cunningham, Sam; Risavi, Nicholas. 2023. Global Historical Climatology Network-Hourly
+  (GHCNh). 87 U.S. airports, 2016–2025. NOAA National Centers for Environmental
+  Information. https://doi.org/10.25921/jp3d-3v19. Accessed in December 2026.
+  NOAA gives no warranty for the data.
+- **Station forecasts.** GFS MOS of the US National Weather Service, from the archive of the
+  Iowa Environmental Mesonet of Iowa State University, which places its materials in the
+  public domain and gives no warranty. https://mesonet.agron.iastate.edu/mos/
+
+The files `research/weather/data/SOURCES.tsv` and `research/weather/data/fetch.sh` say where
+every table came from.

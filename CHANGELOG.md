@@ -2,6 +2,15 @@
 
 This changelog records the public research snapshots.
 
+## v0.2.0
+
+- [Ten exams on real weather](research/weather/README.md) of an organ that learns how its world works: programs, protocols in Russian, all results and a script that repeats an exam and compares every row. Seven passed in full, two in part, one failed.
+- A review before publication found that learning had also got a few answers from the first day of the test. A strict repeat stands next to every scored table that this touched, and no conclusion changed.
+- Six checks made after the exams stand beside them. They compare the organ with the US National Weather Service, with ordinary regression and with the plain calendar, among others.
+- The hourly tables that the exams read are attached to the release as `weather-tables.tar`. They can also be made from the files of NOAA.
+- The front pages show the results, with a map of whom the agent listens to.
+- No change to `native/`, to the two launchers or to their expected digests.
+
 ## v0.1.1
 
 - Five [studies beyond the recording](research/README.md), with protocols, data and failed ideas.

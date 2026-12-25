@@ -18,6 +18,13 @@ is exploratory and had none. In the body study the protocols are not published a
 the map of links is a measurement without a pass criterion. The body itself is
 private, so that study cannot be repeated outside the project.
 
+## Exams on real weather
+
+The studies above use worlds that we made up. In December 2026 an organ that learns
+sat its first [ten exams on real weather](weather/README.md). They have their own folder with
+the programs, our results and a script. You can repeat them on `main` with `rustc`, a few
+common command-line tools and a 57 MB download of hourly tables.
+
 ## Where the code is
 
 The decision code on `main` is unchanged, and so are the digests that the launchers

@@ -13,6 +13,7 @@ body:
         - run-node9.sh
         - run-forecast.sh
         - timing/replay.rs
+        - research/weather/rerun.sh
         - Manifest or jq check
     validations:
       required: true
@@ -21,8 +22,8 @@ body:
     attributes:
       label: Outcome
       options:
-        - Digest matched
-        - Digest differed
+        - Digest or rows matched
+        - Digest or rows differed
         - Did not finish
     validations:
       required: true
@@ -48,7 +49,7 @@ body:
     id: notes
     attributes:
       label: Notes
-      description: Duration, changes to the setup, or the last lines of the log
+      description: Duration, changes to the setup, or the last lines of the log. For a weather exam, its name and the lines about the rows
   - type: checkboxes
     id: independence
     attributes:
