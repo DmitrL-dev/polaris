@@ -51,11 +51,13 @@ function sound(d) {
  return d && d.v === 1 && time(d.look) && time(d.made) && +T(d.look) < Date.now() + HOUR && d.cities?.length > 0 && d.asks?.length === W.asks.length
   && d.now?.length > 0 && d.now.every(r => d.cities[r[0]] && d.asks[r[1]] && n(r[2]) && n(r[3])) && d.said?.total && d.said.rows && d.again?.days && d.food?.line?.length > 1 && d.mind?.learned;
 }
+// On the public site the live file lies in a repository of its own on the same host; the copy beside the page is only a spare one.
+const LIVE = location.pathname.startsWith('/polaris/') && '/polaris-live/now.json';
 async function read() {
  readAt = Date.now();
  try {
-  const answer = await fetch(root + 'live/now.json', { cache: 'no-cache', signal: AbortSignal.timeout?.(20000) });
-  if (!answer.ok) throw Error('missing');
+  const ask = url => fetch(url, { cache: 'no-cache', signal: AbortSignal.timeout?.(20000) }).then(r => { if (!r.ok) throw Error('missing'); return r });
+  const answer = await (LIVE ? ask(LIVE).catch(() => ask(root + 'live/now.json')) : ask(root + 'live/now.json'));
   let d; try { d = await answer.json() } catch { throw Error('broken') }
   if (!sound(d)) throw Error('broken');
   const changed = !D || d.made !== D.made; D = d; failedAt = problem = null;
