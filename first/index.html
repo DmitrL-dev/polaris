@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Zvezdochka eats when she is right about the weather</title>
+<meta name="description" content="Zvezdochka is a small program that lives on foretelling real weather. See what she says right now about 20 US cities, what came true, and what it cost her.">
+<meta name="color-scheme" content="light dark">
+<script src="js/theme.js"></script>
+<link rel="canonical" href="https://dmitrl-dev.github.io/polaris/first/">
+<link rel="alternate" hreflang="en" href="https://dmitrl-dev.github.io/polaris/first/">
+<link rel="alternate" hreflang="ru" href="https://dmitrl-dev.github.io/polaris/first/ru/">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/onest-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/site.css">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Zvezdochka eats when she is right about the weather">
+<meta property="og:description" content="Zvezdochka is a small program that lives on foretelling real weather. See what she says right now about 20 US cities, what came true, and what it cost her.">
+<meta property="og:url" content="https://dmitrl-dev.github.io/polaris/first/">
+<meta property="og:image" content="https://dmitrl-dev.github.io/polaris/first/preview.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body data-root="">
+<a class="skip" href="#reading">Skip to the forecasts</a>
+<svg width="0" height="0" class="defs" aria-hidden="true"><symbol id="star" viewBox="-50 -50 100 100"><path d="M0-50C5-12 12-5 50 0 12 5 5 12 0 50-5 12-12 5-50 0-12-5-5-12 0-50Z"/></symbol></svg>
+
+<header class="top">
+ <a class="brand" href="#top" aria-label="Zvezdochka, start of the page"><svg aria-hidden="true"><use href="#star"/></svg><span>Zvezdochka</span></a>
+ <nav aria-label="Sections"><a href="#now" data-needs="live" hidden>Now</a><a href="#true" data-needs="live" hidden>Came true</a><a href="#food" data-needs="live" hidden>Food</a><a href="#learn">How she learns</a><a href="#life">Life in 3D</a><a href="#exams">Exams</a><a href="#check">Check it</a></nav>
+ <a class="lang" href="ru/" lang="ru" hreflang="ru">Русский</a>
+</header>
+
+<main id="top">
+<section class="hero">
+ <div class="wrap">
+  <h1>Zvezdochka eats when she is right about the weather</h1>
+  <div class="lead"><p>She is a small program. Every six hours she reads the instruments of 20 US airports and says what will happen next. When the weather proves her right, that city earns food. When it does not, the city loses some. Thinking and remembering cost food as well.</p><p class="soft">Her name is Russian for “little star”. The part of her you see here has no language model and no neural network inside.</p></div>
+  <div id="reading" class="reading" tabindex="-1"><p class="soft js-only">Reading her latest file…</p><noscript><p>The live part of this page needs JavaScript. Without it you can read everything else, but no forecast is shown.</p></noscript></div>
+ </div>
+</section>
+
+<section id="now" class="live" data-needs="live" hidden>
+ <div class="wrap">
+  <div class="intro"><h2 id="now-h">What she says now</h2><p>Choose a question. Then choose a city, on the map or in the list, to see everything she says about it.</p></div>
+  <fieldset class="asks" id="asks"><legend class="vh">Question</legend></fieldset>
+  <p id="what" class="what" aria-live="polite"></p>
+  <div class="field">
+   <figure class="map"><div id="map" role="img" aria-label="Map of 20 US cities. The list beside it holds the same numbers."></div><figcaption class="soft">On the map, a star larger than its ring means “more likely than usual”.</figcaption></figure>
+   <div class="list">
+    <p class="key"><span><svg class="k-star" aria-hidden="true"><use href="#star"/></svg>what she says</span><span><i class="k-ring"></i>how often it happens in this city, month and hour, 2016–2025</span></p>
+    <div id="towns"></div>
+   </div>
+  </div>
+  <div class="town" id="town">
+   <div class="town-head"><h3><label for="town-pick">Everything she says about</label> <select id="town-pick"></select></h3><p id="town-food" class="soft"></p></div>
+   <div id="town-says"></div>
+  </div>
+  <details><summary>All cities and questions as a table</summary><div class="scroll" id="all-table" tabindex="0" role="region" aria-label="All cities and questions as a table"></div></details>
+ </div>
+</section>
+
+<section id="true" data-needs="live" hidden>
+ <div class="wrap">
+  <div class="intro"><h2>Did it come true?</h2><p>There are two ways to answer, and they are not worth the same. The first counts only what was put on record before the weather answered. The second goes over past days afterwards.</p></div>
+  <div class="record">
+   <h3>Written down before the answer</h3>
+   <div class="record-grid">
+    <div id="before-sum"></div>
+    <div><h4>Her error against the usual frequency, by question</h4><div id="before-asks"></div><p class="soft small">Bars to the left mean that her error was smaller. Bars to the right mean that the usual frequency did better.</p></div>
+   </div>
+   <div class="ledger">
+    <h4>One look at a time</h4>
+    <div class="picks"><label>Look <select id="ledger-look"></select></label><label>Question <select id="ledger-ask"></select></label></div>
+    <p id="ledger-sum" aria-live="polite"></p>
+    <p class="soft small">The dark dot is what happened: at the right end if it did, at the left end if it did not.</p>
+    <div id="ledger"></div>
+   </div>
+  </div>
+  <div class="recount">
+   <h3>Counted afterwards</h3>
+   <div class="recount-grid"><div><p>At every look her whole life since birth is computed again from the airport reports. In it she knows only what could be known at each moment. But nobody had written these forecasts down beforehand, so this shows what she would have said and not what she foretold.</p><p id="after-sum"></p></div>
+   <div><h4>Average error by day, smaller is better</h4><div id="after-chart" class="chart"></div><details><summary>The same as a table</summary><div class="scroll" id="after-table" tabindex="0" role="region" aria-label="Average error by day, smaller is better"></div></details></div></div>
+  </div>
+  <p class="caution">These are few days, and neighbouring cities share their weather. The live part is a display and not a proof. The <a href="#exams">exams</a> had their pass marks written down first.</p>
+ </div>
+</section>
+
+<section id="food" data-needs="live" hidden>
+ <div class="wrap">
+  <div class="intro"><h2>What she lives on</h2><p>Every city began with 15 units of food and can store up to 30. On each question she says whether it is more or less likely here than on average. Being right about something rare feeds her most. A city whose store runs empty falls silent for good.</p></div>
+  <p id="food-big" class="say"></p>
+  <div class="two">
+   <div><h3>Where the food came from and where it went</h3><div id="food-sum"></div><p class="soft small" id="food-note"></p></div>
+   <div><h3>Food in all stores since birth</h3><div id="food-line" class="chart"></div><details><summary>The same as a table</summary><div class="scroll low" id="food-table" tabindex="0" role="region" aria-label="Food in all stores since birth"></div></details></div>
+  </div>
+  <h3>Food by city now</h3><p class="soft small">The small line in each bar marks the 15 units a city began with.</p><div id="food-cities"></div>
+ </div>
+</section>
+
+<section id="learn">
+ <div class="wrap">
+  <div class="intro"><h2>How she learns</h2><p>Nobody told her what rain looks like before it comes. She gets readings, an answer some hours later, and a bill for every thought.</p></div>
+  <ol class="steps"><li><b>Look</b><p>At each airport she reads temperature, dew point, pressure, wind, visibility, clouds and rain, now and up to 48 hours back, with the hour and the day of the year.</p></li><li><b>Say</b><p>She answers eight questions about the next 3 to 24 hours with a chance from 0 to 100%.</p></li><li><b>Wait</b><p>The weather answers, and food comes or goes.</p></li><li><b>Think</b><p>She makes up short ideas, such as “rain is more likely if visibility has dropped over the last three hours”. An idea stays only if it keeps explaining something at different times.</p></li><li><b>Pay</b><p>Each idea she tries and each memory she carries costs food. At birth she decided herself how much to think and how much to remember.</p></li></ol>
+  <div class="ideas" data-needs="live" hidden>
+   <h3>What she has worked out</h3><p>Her ideas can be read. Those about the same reading add up to a line: how far that reading moves the chance up or down. She found the steps herself.</p><p id="mind"></p>
+   <div class="picks"><label>Question <select id="ideas-ask"></select></label></div>
+   <p id="ideas-count" class="soft"></p>
+   <div id="ideas" class="three"></div>
+  </div>
+ </div>
+</section>
+
+<section id="life">
+ <div class="wrap">
+  <div class="intro"><h2>A recorded life and a body, in 3D</h2><p>This is another part of the project and it is not connected to the weather part above. An agent of the same name, following hand-written rules, made 3,092 moves in a small world that we had made up. Each move can be computed again from her birth. Beside it ran a large body, which we later took apart. The shapes are our drawing. The moves and the links are real.</p></div>
+  <div class="stage waiting" id="stage">
+   <div class="view" id="view">
+    <canvas id="gl" tabindex="0" role="img" aria-label="3D view. Drag to turn it. With the keyboard, use the arrow keys to turn and plus or minus to zoom. The text beside it tells the same story."></canvas>
+    <img id="still" src="img/body.jpg" alt="" width="1280" height="809" loading="lazy" hidden>
+    <div id="labels" class="blank" aria-hidden="true"></div>
+    <p id="life-note" class="life-note"><span class="js-only">Loading the recorded life…</span></p>
+    <div class="view-tools"><button type="button" id="zoom-in" aria-label="Zoom in" title="Zoom in">+</button><button type="button" id="zoom-out" aria-label="Zoom out" title="Zoom out">−</button><button type="button" id="full" aria-label="Full screen" title="Full screen" data-exit="Leave full screen"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 6V2h4M10 2h4v4M14 10v4h-4M6 14H2v-4"/></svg></button></div>
+   </div>
+   <div class="tale">
+    <div class="jump"><button type="button" id="to-life">Her life</button><button type="button" id="to-body">Her body</button></div>
+    <div id="story" aria-live="polite"><h3 id="title"></h3><div id="text"></div></div>
+    <div id="acts"></div><p id="result" aria-live="polite"></p>
+    <div id="card" hidden><label>Organ <select id="organ"></select></label><div id="about"></div></div>
+    <div class="turn"><button type="button" id="prev">Back</button><button type="button" id="next">Next</button><span id="where"></span></div>
+   </div>
+   <div class="time" id="time">
+    <div class="gauges"><span><b id="energy"></b> <small id="energyL"></small></span><span><b id="tick"></b> <small id="tickL"></small></span><span class="marks" id="key"><i class="m-a"></i>food, kind A <i class="m-b"></i>food, kind B <i class="m-p"></i>poisonous now, she can’t see this</span></div>
+    <div class="track"><div class="ctl"><button type="button" id="play"></button><button type="button" id="speed"></button></div><div id="wrap"><canvas id="chart"></canvas><input id="seek" type="range" min="0" step="1" aria-label="Tick"></div></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section id="exams">
+ <div class="wrap">
+  <div class="intro"><h2>Ten exams on real weather</h2><p>In December 2026 the weather part of her sat ten exams on hourly records of 87 US airports. The pass marks were set before each run, on cities or years nobody had opened. She passed seven in full and two in part, and failed one.</p></div>
+  <ol class="exams">
+   <li class="part"><div><b>Can she understand real weather at all?</b><p>As she was, she lost to an answer that never changes in all 12 cities. The repaired version beat it.</p></div><span class="verdict">In part</span></li>
+   <li class="fail"><div><b>Is one memory for all cities better than one for each?</b><p>Not in the eight cities of this exam.</p></div><span class="verdict">Failed</span></li>
+   <li class="part"><div><b>Does a memory of home help?</b><p>Yes. But a newborn learned nothing more in her first two years.</p></div><span class="verdict">In part</span></li>
+   <li class="pass"><div><b>Can she build senses of her own from raw readings?</b><p>Yes. With two looks a day they did better than the signs we had made for her.</p></div><span class="verdict">Passed</span></li>
+   <li class="pass"><div><b>Are children born with those senses?</b><p>A newborn knew about as much as a child born empty knew after two years.</p></div><span class="verdict">Passed</span></li>
+   <li class="pass"><div><b>Can forecasts of rain feed her?</b><p>47% of the children lived for a year. Of those that knew only the usual weather, none did.</p></div><span class="verdict">Passed</span></li>
+   <li class="pass"><div><b>Does one mind in twelve cities learn before it starves?</b><p>28% of the cities still had food after a year, against 4% with twelve separate minds.</p></div><span class="verdict">Passed</span></li>
+   <li class="pass"><div><b>Does it help to feel all the instruments at once?</b><p>Yes. Half a day ahead or more, 84% of the weight that a city gives to others goes to cities further west.</p></div><span class="verdict">Passed</span></li>
+   <li class="pass"><div><b>If thinking costs food, can she decide how much to think?</b><p>Her own choice beat the best of our 480 fixed schedules. Four of them together, one for each range of prices, did as well as she did.</p></div><span class="verdict">Passed</span></li>
+   <li class="pass"><div><b>Does a family keep what it understood?</b><p>Yes, under a new rule: old families change their minds more carefully.</p></div><span class="verdict">Passed</span></li>
+  </ol>
+  <p><a href="https://github.com/DmitrL-dev/polaris/blob/main/research/weather/README.md">Programs, pass marks and every row of the results</a> <span class="soft">(protocols in Russian)</span></p>
+  <div class="two rivals">
+   <div><h3>How good is that?</h3><p>Not as good as a weather service. We compared one question, rain in the next six hours, at the same 12 airports and moments. The Service's forecast was already six hours old, while she saw the instruments of that moment. One means always right, zero means no better than a constant answer.</p>
+    <dl class="bars"><dt>US National Weather Service, automated forecast</dt><dd><span class="bar v454"></span><b>0.454</b></dd><dt>Zvezdochka</dt><dd><span class="bar mine v310"></span><b>0.310</b></dd></dl>
+    <p class="soft small">Ordinary regression on the same readings is also still a little more accurate: 0.268 against her 0.252 in the exam on senses.</p></div>
+   <figure><img src="img/west-en.jpg" alt="Map of the United States with 22 cities as stars. Lines show which cities each one listens to when it looks half a day ahead or more. Most lines come from the west." width="1400" height="788" loading="lazy" decoding="async"><figcaption class="soft">Nobody told her where the cities are. Half a day ahead or more, she listens mostly to the west, where much of this weather comes from.</figcaption></figure>
+  </div>
+ </div>
+</section>
+
+<section id="check">
+ <div class="wrap">
+  <div class="intro"><h2>Check it yourself</h2><p>The code, the protocols, the tables and the failures are on GitHub. The most useful thing you can send us is a run on your own computer, whether or not it matches.</p></div>
+  <div class="three checks">
+   <div><h3>Two minutes, nothing to build</h3><p>Checks one exported decision of the recorded life and the list of files. Needs <code>git</code> and <code>jq</code>.</p><div class="code"><pre tabindex="0"><code>git clone https://github.com/DmitrL-dev/polaris.git
+cd polaris
+jq -e -f check-excerpt.jq node9/decision.json
+shasum -a 256 -c SHA256SUMS</code></pre><button type="button" class="copy" data-done="Copied">Copy</button></div></div>
+   <div><h3>One weather exam</h3><p>Downloads 57 MB of hourly tables, builds the program, repeats the first exam and compares every row with ours. Needs <code>rustc</code> 1.82 or newer.</p><div class="code"><pre tabindex="0"><code>cd polaris/research/weather
+./data/fetch.sh packed
+./rerun.sh first</code></pre><button type="button" class="copy" data-done="Copied">Copy</button></div></div>
+   <div><h3>The whole recorded life</h3><p>Computes all 3,092 moves from birth and compares them with the archive. Needs Linux on x86-64 and Rust. It took about 21 minutes on our server.</p><div class="code"><pre tabindex="0"><code>cd polaris
+bash run-forecast.sh</code></pre><button type="button" class="copy" data-done="Copied">Copy</button></div></div>
+  </div>
+  <p><a href="https://github.com/DmitrL-dev/polaris/issues/new/choose">Report your run</a></p>
+ </div>
+</section>
+
+<section id="limits">
+ <div class="wrap">
+  <h2>What this does not show</h2>
+  <ul class="limits"><li><b>She does not beat a weather service.</b> For decisions about real weather, use a real forecast.</li><li><b>The live part is a demonstration.</b> It is not one of the exams. It starts from learned experience that is not published, so you cannot repeat this exact run.</li><li><b>The parts are separate.</b> The weather part, the recorded agent and her body are not connected to one another.</li><li><b>Only the weather is real.</b> The questions, the food and the prices are ours, and all cities are in one country.</li><li><b>Some evidence is private.</b> The body and the original archive are not published. For them you can read the method and the tables, but you cannot rerun them.</li><li><b>The words are working names.</b> Birth, life, food, thought, memory and body stand for data and records. We make no claim of consciousness, feelings, general intelligence or artificial life.</li></ul>
+ </div>
+</section>
+</main>
+
+<footer>
+ <div class="wrap">
+  <ul class="links"><li><a href="https://github.com/DmitrL-dev/polaris">Code and data on GitHub</a></li><li><a href="https://github.com/DmitrL-dev/polaris/blob/main/research/README.md">All studies</a></li><li><a href="https://github.com/DmitrL-dev/polaris/blob/main/docs/FAQ.md">Questions and answers</a></li><li><a href="../LICENSE">Licence</a></li></ul>
+  <p>Polaris is source-available under MITNC-1.0, © 2026 Polaris contributors. The licence excludes some parties and is not an open source licence.</p><p>Hourly records come from GHCNh of NOAA, <a href="https://doi.org/10.25921/jp3d-3v19">doi:10.25921/jp3d-3v19</a>. The live part reads public weather reports of airports. The typeface is Onest, under the SIL Open Font License.</p><p>This site sets no cookies and asks nothing of other sites.</p>
+  <fieldset class="theme js-only"><legend>Appearance</legend><label><input type="radio" name="theme" value="">As on my device</label><label><input type="radio" name="theme" value="light">Light</label><label><input type="radio" name="theme" value="dark">Dark</label></fieldset>
+ </div>
+</footer>
+<div id="tip" role="status" hidden></div>
+<script type="application/json" id="words">{"alaska":"Alaska","hawaii":"Hawaii","life_error":"The recorded life could not be loaded. Reload the page to try again.","life_nogl":"Your browser has no WebGL 2, so you see a still picture. The story, the buttons and the timeline work as usual.","cities":{},"asks":["Rain within 6 hours","Rain in 12 to 24 hours","Overcast in 12 hours","Higher pressure in 12 hours","Wind from the south in 12 hours","Windier in 6 hours","Warmer in 3 hours","Warmer in 24 hours"],"what":["Rain or snow in any hourly report between {from} and {to}.","Rain or snow in any hourly report between {from} and {to}.","Clouds over at least six eighths of the sky at {to}.","Higher air pressure at {to} than at {look}.","Wind from the southern half of the compass at {to}.","Stronger wind at {to} than at {look}.","A higher temperature at {to} than at {look}.","A higher temperature at {to} than a day before."],"due":"The answer comes at {to}, {rel}.","past":"The answer was due at {to}, {rel}.","past_next":"It is counted at the next look.","sure":["almost certainly not","probably not","rather not","could go either way","rather yes","probably yes","almost certainly yes"],"bold_now":"Her boldest forecast right now","bold_then":"Her boldest forecast at that look","bold_note":"This page picks the open forecast that is furthest from what is usual.","bold_note_then":"This page picks the forecast that was furthest from what is usual.","she_says":"She says","usual":"Usual here","says_word":"In words: {word}.","never":"never","always":"always","fresh":"Up to date","late":"Late","old":"Not live","none":"No live data","last":"Last look","next":"Next look","written":"put on record {time}","at_you":"{time} your time","soon":"any minute now","late_p":"A new look was due {rel} and has not reached this page. Everything below is from the last one.","old_p":"This file is {age} old. Nothing below is a forecast for today. It shows what she said at her last look on {date}.","none_h":"There is no live file at the moment","none_p":"The page could not read her latest forecasts, so it shows none. It tries again every ten minutes. Her recorded life, the exams and the rest of the page do not need the file.","broken_p":"The live file is damaged or has a form this page does not know, so it shows no forecasts. It tries again every ten minutes.","again":"Could not read the file again at {time}. This is the copy read before.","now_h":"What she says now","now_h_old":"What she said on {date}","col_city":"City","col_she":"She says","col_usual":"Usual","col_question":"Question","col_what":"What happened","col_mark":"Closer","col_answers":"Answers","col_day":"Day","col_error_she":"Her error","col_error_usual":"Error of the usual","col_food":"Food","col_when":"Look","happened":"happened","not":"did not happen","waiting":"no answer yet","missing":"no report","she_closer":"she was closer","usual_closer":"the usual was closer","same":"level","say_row":"{city}: she says {p}, usual {u}","food_of":"Food in store: {food} of {full}","silent":"The store of this city is empty. She no longer looks from here.","before_p":"Since {date} she has put {written} forecasts on record before the hour of the answer. {n} of them have been answered so far.","before_none":"None of the forecasts on record has been answered yet.","closer_big":"{share}","closer_p":"of her forecasts were closer to the truth than the usual frequency: {closer} of {n}.","error_less":"Her error is {share} smaller than that of the usual frequency.","error_more":"Her error is {share} larger than that of the usual frequency.","error_note":"Error is the squared distance between the stated chance and what happened, on average.","lead_note":"She looks at 0, 6, 12 and 18 hours UTC, and the forecasts are saved some minutes later. The first batch was saved about two hours after the look.","less":"smaller","more":"larger","bar":"{ask}: her error is {share} {word} than that of the usual frequency, {n} answers","ledger_sum":"Saved {wrote}. Answered: {n}. She was closer in {closer}.","ledger_wait":"Saved {wrote}. No answers yet.","after_sum":"{n} answers on {days} days. She was closer in {share}, and her error was {less} smaller than the usual one.","after_sum_more":"{n} answers on {days} days. She was closer in {share}, and her error was {less} larger than the usual one.","she":"she","usual_line":"usual frequency","sum":["At birth","Earned by forecasts","Went on living","Went on thinking and remembering","In the stores now"],"sum_note":"Living costs each city 0.2 units every six hours. Food that no longer fits a full store is counted here too.","food_big":"{have} units in all stores, {eaten} earned and {paid} paid for thoughts and memories since {date}.","mind":"She was born on {date} with {first} ideas, which nine earlier generations had drawn from the weather of 2017 to 2025. Now she holds {thoughts} and remembers {looks} looks.","kinds":["Temperature","Dew point","Pressure","Wind from the east","Wind from the south","Wind speed","Visibility","Cloud cover","Rain","Hour by the sun","Day of the year"],"units":["°C","°C","hPa","m/s","m/s","m/s","km","eighths","mm","",""],"ago":["now","3 hours ago","6 hours ago","12 hours ago","24 hours ago","48 hours ago"],"change":"{kind}: change from {then} to {now}","reading":"{kind}, {when}","up":"more likely","down":"less likely","idea_tip":"{from} to {to}: {shift} points","ideas_count":"{n} ideas about this question. These are the weightiest that stand on one reading.","tip_day":"{day}: she {she}, usual {usual}","tip_food":"{time}: {food} units"}</script>
+<script type="module" src="js/site.js"></script>
+</body>
+</html>

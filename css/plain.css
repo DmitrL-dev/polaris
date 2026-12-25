@@ -1,0 +1,2 @@
+/* Read only when scripts are off: everything as one long page. */
+html,body{height:auto;overflow:auto}.top,#hero,.low{position:static;transform:none;width:auto}main{padding:24px 28px;max-width:760px}#sky,#ring,#names,.low,.shut,#ideas{display:none}.plain{position:static;padding:0;text-align:left;display:block;margin:20px 0}#about{display:block;position:static;max-height:none;margin:0 auto 40px 8px}
