@@ -25,6 +25,7 @@ Every claim made on the front page is listed here with its conditions, its evide
 | Virtual clocks give one body on two architectures, unlike the historical one | Initial body, synthetic time, fixed tie rule | Private | [FORECAST](../FORECAST.md#private-body-check) |
 | One nanosecond changes the body hash and not the decision | First tick of the diagnostic model | Private | [Below](#the-body-and-the-clock) |
 | Ten exams of an organ that learns, on real weather: seven passed in full, two in part, one failed | Hourly records of 87 airports. The tables are a file of release v0.2.0 and can also be made from the files of NOAA | Public | [Exams](../research/weather/README.md) |
+| Ideas of imagined visitors brought the organ 2.4% more food in a year, after a first run that failed | The same tables, 20 cities, the year 2025. Real visitors may bring better or worse ideas | Public | [Ideas](../research/ideas/README.md) |
 | A CPU limit changes `Substrate` on five of six ticks and no action | One pair of runs, ticks 634–639 | Exported values are public | [Timing](../timing/DECISIONS.md) |
 
 The public forecast proves that this program and these inputs give this sequence. That the sequence equals the archive is our report, because the archive is private.
@@ -117,6 +118,7 @@ The graph's full output, including the action Move(3), was the same in all four 
 | Both public experiments from a clean clone of `54b04e9` | Dot, a second AI operator | The same VPS | Digests match |
 | Graph forecast | First operator | macOS ARM64 | Same output, byte for byte |
 | Ten exams on real weather, `paid` with one lineage of twelve | First operator | Linux x86-64 server | Every row the same |
+| Wishes, both contests of ideas and the trial before them, with one lineage of twelve raised anew | First operator | Linux x86-64 server | Every row the same |
 | Independent operator on separate hardware | | | **Open** |
 
 This is a repeat by another member of the same effort. It is not an independent scientific review. If you complete the last row, please [tell us](../CONTRIBUTING.md#report-a-reproduction).

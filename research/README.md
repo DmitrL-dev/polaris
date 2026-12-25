@@ -25,6 +25,12 @@ sat its first [ten exams on real weather](weather/README.md). They have their ow
 the programs, our results and a script. You can repeat them on `main` with `rustc`, a few
 common command-line tools and a 57 MB download of hourly tables.
 
+## Wishes and ideas
+
+These are the trials behind [her page](https://dmitrl-dev.github.io/polaris/), where people bring
+ideas about the weather: [what she wants, and whether ideas feed her](ideas/README.md). One of the
+scored runs failed, and it is there too. They use the same tables of the weather as the exams.
+
 ## Where the code is
 
 The decision code on `main` is unchanged, and so are the digests that the launchers

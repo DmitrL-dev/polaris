@@ -71,7 +71,7 @@ Across 13 swaps it ate poison 10 times in 660 harvests, never twice between two 
 
 ## Beyond the recording
 
-One recorded life cannot say how other lives would go. Five later studies asked, and some answers are unflattering. [Watch the recorded life and 256 others in 3D](https://dmitrl-dev.github.io/polaris/).
+One recorded life cannot say how other lives would go. Five later studies asked, and some answers are unflattering. [Watch the recorded life and 256 others in 3D](https://dmitrl-dev.github.io/polaris/first/).
 
 - **The recording stops shortly before a death.** In its last 64 ticks the agent harvested nothing. One layer kept replacing the search for food with waiting. We continued the run. The agent used up its energy, ate poisoned food with 2 units left and died at tick 3,208, which is 116 ticks after the recording ends. [Details](research/INQUIRY_FIX_RESULT.md)
 - **This life was a rare one.** Of 256 agents born into new worlds with the same settings, 39 were alive at tick 1,200. [Details](research/HUNGRY_WORLD_RESULT.md)
@@ -115,16 +115,16 @@ In this build the graph sets the body's energy, but the body's drive ranking is 
 
 ## Inside the body
 
-<p><a href="https://dmitrl-dev.github.io/polaris/"><img src="assets/anatomy-en.jpg" width="100%" alt="Transparent star with 36 labelled organs around a neural field, joined by nerves: thought at the top, memory on the right, self and senses on the left, energy and drives below."></a></p>
+<p><a href="https://dmitrl-dev.github.io/polaris/first/"><img src="assets/anatomy-en.jpg" width="100%" alt="Transparent star with 36 labelled organs around a neural field, joined by nerves: thought at the top, memory on the right, self and senses on the left, energy and drives below."></a></p>
 
-Later we took the body apart to see which of its 232 parts do anything. The star and the positions are our drawing. The links are measured or built. [Open the 3D page](https://dmitrl-dev.github.io/polaris/) to turn the body, wake it and pick an organ.
+Later we took the body apart to see which of its 232 parts do anything. The star and the positions are our drawing. The links are measured or built. [Open the 3D page](https://dmitrl-dev.github.io/polaris/first/) to turn the body, wake it and pick an organ.
 
 - **It had slept through the whole recording.** It received only zeros, and its energy scale did not fit the world. Its own instruments still showed 100% accuracy, because an empty field makes no errors.
 - **Awake, more of it is connected.** We found 28 links between parts asleep and 103 awake. Even then 54 parts are busy while no other part reacts to them.
 - **It can hear its own life.** Its last action can be read from the state of the body in 96% of cases, where guessing gives 17%. It cannot foresee that life yet.
 - **One organ learns from its mistakes.** It takes over the memory of poison in a test on 64 new worlds. Mean life rises from 41 ticks to 171. A plain note of the last meal still does better, with 249.
 
-<p><a href="https://dmitrl-dev.github.io/polaris/"><img src="assets/asleep-awake-en.jpg" width="100%" alt="The same body twice. Asleep, the field is dark and 28 links are drawn. Awake, the field is lit and there are 103 links."></a></p>
+<p><a href="https://dmitrl-dev.github.io/polaris/first/"><img src="assets/asleep-awake-en.jpg" width="100%" alt="The same body twice. Asleep, the field is dark and 28 links are drawn. Awake, the field is lit and there are 103 links."></a></p>
 
 The recorded actions never used the body, so they are unchanged. The body is not public, so these runs cannot be repeated outside the project. [Method, tables and limits](research/BODY_RESULT.md)
 
@@ -140,6 +140,8 @@ Another organ learns how the world works. It had passed every exam in worlds tha
 - **It decides how much to think.** When every thought costs food, its own choice beat the best of 480 fixed schedules that we had tried.
 
 Seven exams passed in full and two in part. One failed: in eight cities a memory shared by all was no better than a separate one in each. The automated forecast of the US National Weather Service is far better at rain in the next six hours, the one question we compared. Ordinary regression on the same readings is also still more accurate, and four of our schedules, one for each range of prices, did as well as the organ's own choice. Where thinking costs food, it understood about as much as the usual weather of the month and hour would tell. The organ is tested alone and is not connected to the recorded agent. You can repeat these exams with `rustc` and a 57 MB download. [All ten, with programs and results](research/weather/README.md)
+
+**She now lives in the present, and people can teach her.** On [her page](https://dmitrl-dev.github.io/polaris/) this organ forecasts the weather of 20 cities every six hours and eats only when it is right. Anyone may bring an idea, such as "in Honolulu, when the pressure has dropped since yesterday, rain is more likely than she thinks". After every look the new ideas are judged on nine years of real weather, and the best one enters her mind. In our trial with imagined visitors such ideas brought her 2.4% more food in a year. An earlier run had failed, and we have not proven that a right idea is a better beginning for new ones than none. [What she wants, and whether ideas feed her](research/ideas/README.md)
 
 ## What is reproduced, and under which conditions
 
@@ -222,6 +224,7 @@ A matching digest shows that your run gives our result. It cannot prove where th
 | [Research notes](docs/RESEARCH.md) | The question, the method and what remains open |
 | [Studies](research/README.md) | Studies beyond the recording, with protocols, data and failures |
 | [Exams on real weather](research/weather/README.md) | Ten exams of an organ that learns how its world works, and a script that repeats them. The protocols are in Russian |
+| [Wishes and ideas](research/ideas/README.md) | Which gift she takes, whether ideas of visitors feed her, the run that failed, and a script that repeats the trials. The protocols are in Russian |
 | [FAQ](docs/FAQ.md) | Short answers to sceptical questions |
 | [Forecast](FORECAST.md) · [Body audit](BODY_AUDIT.md) · [Release review](REVIEW.md) | The original technical reports |
 | [Node 9 reports](node9/) · [Timing](timing/) | The two smaller experiments. Node 9 protocols are in Russian |

@@ -1,0 +1,169 @@
+place	question	ate	weight	sure before	sure in 2025	food of the best	explains	food of a middling one	proven of 1500	idea
+New York	rain within 6h	0.0424	-0.090	14.9	+5.6	+0.0001	+0.0090	+0.0006	293	pressure 6h ago - pressure < -0.3
+New York	rain in 12-24h	0.0180	-0.223	10.8	+8.2	+0.0027	+0.0138	-0.0004	113	wind from east 3h ago < -2.8 and wind - wind 24h ago > 2.6
+New York	warmer in 24h	0.0284	-0.211	10.6	+3.2	+0.0015	+0.0060	+0.0011	180	temperature - temperature 12h ago > 4.0 and visibility < 16.1
+New York	pressure up in 12h	0.0521	+0.285	15.1	+5.3	+0.0025	+0.0170	+0.0009	680	pressure 3h ago - pressure 6h ago > 0.9 and wind 3h ago < 10.3
+New York	south wind in 12h	0.0338	-0.239	14.0	+4.2	+0.0011	+0.0128	+0.0017	205	hour of the sun > 13.1 and visibility 12h ago > 4.8
+New York	covered in 12h	0.0311	-0.200	11.9	+4.3	+0.0015	+0.0184	-0.0012	609	wind from east 12h ago - wind from east > -0.0 and pressure 3h ago < 1017.0
+New York	windier in 6h	0.0445	+0.160	14.7	+4.5	+0.0025	+0.0186	+0.0032	724	temperature 3h ago < 22.2 and hour of the sun > 1.1
+New York	warmer in 3h	0.0495	-0.639	55.8	+17.5	+0.0172	+0.1376	-0.0016	313	hour of the sun < 1.1
+Denver	rain within 6h	0.0236	+0.088	15.2	+4.7	-0.0013	+0.0116	-0.0011	1008	wind from east < -1.4
+Denver	rain in 12-24h	0.0108	-0.182	9.0	+7.8	+0.0010	+0.0083	+0.0007	161	visibility 24h ago < 16.1 and temperature 12h ago - temperature < -15.0
+Denver	warmer in 24h	0.0433	-0.299	12.5	+4.0	-0.0002	+0.0108	-0.0001	187	pressure < 1004.0
+Denver	pressure up in 12h	0.0347	+0.252	14.3	+5.5	+0.0028	+0.0366	-0.0015	478	wind from south < -1.2
+Denver	south wind in 12h	0.0174	-0.362	19.3	+6.7	+0.0064	+0.0361	+0.0002	471	rain 24h ago - rain 12h ago < 0.0 and hour of the sun < 5.0
+Denver	covered in 12h	0.0248	+0.228	11.9	+5.4	+0.0042	+0.0222	-0.0031	356	hour of the sun < 5.0
+Denver	windier in 6h	0.0396	+0.314	25.0	+10.1	+0.0049	+0.0320	+0.0022	780	visibility 6h ago - visibility 12h ago < 0.0 and wind < 3.1
+Denver	warmer in 3h	0.0969	+0.192	20.5	+8.7	-0.0011	+0.0475	-0.0005	805	wind from south > 0.9 and visibility 3h ago < 16.1
+Miami	rain within 6h	0.0316	-0.100	13.4	+8.4	+0.0011	+0.0292	+0.0002	615	dew point 6h ago < 22.2 and rain 6h ago < 0.0
+Miami	rain in 12-24h	0.0134	-0.228	12.8	+6.3	+0.0070	+0.0385	+0.0072	426	visibility 3h ago - visibility 6h ago < 0.0 and day of the year < 111.0
+Miami	warmer in 24h	0.0076	+0.364	16.1	+5.7	+0.0053	+0.0248	+0.0024	357	temperature - temperature 48h ago < -1.7 and rain 48h ago - rain 12h ago < 0.0
+Miami	pressure up in 12h	0.0264	+0.266	16.7	+6.2	+0.0055	+0.0462	+0.0004	684	pressure 3h ago - pressure 24h ago > 0.2
+Miami	south wind in 12h	0.0414	-0.421	19.0	+7.6	+0.0091	+0.0805	+0.0034	1129	rain 6h ago < 0.0 and wind from east 12h ago < 0.0
+Miami	covered in 12h	0.0298	-0.271	17.4	+10.1	+0.0141	+0.0720	-0.0001	611	hour of the sun > 6.6 and rain 6h ago < 0.0
+Miami	windier in 6h	0.0571	-0.514	30.2	+8.5	+0.0037	+0.0737	+0.0010	1092	hour of the sun < 0.6
+Miami	warmer in 3h	0.0844	+0.272	39.2	+16.4	-0.0007	+0.0780	-0.0078	1212	pressure - pressure 3h ago > 0.0
+Seattle	rain within 6h	0.0539	-0.193	25.5	+13.3	+0.0006	+0.0234	+0.0002	879	sky 3h ago < 4.0 and pressure 3h ago > 1018.2
+Seattle	rain in 12-24h	0.0375	-0.361	16.0	+5.2	+0.0028	+0.0234	+0.0037	481	pressure - pressure 48h ago > -2.8 and temperature 12h ago > 17.2
+Seattle	warmer in 24h	0.0179	-0.274	18.9	+8.2	+0.0054	+0.0533	+0.0033	1152	wind from south - wind from south 12h ago > 0.0 and visibility 3h ago < 16.1
+Seattle	pressure up in 12h	0.0351	+0.335	25.5	+8.4	+0.0076	+0.0968	+0.0038	1218	visibility 48h ago < 16.1 and pressure - pressure 3h ago > -0.6
+Seattle	south wind in 12h	0.0318	-0.402	17.1	+7.1	+0.0108	+0.1122	+0.0031	904	visibility 12h ago < 16.1 and pressure > 1018.7
+Seattle	covered in 12h	0.0370	-0.337	19.8	+6.0	+0.0029	+0.0357	+0.0011	998	hour of the sun < 9.8 and rain 6h ago < 0.0
+Seattle	windier in 6h	0.0483	-0.172	15.6	+8.0	+0.0022	+0.0339	-0.0012	833	wind > 3.1
+Seattle	warmer in 3h	0.0841	-0.275	29.3	+9.7	+0.0000	+0.0195	+0.0049	435	temperature 12h ago - temperature 3h ago < -5.5 and sky 24h ago - sky < 6.0
+Phoenix	rain within 6h	0.0078	+0.099	37.9	+13.5	-0.0016	+0.0685	+0.0002	1212	wind from south 48h ago < 2.3 and sky < 4.0
+Phoenix	rain in 12-24h	0.0025	+0.147	18.7	+7.1	+0.0006	+0.0566	+0.0002	953	wind from east 3h ago < -0.8
+Phoenix	warmer in 24h	0.0158	+0.366	11.0	+4.1	+0.0032	+0.0143	+0.0000	221	pressure 3h ago > 1008.6 and pressure 24h ago < 1008.4
+Phoenix	pressure up in 12h	0.0560	-0.549	31.1	+10.6	+0.0210	+0.1430	+0.0069	832	temperature 12h ago > 31.1
+Phoenix	south wind in 12h	0.0071	-0.310	20.7	+5.6	-0.0001	+0.0307	-0.0011	1062	wind from south > 0.0 and pressure 48h ago < 1015.2
+Phoenix	covered in 12h	0.0313	+0.209	13.7	+3.6	+0.0013	+0.0186	-0.0021	974	dew point 12h ago > -1.7
+Phoenix	windier in 6h	0.0409	-0.329	33.9	+10.8	+0.0125	+0.0749	+0.0081	1159	dew point 24h ago - dew point 6h ago < 5.6 and wind > 2.1
+Phoenix	warmer in 3h	0.1019	-0.240	86.9	+27.1	+0.0000	+0.0412	+0.0000	618	temperature - temperature 12h ago > 5.6 and rain 12h ago < 0.0
+Fairbanks	rain within 6h	0.0294	-0.082	13.3	+4.5	+0.0037	+0.0117	+0.0002	564	wind from south 24h ago < 0.0 and sky < 7.0
+Fairbanks	rain in 12-24h	0.0063	+0.498	9.2	+3.1	+0.0026	+0.0187	+0.0013	246	dew point 12h ago - dew point < 0.0 and rain - rain 12h ago > 0.0
+Fairbanks	warmer in 24h	0.0144	-0.306	18.2	+3.7	-0.0013	+0.0194	+0.0015	1170	dew point 48h ago < 10.0 and temperature 6h ago - temperature < 2.8
+Fairbanks	pressure up in 12h	0.0348	+0.514	24.2	+5.5	+0.0069	+0.0315	-0.0012	886	pressure - pressure 3h ago > 0.6
+Fairbanks	south wind in 12h	0.0180	+0.316	14.9	+4.3	+0.0004	+0.0166	+0.0016	520	hour of the sun < 2.1
+Fairbanks	covered in 12h	0.0310	-0.311	13.4	+5.7	+0.0015	+0.0365	+0.0019	960	wind from east > 0.0
+Fairbanks	windier in 6h	0.0233	-0.358	32.9	+8.6	+0.0043	+0.0603	+0.0015	1306	rain 6h ago < 0.0 and wind > 0.0
+Fairbanks	warmer in 3h	0.0438	-0.179	13.5	+5.4	+0.0110	+0.0288	+0.0052	706	hour of the sun < 8.1
+Honolulu	rain within 6h	0.0115	+0.097	12.7	+3.1	-0.0006	+0.0108	-0.0019	652	temperature < 25.6 and rain 3h ago - rain > -0.3
+Honolulu	rain in 12-24h	0.0016	-0.222	12.0	+4.7	+0.0017	+0.0126	+0.0039	235	temperature 6h ago > 29.4
+Honolulu	warmer in 24h	0.0056	+0.557	26.2	+8.9	+0.0230	+0.0959	+0.0025	919	rain 48h ago < 0.0 and temperature - temperature 48h ago < -1.1
+Honolulu	pressure up in 12h	0.0387	+0.583	31.7	+12.1	+0.0284	+0.1564	+0.0093	928	temperature 12h ago - temperature 3h ago < -2.3 and visibility 24h ago < 16.1
+Honolulu	south wind in 12h	0.0133	+0.520	24.8	+7.3	+0.0058	+0.0878	+0.0037	1098	hour of the sun < 1.5
+Honolulu	covered in 12h	0.0240	+0.192	12.0	+3.1	-0.0029	+0.0065	-0.0067	991	sky 3h ago - sky 48h ago < -2.0
+Honolulu	windier in 6h	0.0701	+0.375	28.9	+10.0	+0.0035	+0.0680	+0.0001	747	temperature - temperature 3h ago > 0.6
+Honolulu	warmer in 3h	0.0679	+0.234	56.1	+14.8	-0.0030	+0.1201	-0.0007	875	hour of the sun > 1.5
+Chicago	rain within 6h	0.0331	-0.076	12.8	+4.8	+0.0009	+0.0112	+0.0004	278	pressure 12h ago - pressure < 0.9
+Chicago	rain in 12-24h	0.0138	-0.166	7.8	+2.6	+0.0005	+0.0039	-0.0005	56	wind from east - wind from east 6h ago < 0.0 and wind from south - wind from south 24h ago < -2.1
+Chicago	warmer in 24h	0.0335	-0.230	8.7	+1.7	+0.0021	+0.0015	+0.0027	570	temperature 3h ago < 11.1 and sky 3h ago > 7.0
+Chicago	pressure up in 12h	0.0393	+0.316	18.1	+6.3	+0.0019	+0.0388	+0.0023	881	hour of the sun < 0.1 and dew point < 19.4
+Chicago	south wind in 12h	0.0347	-0.249	11.4	+1.9	+0.0014	+0.0008	+0.0014	262	sky 6h ago > 2.0 and wind from south < -2.4
+Chicago	covered in 12h	0.0294	-0.203	10.7	+4.1	+0.0008	+0.0139	+0.0018	705	day of the year > 177.0 and hour of the sun > 6.1
+Chicago	windier in 6h	0.0498	-0.310	17.2	+7.4	+0.0060	+0.0368	+0.0010	214	hour of the sun < 0.1 and rain - rain 12h ago < 0.0
+Chicago	warmer in 3h	0.0866	-0.272	23.2	+8.8	+0.0002	+0.0396	-0.0001	270	hour of the sun < 0.1 and sky < 8.0
+New Orleans	rain within 6h	0.0250	-0.110	8.4	+2.6	+0.0014	+0.0048	-0.0011	121	temperature 6h ago > 28.3 and wind 24h ago - wind 3h ago < 2.6
+New Orleans	rain in 12-24h	0.0144	-0.147	11.7	+4.8	+0.0051	+0.0154	+0.0016	249	rain 12h ago < 0.0 and sky < 2.0
+New Orleans	warmer in 24h	0.0197	-0.218	12.7	+6.3	+0.0064	+0.0301	+0.0019	491	temperature > 25.6 and visibility < 16.1
+New Orleans	pressure up in 12h	0.0529	+0.221	15.2	+7.7	+0.0065	+0.0557	+0.0012	362	hour of the sun > 12.0
+New Orleans	south wind in 12h	0.0315	-0.397	20.6	+7.0	+0.0051	+0.0835	+0.0046	1113	hour of the sun > 12.0 and dew point 48h ago - dew point 6h ago > -7.2
+New Orleans	covered in 12h	0.0409	-0.255	12.5	+6.3	+0.0029	+0.0251	+0.0012	756	temperature 6h ago - temperature < -4.4
+New Orleans	windier in 6h	0.0502	+0.246	18.6	+7.9	+0.0001	+0.0282	+0.0056	767	hour of the sun < 6.0 and visibility 3h ago < 16.1
+New Orleans	warmer in 3h	0.0872	+0.536	47.0	+13.7	+0.0000	+0.1310	-0.0005	933	hour of the sun < 6.0
+San Francisco	rain within 6h	0.0225	+0.097	31.3	+11.1	-0.0003	+0.0205	-0.0020	1323	sky < 4.0
+San Francisco	rain in 12-24h	0.0192	+0.188	17.5	+5.1	-0.0018	+0.0180	-0.0022	1167	temperature 3h ago - temperature 12h ago > 3.3
+San Francisco	warmer in 24h	0.0065	-0.236	17.3	+8.4	+0.0089	+0.0463	-0.0000	952	temperature - temperature 48h ago > -0.5
+San Francisco	pressure up in 12h	0.0313	+0.298	15.5	+6.0	+0.0017	+0.0235	+0.0024	927	pressure 3h ago - pressure < -0.8 and temperature 48h ago < 17.8
+San Francisco	south wind in 12h	0.0168	-0.275	15.1	+5.6	+0.0043	+0.0281	+0.0018	593	wind from east 12h ago < -5.5
+San Francisco	covered in 12h	0.0324	+0.342	21.3	+9.8	+0.0083	+0.1000	+0.0031	1216	hour of the sun > 9.8
+San Francisco	windier in 6h	0.0516	+0.600	24.7	+6.4	+0.0020	+0.0311	+0.0000	529	pressure 3h ago < 1018.9 and temperature 6h ago - temperature < -4.4
+San Francisco	warmer in 3h	0.0911	-0.132	21.1	+9.5	+0.0000	+0.0216	-0.0008	539	temperature 6h ago - temperature 3h ago < -0.5
+Minneapolis	rain within 6h	0.0316	+0.090	7.4	+2.0	-0.0001	+0.0013	+0.0000	51	sky 3h ago < 0.0 and dew point 6h ago < -6.1
+Minneapolis	rain in 12-24h	0.0126	+0.113	5.8	+0.1	-0.0010	-0.0045	-0.0003	29	wind 24h ago > 4.6 and wind from east - wind from east 12h ago > -3.0
+Minneapolis	warmer in 24h	0.0329	-0.220	12.5	+2.8	+0.0006	+0.0173	+0.0012	954	wind from east < -0.0
+Minneapolis	pressure up in 12h	0.0440	+0.438	16.9	+4.9	+0.0041	+0.0680	+0.0012	896	temperature 3h ago < 3.3 and wind from south 6h ago - wind from south > -1.7
+Minneapolis	south wind in 12h	0.0456	-0.231	8.6	+3.5	+0.0012	+0.0145	+0.0008	227	wind from south 24h ago - wind from south 6h ago < 0.2 and wind from east < -1.8
+Minneapolis	covered in 12h	0.0400	-0.236	11.0	+5.3	+0.0008	+0.0202	-0.0028	344	temperature - temperature 6h ago > 3.4
+Minneapolis	windier in 6h	0.0510	+0.202	16.9	+5.7	+0.0022	+0.0190	+0.0037	808	hour of the sun < 11.8 and day of the year < 281.0
+Minneapolis	warmer in 3h	0.0917	+0.348	21.8	+8.7	-0.0003	+0.0456	+0.0002	715	sky 6h ago < 2.0 and temperature 48h ago - temperature 12h ago < -2.2
+Boston	rain within 6h	0.0426	-0.084	15.2	+4.6	+0.0024	+0.0084	+0.0008	295	pressure - pressure 6h ago > -0.5
+Boston	rain in 12-24h	0.0203	+0.232	10.0	+2.3	-0.0005	+0.0104	+0.0003	138	pressure 3h ago > 1020.6 and wind from east 12h ago - wind from east 6h ago > -3.9
+Boston	warmer in 24h	0.0394	-0.167	8.6	+1.8	+0.0003	+0.0008	+0.0002	488	dew point - dew point 3h ago < -1.1
+Boston	pressure up in 12h	0.0549	+0.304	17.8	+5.0	+0.0041	+0.0158	+0.0012	460	pressure 6h ago - pressure < -1.8
+Boston	south wind in 12h	0.0329	-0.180	10.5	+3.0	+0.0022	+0.0054	+0.0013	200	hour of the sun > 13.3 and wind 3h ago < 10.3
+Boston	covered in 12h	0.0296	-0.170	11.0	+4.1	+0.0037	+0.0162	+0.0008	327	pressure < 1017.0 and sky 12h ago > 4.0
+Boston	windier in 6h	0.0473	+0.187	21.1	+7.0	-0.0003	+0.0311	+0.0004	1121	hour of the sun > 1.3
+Boston	warmer in 3h	0.0567	-0.497	38.9	+9.9	+0.0119	+0.0920	-0.0000	280	hour of the sun < 1.3
+Anchorage	rain within 6h	0.0349	-0.135	20.6	+7.5	+0.0036	+0.0298	+0.0024	1037	sky 3h ago < 7.0
+Anchorage	rain in 12-24h	0.0137	-0.336	10.0	-0.0	+0.0001	+0.0011	+0.0029	250	temperature - temperature 12h ago < -7.3 and wind from east 12h ago < -0.0
+Anchorage	warmer in 24h	0.0155	-0.242	14.8	+4.3	+0.0007	+0.0197	-0.0004	1033	pressure 12h ago - pressure 3h ago < 1.0
+Anchorage	pressure up in 12h	0.0323	+0.537	17.9	+4.9	+0.0056	+0.0356	-0.0016	257	pressure 24h ago > 1001.9 and pressure - pressure 6h ago > 1.1
+Anchorage	south wind in 12h	0.0255	+0.347	15.5	+5.1	+0.0040	+0.0232	+0.0033	745	dew point 6h ago > 1.1 and temperature 12h ago - temperature 48h ago < -0.6
+Anchorage	covered in 12h	0.0272	-0.271	17.4	+7.2	+0.0007	+0.0590	+0.0020	1151	hour of the sun > 8.0
+Anchorage	windier in 6h	0.0226	-0.399	23.7	+9.8	+0.0095	+0.0514	+0.0116	1181	hour of the sun < 2.0
+Anchorage	warmer in 3h	0.0475	-0.336	18.1	+4.8	+0.0086	+0.0271	+0.0010	271	hour of the sun < 2.0 and visibility 3h ago < 16.1
+Atlanta	rain within 6h	0.0293	+0.135	11.2	+2.9	+0.0019	+0.0092	+0.0011	583	pressure 6h ago - pressure > -0.2 and dew point 12h ago - dew point < 0.0
+Atlanta	rain in 12-24h	0.0166	+0.210	10.3	+2.8	+0.0006	+0.0068	-0.0009	517	wind from south 3h ago > 1.0 and visibility 12h ago - visibility < 0.0
+Atlanta	warmer in 24h	0.0192	-0.188	8.6	+3.3	+0.0012	+0.0098	+0.0020	257	wind from south > 1.8
+Atlanta	pressure up in 12h	0.0476	+0.503	26.1	+9.8	+0.0095	+0.0798	+0.0038	1065	visibility 24h ago - visibility 3h ago < 0.0 and hour of the sun < 0.4
+Atlanta	south wind in 12h	0.0334	-0.372	19.3	+7.0	+0.0019	+0.0360	+0.0005	861	hour of the sun > 12.4
+Atlanta	covered in 12h	0.0429	-0.269	9.3	+2.3	+0.0005	+0.0039	+0.0002	121	sky - sky 24h ago < -2.0 and wind from south 6h ago < -2.8
+Atlanta	windier in 6h	0.0463	-0.162	19.9	+4.8	+0.0019	+0.0181	+0.0025	1036	wind > 0.0
+Atlanta	warmer in 3h	0.0659	+0.429	67.3	+22.2	+0.0329	+0.2156	+0.0177	1231	hour of the sun > 0.4
+Dallas	rain within 6h	0.0261	+0.112	9.2	+3.3	+0.0003	+0.0027	-0.0003	192	dew point 3h ago < -6.1 and sky 3h ago < 4.0
+Dallas	rain in 12-24h	0.0195	-0.139	12.6	+3.5	+0.0036	+0.0055	+0.0019	389	sky < 2.0 and wind from south - wind from south 24h ago < 5.6
+Dallas	warmer in 24h	0.0313	+0.428	13.3	+2.4	-0.0004	+0.0007	+0.0025	650	wind from south - wind from south 48h ago > 4.0 and temperature 12h ago - temperature 24h ago > 5.0
+Dallas	pressure up in 12h	0.0556	+0.396	21.3	+9.8	+0.0046	+0.0544	+0.0029	443	temperature 12h ago - temperature 3h ago < -6.1
+Dallas	south wind in 12h	0.0467	-0.450	16.4	+4.9	+0.0049	+0.0513	-0.0019	1042	wind from south < -2.3
+Dallas	covered in 12h	0.0442	-0.236	12.1	+5.4	+0.0027	+0.0370	+0.0014	698	sky < 2.0 and visibility 3h ago - visibility 12h ago < 0.0
+Dallas	windier in 6h	0.0439	+0.227	15.9	+5.8	+0.0016	+0.0207	-0.0001	790	wind from south 6h ago > 1.5 and temperature 3h ago < 27.8
+Dallas	warmer in 3h	0.1093	+0.520	37.8	+12.1	+0.0000	+0.1684	-0.0002	902	dew point 6h ago - dew point 24h ago < 7.3 and hour of the sun < 5.5
+Las Vegas	rain within 6h	0.0081	+0.147	49.3	+17.2	-0.0010	+0.1876	-0.0004	1202	sky < 4.0
+Las Vegas	rain in 12-24h	0.0021	+0.125	18.2	+7.8	-0.0014	+0.0315	-0.0005	859	sky 3h ago < 0.0 and visibility < 16.1
+Las Vegas	warmer in 24h	0.0218	-0.275	12.1	+4.6	+0.0016	+0.0163	+0.0007	191	wind 48h ago - wind < -3.1
+Las Vegas	pressure up in 12h	0.0506	-0.421	26.5	+8.8	+0.0114	+0.0663	+0.0007	477	temperature 12h ago > 29.4
+Las Vegas	south wind in 12h	0.0227	-0.405	24.1	+6.3	+0.0098	+0.0519	-0.0003	974	temperature - temperature 6h ago < -2.8
+Las Vegas	covered in 12h	0.0299	+0.237	12.9	+4.4	+0.0066	+0.0250	-0.0014	875	sky 48h ago > 2.0
+Las Vegas	windier in 6h	0.0395	-0.200	19.0	+7.3	+0.0020	+0.0409	+0.0009	974	wind from south < 3.4 and wind - wind 6h ago > -3.1
+Las Vegas	warmer in 3h	0.1017	-0.275	49.5	+16.0	+0.0000	+0.0310	+0.0000	569	visibility 3h ago < 16.1 and temperature - temperature 12h ago > 9.4
+Salt Lake City	rain within 6h	0.0211	+0.126	17.1	+3.6	-0.0006	+0.0091	-0.0004	796	temperature < 11.1 and rain < 0.0
+Salt Lake City	rain in 12-24h	0.0083	-0.117	11.8	+4.8	+0.0038	+0.0173	+0.0010	391	visibility 24h ago < 16.1 and sky 3h ago < 2.0
+Salt Lake City	warmer in 24h	0.0321	-0.293	12.0	+3.0	+0.0009	+0.0060	+0.0019	793	pressure < 1006.4
+Salt Lake City	pressure up in 12h	0.0534	+0.396	19.2	+5.1	+0.0014	+0.0927	+0.0000	1097	temperature < 10.6
+Salt Lake City	south wind in 12h	0.0091	-0.676	36.2	+10.8	+0.0248	+0.1217	+0.0040	805	hour of the sun < 4.5
+Salt Lake City	covered in 12h	0.0437	-0.283	13.7	+6.2	+0.0054	+0.0455	-0.0017	771	sky < 2.0
+Salt Lake City	windier in 6h	0.0511	-0.263	15.8	+8.2	+0.0009	+0.0199	-0.0001	650	wind from south < -3.1 and wind from south 3h ago - wind from south 6h ago < 5.2
+Salt Lake City	warmer in 3h	0.1005	-0.238	32.4	+10.1	+0.0000	+0.0129	-0.0003	728	rain < 0.0 and temperature 12h ago - temperature 6h ago < -8.3
+Detroit	rain within 6h	0.0348	-0.118	18.8	+8.5	+0.0041	+0.0364	+0.0022	800	pressure 6h ago - pressure < 0.9 and temperature 48h ago - temperature 6h ago < 13.3
+Detroit	rain in 12-24h	0.0084	-0.128	7.4	+5.4	+0.0035	+0.0192	+0.0028	130	pressure 6h ago - pressure < -1.1 and visibility 6h ago < 16.1
+Detroit	warmer in 24h	0.0384	-0.132	9.8	+1.9	-0.0016	+0.0010	-0.0007	681	wind > 2.1
+Detroit	pressure up in 12h	0.0555	+0.312	18.1	+8.2	+0.0012	+0.0373	+0.0023	1147	hour of the sun < 0.4
+Detroit	south wind in 12h	0.0243	-0.221	11.3	+3.7	+0.0043	+0.0147	+0.0037	541	hour of the sun > 12.4
+Detroit	covered in 12h	0.0255	-0.222	15.1	+5.1	+0.0019	+0.0371	+0.0041	968	wind from east 6h ago > -1.0
+Detroit	windier in 6h	0.0541	-0.273	15.9	+4.4	+0.0013	+0.0120	+0.0003	763	wind from east 6h ago < 5.5 and hour of the sun < 0.4
+Detroit	warmer in 3h	0.0627	+0.381	27.9	+9.3	+0.0190	+0.0998	+0.0027	949	rain 3h ago - rain < 0.0 and temperature - temperature 3h ago > 0.0
+St Louis	rain within 6h	0.0308	-0.040	8.4	+3.7	+0.0016	+0.0061	+0.0000	52	sky < 7.0
+St Louis	rain in 12-24h	0.0209	-0.155	6.7	+2.6	+0.0019	+0.0073	-0.0008	27	visibility 48h ago > 12.9 and wind from south 48h ago < -2.7
+St Louis	warmer in 24h	0.0285	-0.166	8.1	+3.8	+0.0019	+0.0134	-0.0005	242	wind from east < -2.0 and rain 3h ago < 0.0
+St Louis	pressure up in 12h	0.0541	+0.317	14.2	+4.9	+0.0020	+0.0481	+0.0052	714	temperature 48h ago < 8.9
+St Louis	south wind in 12h	0.0359	-0.254	13.5	+4.4	+0.0030	+0.0192	+0.0006	850	wind 48h ago - wind 3h ago > -2.6 and wind from east < -1.1
+St Louis	covered in 12h	0.0369	-0.175	10.3	+2.9	-0.0003	+0.0065	-0.0012	565	sky 6h ago - sky > 0.0 and sky 24h ago < 8.0
+St Louis	windier in 6h	0.0512	+0.188	11.9	+4.0	+0.0005	+0.0109	+0.0021	262	hour of the sun < 6.0
+St Louis	warmer in 3h	0.0946	+0.222	30.8	+10.7	-0.0005	+0.0584	-0.0002	844	sky < 7.0 and temperature 3h ago - temperature 6h ago < 0.5
+Billings	rain within 6h	0.0292	+0.155	13.5	+3.5	+0.0002	+0.0071	-0.0005	945	sky < 2.0 and temperature 6h ago < -1.1
+Billings	rain in 12-24h	0.0117	+0.325	10.5	+3.5	+0.0051	+0.0330	-0.0000	720	sky > 2.0 and pressure 3h ago < 1009.6
+Billings	warmer in 24h	0.0384	-0.261	13.6	+4.1	+0.0019	+0.0131	+0.0004	807	wind from east 24h ago - wind from east 3h ago < 4.9 and pressure < 1010.4
+Billings	pressure up in 12h	0.0400	+0.280	13.6	+4.7	+0.0025	+0.0221	+0.0002	878	pressure - pressure 6h ago > 1.8
+Billings	south wind in 12h	0.0292	-0.252	13.9	+4.5	+0.0032	+0.0161	-0.0000	305	hour of the sun < 4.8 and wind from south > -4.3
+Billings	covered in 12h	0.0261	+0.297	13.3	+5.6	+0.0076	+0.0324	+0.0024	509	pressure < 1015.3 and temperature 3h ago < 10.6
+Billings	windier in 6h	0.0377	+0.215	16.9	+5.7	+0.0002	+0.0293	-0.0004	863	hour of the sun > 10.8 and visibility - visibility 6h ago < 0.0
+Billings	warmer in 3h	0.0884	-0.167	21.6	+7.5	+0.0001	+0.0195	+0.0004	584	temperature - temperature 6h ago > 2.7
+everywhere	rain within 6h	0.5727	+0.432	24.1	+7.8	+0.0005	+0.0084	-0.0048	194	rain 3h ago > 4.5
+everywhere	rain in 12-24h	0.2745	+0.118	17.8	+3.9	+0.0108	+0.0016	+0.0094	163	pressure 3h ago - pressure > 0.9 and sky 24h ago - sky 6h ago < 1.0
+everywhere	warmer in 24h	0.4927	-0.183	23.1	+8.2	+0.0077	+0.0038	+0.0031	275	temperature - temperature 3h ago > 3.9
+everywhere	pressure up in 12h	0.8890	+0.285	21.8	+4.2	-0.0048	+0.0156	+0.0045	289	day of the year < 82.0 and visibility - visibility 12h ago < 0.0
+everywhere	south wind in 12h	0.5555	-0.136	20.4	+7.8	+0.0113	+0.0049	+0.0075	273	hour of the sun > 18.4
+everywhere	covered in 12h	0.6585	-0.111	19.2	+9.5	+0.0067	+0.0040	+0.0080	222	sky 3h ago - sky > 0.0
+everywhere	windier in 6h	0.9158	-0.115	25.2	+8.7	+0.0094	+0.0048	+0.0011	262	wind - wind 12h ago > 1.6
+everywhere	warmer in 3h	1.6159	+0.345	28.7	+8.7	-0.0010	+0.0049	+0.0026	276	temperature 12h ago > 33.3 and wind from south - wind from south 12h ago > -3.5

@@ -2,6 +2,12 @@
 
 This changelog records the public research snapshots.
 
+## Unreleased
+
+- [What she wants, and whether ideas feed her](research/ideas/README.md): the trials behind the new page, with programs, protocols in Russian, every row, the run that failed and a script that repeats them.
+- A new [page](https://dmitrl-dev.github.io/polaris/) shows her life in the present and takes ideas from visitors. The earlier page with the recorded life and the body in 3D has moved to [first/](https://dmitrl-dev.github.io/polaris/first/), and the front pages link to it there.
+- No change to `native/`, to the two launchers or to their expected digests.
+
 ## v0.2.0
 
 - [Ten exams on real weather](research/weather/README.md) of an organ that learns how its world works: programs, protocols in Russian, all results and a script that repeats an exam and compares every row. Seven passed in full, two in part, one failed.
