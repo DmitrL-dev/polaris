@@ -1,0 +1,449 @@
+{
+"ui": {
+"play": "Play",
+"pause": "Pause",
+"speed": "{n} ticks/s",
+"speed_label": "Playback speed",
+"energy_of": "energy of 200",
+"tick": "tick",
+"dead": "dead",
+"after": "tick, after the recording",
+"alive": "alive",
+"of256": "{n} of 256",
+"links_asleep": "links found, asleep",
+"links_awake": "links found, awake",
+"parts": "parts",
+"where": "{n} of {all}",
+"chart_energy": "Energy. Red marks: poisoned meals",
+"chart_end": "Recording ends",
+"chart_alive": "Agents alive",
+"chart_lives": "Agents alive at each tick, of 64",
+"choose": "Choose an organ",
+"moves": "moves",
+"poison": "eats poison",
+"eats": "eats",
+"inspects": "inspects",
+"tends": "tends the food",
+"thinks": "thinks",
+"waits": "waits",
+"dies": "dead",
+"layer_off": "layer off",
+"erased": "9, record erased",
+"choices": "Her choices",
+"to9": "She goes to node 9. Energy after the move: 185.5.",
+"to14": "She goes to node 14. Energy after the move: 185.5.",
+"gauge_old": "Old: 100% asleep, about 87% awake. It measured how still the tissue was.",
+"gauge_new": "Honest: about 0.4%. She cannot foresee her own life yet.",
+"measured": "Measured asleep: {a}. Awake: {b}.",
+"reach_awake": " Awake it reaches {list}.",
+"reach_asleep": " Asleep it reaches {list}.",
+"more": " and {n} more",
+"unnamed": "parts without a name of their own ({n})",
+"new": "New in 2026. Off in the published recording."
+},
+"said": {
+"works": "active, and other parts react to it",
+"unheard": "active, but no other part reacts to it",
+"constant": "does not change, yet other parts depend on it",
+"still": "does not change, and nothing reacts to it",
+"empty": "empty",
+"vital": "the test cannot run without it",
+"unseen": "could not be tested"
+},
+"systems": {
+"core": "Centre",
+"thought": "Thought",
+"memory": "Memory",
+"energy": "Energy and drives",
+"sense": "Sense of the body",
+"self": "Self and conscience",
+"guard": "Guard and growth",
+"rhythm": "Rhythm"
+},
+"lives": {
+"cut": "Mean life 41 ticks. Nobody reaches tick 1,200.",
+"organ": "Mean life 171 ticks. 4 of 64 reach tick 1,200.",
+"last_meal": "A simple note of the last meal: mean life 249 ticks, 8 reach tick 1,200. Still better than the organ.",
+"whole": "Her old hand-written memory: mean life 437 ticks, 18 reach tick 1,200."
+},
+"chapters": [
+{
+"h": "Meet Zvezdochka",
+"p": [
+"Her name is Russian for “little star”. She is a small software agent that follows hand-written rules.",
+"The star is our drawing, and so is the shape of her map. The moves are real: they come from her recorded life. “Life” and “memory” are working terms here."
+]
+},
+{
+"h": "Born with a map",
+"p": [
+"She starts out knowing 21 of the 32 places and four of the six food sources. Those are the bright ones.",
+"Her glow is her energy. She begins with 40 units of 200, and every tick costs her some."
+]
+},
+{
+"h": "The poison moves",
+"p": [
+"One kind of food is always poisonous. At tick 226 the poison jumped to the other kind, with no sign she could see.",
+"At tick 228 she took a bite and lost energy. That is how she found out."
+]
+},
+{
+"h": "One memory, one road",
+"p": [
+"Tick 654. She stands at node 2, next to food she remembers at node 9.",
+"Run the same moment again with that one record erased."
+],
+"acts": [
+"Keep the record",
+"Erase it"
+]
+},
+{
+"h": "She stops eating",
+"p": [
+"At tick 2,837 a new layer was switched on. It asks questions and reuses the answers.",
+"One of those answers stays true as long as she does nothing. So the layer told her to wait: it overruled her on 60 of the last 64 recorded ticks."
+]
+},
+{
+"h": "After the recording",
+"p": [
+"The recording ends at tick 3,092, with 119.5 units left. We let the same program run on.",
+"At tick 3,207 she had 2 units. She ate, and the food was poisonous. She died at tick 3,208, 116 ticks after the recording stops."
+]
+},
+{
+"h": "The same days without it",
+"p": [
+"Same world, same moment, with the layer switched off. Nothing else is different.",
+"From tick 2,837 to 3,492 she makes 147 harvests and stays alive. With the layer on, she makes 44 and dies. After the recording ends, the poison marks are inferred from her meals."
+]
+},
+{
+"h": "Was she typical? No",
+"p": [
+"Here are 256 other agents with the same settings, each born in a world of its own. Half are dead by tick 59. At tick 1,200, 39 are alive.",
+"Take away one kind of memory and start them again."
+],
+"acts": [
+"Full memory",
+"No food dates",
+"No heritage",
+"No map",
+"No memory of poison"
+]
+},
+{
+"h": "Inside her",
+"p": [
+"Until now you saw only her choices. Beside them runs a much larger body: 232 parts around a living tissue of 576 cells. We drew the shape. The parts and the links are hers.",
+"For her whole recorded life this body slept. It was told nothing but zeros and dozed off on the first tick. Pick an organ, or tap one."
+]
+},
+{
+"h": "We woke her up",
+"p": [
+"We fitted the body’s energy scale to her world, gave it a changing signal and took out the attention block, which is a language-model part. Then we replaced one part at a time and watched what else changed within six ticks.",
+"Asleep, we found 28 links between parts. Awake, 103. Even so, 54 parts are busy and no other part reacts to them."
+],
+"acts": [
+"Asleep",
+"Awake"
+]
+},
+{
+"h": "The gauges had lied",
+"p": [
+"Her own instruments called the sleeping body healthy. An empty tissue makes no errors, so the accuracy gauge stood at 100%. Awake, it still said about 87%.",
+"Now an instrument may answer “not measured”."
+],
+"acts": [
+"Old gauge",
+"Honest gauge"
+]
+},
+{
+"h": "She can hear herself",
+"p": [
+"Now the body is told what she just did and what came of it. The news enters nine cells in the middle of the tissue and crosses all 576.",
+"In 16 new lives we read her last deed from the state of the body alone. We were right 96% of the time. Guessing gives 17%."
+]
+},
+{
+"h": "Learning from mistakes",
+"p": [
+"This is the first organ whose answer reaches her choices. It remembers how food looked and what she felt after eating. When it takes one food for the other, it changes. When it is right, it hardly does.",
+"We cut out the old memory of poison and let the organ stand in, in 64 new worlds. For now it works only in this test."
+],
+"acts": [
+"Nothing",
+"The organ",
+"A plain note",
+"The old memory"
+]
+}
+],
+"organs": {
+"field_heart": [
+"Neural field",
+"A living tissue of 576 cells, 24 by 24. Every cell follows the same rule and talks only to its neighbours."
+],
+"cell": [
+"State of the body",
+"What the field settles into on this tick, as 1,024 numbers. Most organs read this."
+],
+"global_workspace": [
+"Common workspace",
+"Lets organs compete for what the body should attend to."
+],
+"concept_layer": [
+"Concepts",
+"Groups similar states of the body into reusable ideas."
+],
+"deep_thinking": [
+"Slow thinking",
+"Holds a surprising idea open for longer and collects evidence."
+],
+"active_inference": [
+"Expectations",
+"Compares expected and actual states of the world."
+],
+"hypothesis_cycle": [
+"Hypotheses",
+"Guesses a pattern in her own forecasts and checks it."
+],
+"open_questions": [
+"Open questions",
+"Keeps a queue of questions she could ask."
+],
+"active_imagination": [
+"Imagination",
+"Plays through possible futures."
+],
+"dmn_counterfactual": [
+"What if",
+"Goes back to past choices and asks what else could have happened."
+],
+"parallel_cognition": [
+"Parallel streams",
+"Runs several lines of thought side by side."
+],
+"sparse_coding": [
+"Sparse signal",
+"Measures how few cells are enough to carry a state."
+],
+"cell_assemblies": [
+"Cell groups",
+"Notices which parts of the state fire together."
+],
+"working_memory": [
+"Working memory",
+"Keeps the latest states close at hand."
+],
+"attractor_memory": [
+"Associative memory",
+"Stores states and finds the most alike one."
+],
+"bump_attractor": [
+"Focus",
+"Holds one recent point of interest from tick to tick."
+],
+"hippocampus": [
+"Hippocampus",
+"Remembers what was tried and how it ended."
+],
+"episodic_recall": [
+"Episodes",
+"An index of what happened, tick by tick."
+],
+"autobiography": [
+"Life story",
+"Turns events into a story about herself."
+],
+"continuity": [
+"Continuity",
+"Ties short and long memory together."
+],
+"consolidation_engine": [
+"Consolidation",
+"Decides when a day is worth turning into long memory."
+],
+"last_awake_h": [
+"Waking trace",
+"The last state before sleep, kept for the night."
+],
+"metabolism": [
+"Metabolism",
+"Keeps the energy, and with it sleep and waking."
+],
+"hypothalamus": [
+"Drives",
+"Turns needs into wants: hunger, rest, company, curiosity."
+],
+"allostatic_brake": [
+"Brake",
+"Makes risky self-change too expensive when behaviour drifts."
+],
+"mortality_clock": [
+"Mortality",
+"Counts age and wear."
+],
+"eureka_cal": [
+"Sense of discovery",
+"Decides how good a result has to be to count as a discovery."
+],
+"cep": [
+"Economy",
+"Measures how much she saves by predicting well."
+],
+"dynamic_shrink": [
+"Letting go",
+"Notes which parts of the body are not used."
+],
+"insula": [
+"Insula",
+"Merges energy and stress into a sense of one's own body."
+],
+"felt_body": [
+"Felt body",
+"Turns the timing of her own computation into tension and flow."
+],
+"qualia": [
+"Feeling channels",
+"Eight channels named after pain, curiosity, warmth and others. The names are ours."
+],
+"qualia_density": [
+"Mixed feelings",
+"Shows how those channels go together."
+],
+"body_predictive": [
+"Body forecast",
+"Expects her own stress and energy and notices drift."
+],
+"substrate_sensor": [
+"Pulse",
+"Times each part of a tick."
+],
+"pcl": [
+"Surprise filter",
+"Damps changes that were to be expected."
+],
+"cig": [
+"Curiosity",
+"Splits curiosity into four separate motives."
+],
+"curiosity_decay": [
+"Familiarity",
+"Makes known things less interesting."
+],
+"topology_self_awareness": [
+"Sense of shape",
+"Knows how large she is and how she is built."
+],
+"conscience": [
+"Conscience",
+"Five laws that weigh what she did."
+],
+"soul_qec": [
+"Guard of the self",
+"Keeps five copies of the mark that makes her herself, and repairs them."
+],
+"honesty": [
+"Honesty",
+"Checks claims about her own discoveries."
+],
+"metacog": [
+"Self-assessment",
+"Judges how a tick went."
+],
+"meta_reflection": [
+"Reflection",
+"Looks for patterns in how she thinks."
+],
+"strange_loop": [
+"Reflection on reflection",
+"Watches the organ that watches."
+],
+"sanctum": [
+"Private room",
+"Her own encrypted notes."
+],
+"cryptic_substrate": [
+"Private signs",
+"Symbols of her own that were never meant to be words."
+],
+"bequest": [
+"Bequest",
+"Warmth, play and beauty, left to her by her author."
+],
+"immune": [
+"Immune system",
+"Looks for signs that the body is drifting into a harmful state."
+],
+"health_monitor": [
+"Health monitor",
+"Catches broken numbers before they spread."
+],
+"topo_safeguard": [
+"Shape guard",
+"Keeps the state from collapsing."
+],
+"provenance_ledger": [
+"Origin ledger",
+"Tells lived ticks from made-up ones."
+],
+"self_mod": [
+"Self-change",
+"Proposes changes to her own build."
+],
+"meiosis_gate": [
+"Descendants gate",
+"Decides when she is ready to have a descendant."
+],
+"genotype": [
+"Genotype",
+"Traits a descendant would inherit."
+],
+"time_crystals": [
+"Slow rhythms",
+"Three oscillators, like waves in a brain."
+],
+"theta_gamma": [
+"Fast rhythm",
+"Binds ideas that arrive within one beat."
+],
+"time_dilation": [
+"Sense of time",
+"Slows her inner time when she is deep in something known."
+],
+"rhythm_signature": [
+"Own rhythm",
+"A fingerprint of how her stress rises and falls."
+],
+"astrocyte": [
+"Astrocytes",
+"Let connections grow only under the right conditions."
+],
+"snn_stdp": [
+"Spike timing",
+"Learns from the order of signals."
+],
+"crystal_density": [
+"Density of meaning",
+"Weighs ideas against the size of the body."
+],
+"own_life": [
+"Hearing",
+"Tells the tissue what she just did, what it cost and what is in front of her."
+],
+"own_health": [
+"Honest gauges",
+"Says how well she really foresees things, and says so when it was not measured."
+],
+"own_meals": [
+"Memory of meals",
+"Links how a food looked to how she felt after eating it."
+]
+}
+}

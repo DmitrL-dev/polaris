@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Звёздочка сыта, пока угадывает погоду</title>
+<meta name="description" content="Звёздочка — небольшая программа, которая живёт предсказаниями настоящей погоды. Что она говорит прямо сейчас о 20 городах США, что сбылось и чего ей это стоило.">
+<meta name="color-scheme" content="light dark">
+<script src="../js/theme.js"></script>
+<link rel="canonical" href="https://dmitrl-dev.github.io/polaris/ru/">
+<link rel="alternate" hreflang="en" href="https://dmitrl-dev.github.io/polaris/">
+<link rel="alternate" hreflang="ru" href="https://dmitrl-dev.github.io/polaris/ru/">
+<link rel="icon" href="../img/icon.svg" type="image/svg+xml">
+<link rel="preload" href="../fonts/onest-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../css/site.css">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Звёздочка сыта, пока угадывает погоду">
+<meta property="og:description" content="Звёздочка — небольшая программа, которая живёт предсказаниями настоящей погоды. Что она говорит прямо сейчас о 20 городах США, что сбылось и чего ей это стоило.">
+<meta property="og:url" content="https://dmitrl-dev.github.io/polaris/ru/">
+<meta property="og:image" content="https://dmitrl-dev.github.io/polaris/preview-ru.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body data-root="../">
+<a class="skip" href="#reading">Сразу к прогнозам</a>
+<svg width="0" height="0" class="defs" aria-hidden="true"><symbol id="star" viewBox="-50 -50 100 100"><path d="M0-50C5-12 12-5 50 0 12 5 5 12 0 50-5 12-12 5-50 0-12-5-5-12 0-50Z"/></symbol></svg>
+
+<header class="top">
+ <a class="brand" href="#top" aria-label="Звёздочка, начало страницы"><svg aria-hidden="true"><use href="#star"/></svg><span>Звёздочка</span></a>
+ <nav aria-label="Разделы"><a href="#now" data-needs="live" hidden>Сейчас</a><a href="#true" data-needs="live" hidden>Что сбылось</a><a href="#food" data-needs="live" hidden>Еда</a><a href="#learn">Как учится</a><a href="#life">Жизнь в 3D</a><a href="#exams">Экзамены</a><a href="#check">Проверить</a></nav>
+ <a class="lang" href="../" lang="en" hreflang="en">English</a>
+</header>
+
+<main id="top">
+<section class="hero">
+ <div class="wrap">
+  <h1>Звёздочка сыта, пока угадывает погоду</h1>
+  <div class="lead"><p>Это небольшая программа. Каждые шесть часов она смотрит на приборы 20 аэропортов США и говорит, что будет дальше. Если погода подтвердит её слова, город получит еду. Если нет, часть еды потеряет. Думать и помнить тоже стоит еды.</p><p class="soft">В той её части, которую вы здесь видите, нет ни языковой модели, ни нейронной сети.</p></div>
+  <div id="reading" class="reading" tabindex="-1"><p class="soft js-only">Читаем её последние записи…</p><noscript><p>Живой части страницы нужен JavaScript. Без него можно прочитать всё остальное, но прогнозов не видно.</p></noscript></div>
+ </div>
+</section>
+
+<section id="now" class="live" data-needs="live" hidden>
+ <div class="wrap">
+  <div class="intro"><h2 id="now-h">Что она говорит сейчас</h2><p>Выберите вопрос. Потом выберите город на карте или в списке, и вы увидите всё, что она о нём говорит.</p></div>
+  <fieldset class="asks" id="asks"><legend class="vh">Вопрос</legend></fieldset>
+  <p id="what" class="what" aria-live="polite"></p>
+  <div class="field">
+   <figure class="map"><div id="map" role="img" aria-label="Карта с 20 городами США. Те же числа есть в списке рядом."></div><figcaption class="soft">Если на карте звезда больше кольца, это вероятнее обычного.</figcaption></figure>
+   <div class="list">
+    <p class="key"><span><svg class="k-star" aria-hidden="true"><use href="#star"/></svg>что говорит она</span><span><i class="k-ring"></i>как часто это бывает в этом городе в этот месяц и час, 2016–2025</span></p>
+    <div id="towns"></div>
+   </div>
+  </div>
+  <div class="town" id="town">
+   <div class="town-head"><h3><label for="town-pick">Всё, что она говорит о городе</label> <select id="town-pick"></select></h3><p id="town-food" class="soft"></p></div>
+   <div id="town-says"></div>
+  </div>
+  <details><summary>Все города и вопросы таблицей</summary><div class="scroll" id="all-table" tabindex="0" role="region" aria-label="Все города и вопросы таблицей"></div></details>
+ </div>
+</section>
+
+<section id="true" data-needs="live" hidden>
+ <div class="wrap">
+  <div class="intro"><h2>Сбывается ли?</h2><p>Ответить можно двумя способами, и цена у них разная. Первый учитывает только то, что было записано до ответа погоды. Второй проходит по прошедшим дням задним числом.</p></div>
+  <div class="record">
+   <h3>Записано до ответа</h3>
+   <div class="record-grid">
+    <div id="before-sum"></div>
+    <div><h4>Её ошибка против обычной частоты, по вопросам</h4><div id="before-asks"></div><p class="soft small">Полоса влево: ошибка меньше у неё. Полоса вправо: точнее оказалась обычная частота.</p></div>
+   </div>
+   <div class="ledger">
+    <h4>Взгляд за взглядом</h4>
+    <div class="picks"><label>Взгляд <select id="ledger-look"></select></label><label>Вопрос <select id="ledger-ask"></select></label></div>
+    <p id="ledger-sum" aria-live="polite"></p>
+    <p class="soft small">Тёмная точка показывает, что случилось: справа, если это было, слева, если нет.</p>
+    <div id="ledger"></div>
+   </div>
+  </div>
+  <div class="recount">
+   <h3>Посчитано задним числом</h3>
+   <div class="recount-grid"><div><p>При каждом взгляде вся её жизнь с рождения вычисляется заново по сводкам аэропортов. В каждый момент она знает только то, что можно было знать тогда. Но заранее эти прогнозы никто не записывал. Поэтому здесь видно, что она сказала бы, а не что она предсказала.</p><p id="after-sum"></p></div>
+   <div><h4>Средняя ошибка по дням, меньше значит лучше</h4><div id="after-chart" class="chart"></div><details><summary>То же таблицей</summary><div class="scroll" id="after-table" tabindex="0" role="region" aria-label="Средняя ошибка по дням, меньше значит лучше"></div></details></div></div>
+  </div>
+  <p class="caution">Дней пока мало, а погода у соседних городов общая. Живая часть это показ, а не доказательство. У <a href="#exams">экзаменов</a> условия сдачи были записаны заранее.</p>
+ </div>
+</section>
+
+<section id="food" data-needs="live" hidden>
+ <div class="wrap">
+  <div class="intro"><h2>Чем она живёт</h2><p>Каждый город начал с 15 единиц еды, а больше 30 в запас не помещается. По каждому вопросу она говорит, вероятнее это здесь, чем в среднем, или нет. Сытнее всего угадать редкое. Город, у которого кончилась еда, замолкает навсегда.</p></div>
+  <p id="food-big" class="say"></p>
+  <div class="two">
+   <div><h3>Откуда еда взялась и куда ушла</h3><div id="food-sum"></div><p class="soft small" id="food-note"></p></div>
+   <div><h3>Еда во всех запасах с рождения</h3><div id="food-line" class="chart"></div><details><summary>То же таблицей</summary><div class="scroll low" id="food-table" tabindex="0" role="region" aria-label="Еда во всех запасах с рождения"></div></details></div>
+  </div>
+  <h3>Сколько еды в городах сейчас</h3><p class="soft small">Чёрточка на каждой полосе отмечает 15 единиц, с которых город начал.</p><div id="food-cities"></div>
+ </div>
+</section>
+
+<section id="learn">
+ <div class="wrap">
+  <div class="intro"><h2>Как она учится</h2><p>Никто не объяснял ей, что бывает перед дождём. Она получает показания приборов, через несколько часов ответ, а за каждую мысль платит.</p></div>
+  <ol class="steps"><li><b>Смотрит</b><p>В каждом аэропорту: температура, точка росы, давление, ветер, видимость, облака и осадки, сейчас и до 48 часов назад, а ещё час и день года.</p></li><li><b>Говорит</b><p>Отвечает на восемь вопросов о ближайших 3–24 часах, с вероятностью от 0 до 100%.</p></li><li><b>Ждёт</b><p>Погода отвечает, и еды становится больше или меньше.</p></li><li><b>Думает</b><p>Придумывает короткие мысли, например «если за последние три часа упала видимость, дождь вероятнее». Мысль остаётся, только если помогает понимать погоду в разное время.</p></li><li><b>Платит</b><p>Каждая проверенная мысль и каждое воспоминание стоят еды. Сколько думать и сколько помнить, она сама решила при рождении.</p></li></ol>
+  <div class="ideas" data-needs="live" hidden>
+   <h3>Что она поняла</h3><p>Её мысли можно прочитать. Мысли об одном и том же показании складываются в линию: насколько оно поднимает или опускает вероятность. Где проходят ступени, она нашла сама.</p><p id="mind"></p>
+   <div class="picks"><label>Вопрос <select id="ideas-ask"></select></label></div>
+   <p id="ideas-count" class="soft"></p>
+   <div id="ideas" class="three"></div>
+  </div>
+ </div>
+</section>
+
+<section id="life">
+ <div class="wrap">
+  <div class="intro"><h2>Записанная жизнь и тело, в 3D</h2><p>Это другая часть проекта, и с погодной частью выше она не соединена. Агент с тем же именем, который следует написанным вручную правилам, сделал 3 092 хода в маленьком придуманном нами мире. Каждый ход можно вычислить заново с её рождения. Рядом работало большое тело, позже мы его разобрали. Форму нарисовали мы. Ходы и связи настоящие.</p></div>
+  <div class="stage waiting" id="stage">
+   <div class="view" id="view">
+    <canvas id="gl" tabindex="0" role="img" aria-label="Вид в 3D. Поворачивайте мышью или пальцем. С клавиатуры: стрелки поворачивают, плюс и минус меняют масштаб. Текст рядом рассказывает то же самое."></canvas>
+    <img id="still" src="../img/body.jpg" alt="" width="1280" height="809" loading="lazy" hidden>
+    <div id="labels" class="blank" aria-hidden="true"></div>
+    <p id="life-note" class="life-note"><span class="js-only">Загружаем записанную жизнь…</span></p>
+    <div class="view-tools"><button type="button" id="zoom-in" aria-label="Ближе" title="Ближе">+</button><button type="button" id="zoom-out" aria-label="Дальше от вас" title="Дальше от вас">−</button><button type="button" id="full" aria-label="На весь экран" title="На весь экран" data-exit="Выйти из полного экрана"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 6V2h4M10 2h4v4M14 10v4h-4M6 14H2v-4"/></svg></button></div>
+   </div>
+   <div class="tale">
+    <div class="jump"><button type="button" id="to-life">Её жизнь</button><button type="button" id="to-body">Её тело</button></div>
+    <div id="story" aria-live="polite"><h3 id="title"></h3><div id="text"></div></div>
+    <div id="acts"></div><p id="result" aria-live="polite"></p>
+    <div id="card" hidden><label>Орган <select id="organ"></select></label><div id="about"></div></div>
+    <div class="turn"><button type="button" id="prev">Назад</button><button type="button" id="next">Дальше</button><span id="where"></span></div>
+   </div>
+   <div class="time" id="time">
+    <div class="gauges"><span><b id="energy"></b> <small id="energyL"></small></span><span><b id="tick"></b> <small id="tickL"></small></span><span class="marks" id="key"><i class="m-a"></i>корм вида A <i class="m-b"></i>корм вида B <i class="m-p"></i>сейчас ядовит, она этого не видит</span></div>
+    <div class="track"><div class="ctl"><button type="button" id="play"></button><button type="button" id="speed"></button></div><div id="wrap"><canvas id="chart"></canvas><input id="seek" type="range" min="0" step="1" aria-label="Такт"></div></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section id="exams">
+ <div class="wrap">
+  <div class="intro"><h2>Десять экзаменов на настоящей погоде</h2><p>В декабре 2026 года её погодная часть сдавала десять экзаменов по почасовым записям 87 аэропортов США. Условия сдачи были записаны до каждого запуска, а города или годы никто раньше не открывал. Семь экзаменов сданы целиком, два частично, один не сдан.</p></div>
+  <ol class="exams">
+   <li class="part"><div><b>Может ли она вообще понять настоящую погоду?</b><p>В прежнем виде она во всех 12 городах проиграла ответу, который никогда не меняется. Исправленная выиграла.</p></div><span class="verdict">Частично</span></li>
+   <li class="fail"><div><b>Лучше ли одна память на все города, чем своя у каждого?</b><p>В восьми городах этого экзамена нет.</p></div><span class="verdict">Не сдан</span></li>
+   <li class="part"><div><b>Помогает ли память о доме?</b><p>Да. Но за первые два года жизни новорождённая не узнала ничего нового.</p></div><span class="verdict">Частично</span></li>
+   <li class="pass"><div><b>Построит ли она свои ощущения по голым показаниям приборов?</b><p>Да. Если смотреть дважды в сутки, они лучше примет, которые придумали для неё мы.</p></div><span class="verdict">Сдан</span></li>
+   <li class="pass"><div><b>Рождаются ли дети с этими ощущениями?</b><p>Новорождённая знала примерно столько же, сколько рождённая пустой узнала за два года.</p></div><span class="verdict">Сдан</span></li>
+   <li class="pass"><div><b>Прокормят ли её прогнозы дождя?</b><p>47% детей прожили год. Из тех, кто знал только обычную погоду, не прожил никто.</p></div><span class="verdict">Сдан</span></li>
+   <li class="pass"><div><b>Успеет ли один ум в двенадцати городах научиться, пока не кончилась еда?</b><p>Через год еда оставалась у 28% городов, а с двенадцатью отдельными умами у 4%.</p></div><span class="verdict">Сдан</span></li>
+   <li class="pass"><div><b>Помогает ли чувствовать сразу все приборы?</b><p>Да. Когда город смотрит на полсуток вперёд и дальше, 84% веса, который он отдаёт другим, получают города западнее.</p></div><span class="verdict">Сдан</span></li>
+   <li class="pass"><div><b>Если мысль стоит еды, решит ли она сама, сколько думать?</b><p>Её собственный выбор обошёл лучшее из 480 наших постоянных расписаний. Четыре расписания вместе, по одному на каждый уровень цен, ей не уступили.</p></div><span class="verdict">Сдан</span></li>
+   <li class="pass"><div><b>Сохраняет ли род то, что понял?</b><p>Да, по новому правилу: старый род меняет мнение осторожнее.</p></div><span class="verdict">Сдан</span></li>
+  </ol>
+  <p><a href="https://github.com/DmitrL-dev/polaris/blob/main/research/weather/README.md">Программы, условия сдачи и все строки результатов</a> <span class="soft">(на английском, протоколы на русском)</span></p>
+  <div class="two rivals">
+   <div><h3>Насколько это хорошо?</h3><p>Хуже, чем у службы погоды. Мы сравнили один вопрос, осадки в ближайшие шесть часов, в одних и тех же 12 аэропортах в одни и те же моменты. Прогнозу службы к этому времени было уже шесть часов, а она видела приборы в тот самый момент. Единица значит, что прогноз всегда верен, ноль — что он не лучше постоянного ответа.</p>
+    <dl class="bars"><dt>Национальная служба погоды США, автоматический прогноз</dt><dd><span class="bar v454"></span><b>0,454</b></dd><dt>Звёздочка</dt><dd><span class="bar mine v310"></span><b>0,310</b></dd></dl>
+    <p class="soft small">Обычная регрессия на тех же показаниях тоже пока немного точнее: 0,268 против её 0,252 на экзамене об ощущениях.</p></div>
+   <figure><img src="../img/west-ru.jpg" alt="Карта США, 22 города отмечены звёздами. Линии показывают, к каким городам прислушивается каждый, когда смотрит на полсуток вперёд и дальше. Большинство линий идут с запада." width="1400" height="788" loading="lazy" decoding="async"><figcaption class="soft">Никто не говорил ей, где стоят города. Когда нужно заглянуть на полсуток вперёд и дальше, она слушает в основном запад, откуда приходит немалая часть этой погоды.</figcaption></figure>
+  </div>
+ </div>
+</section>
+
+<section id="check">
+ <div class="wrap">
+  <div class="intro"><h2>Проверьте сами</h2><p>Код, протоколы, таблицы и неудачи лежат на GitHub. Полезнее всего для нас запуск на вашем компьютере, совпадёт он или нет.</p></div>
+  <div class="three checks">
+   <div><h3>Две минуты, без сборки</h3><p>Проверяет одно решение из записанной жизни и опись файлов. Нужны <code>git</code> и <code>jq</code>.</p><div class="code"><pre tabindex="0"><code>git clone https://github.com/DmitrL-dev/polaris.git
+cd polaris
+jq -e -f check-excerpt.jq node9/decision.json
+shasum -a 256 -c SHA256SUMS</code></pre><button type="button" class="copy" data-done="Скопировано">Скопировать</button></div></div>
+   <div><h3>Один погодный экзамен</h3><p>Скачивает 57 МБ почасовых таблиц, собирает программу, повторяет первый экзамен и сверяет каждую строку с нашей. Нужен <code>rustc</code> 1.82 или новее.</p><div class="code"><pre tabindex="0"><code>cd polaris/research/weather
+./data/fetch.sh packed
+./rerun.sh first</code></pre><button type="button" class="copy" data-done="Скопировано">Скопировать</button></div></div>
+   <div><h3>Вся записанная жизнь</h3><p>Вычисляет все 3 092 хода с рождения и сверяет их с архивом. Нужны Linux на x86-64 и Rust. На нашем сервере это заняло около 21 минуты.</p><div class="code"><pre tabindex="0"><code>cd polaris
+bash run-forecast.sh</code></pre><button type="button" class="copy" data-done="Скопировано">Скопировать</button></div></div>
+  </div>
+  <p><a href="https://github.com/DmitrL-dev/polaris/issues/new/choose">Сообщить о своём запуске</a></p>
+ </div>
+</section>
+
+<section id="limits">
+ <div class="wrap">
+  <h2>Чего это не показывает</h2>
+  <ul class="limits"><li><b>Службу погоды она не обгоняет.</b> Если от погоды зависит решение, смотрите настоящий прогноз.</li><li><b>Живая часть это показ.</b> Она не входит в экзамены. Она начинается с накопленного опыта, который не опубликован, поэтому именно этот запуск повторить нельзя.</li><li><b>Части отдельны.</b> Погодная часть, записанный агент и его тело между собой не соединены.</li><li><b>Настоящая здесь только погода.</b> Вопросы, еду и цены придумали мы, и все города в одной стране.</li><li><b>Часть доказательств закрыта.</b> Тело и исходный архив не опубликованы. Для них доступны метод и таблицы, но не повторный запуск.</li><li><b>Слова здесь рабочие.</b> Рождение, жизнь, еда, мысль, память и тело обозначают данные и записи. Мы не заявляем о сознании, чувствах, общем интеллекте или искусственной жизни.</li></ul>
+ </div>
+</section>
+</main>
+
+<footer>
+ <div class="wrap">
+  <ul class="links"><li><a href="https://github.com/DmitrL-dev/polaris">Код и данные на GitHub</a></li><li><a href="https://github.com/DmitrL-dev/polaris/blob/main/research/README.md">Все исследования</a></li><li><a href="https://github.com/DmitrL-dev/polaris/blob/main/docs/FAQ.md">Вопросы и ответы</a></li><li><a href="../LICENSE">Лицензия</a></li></ul>
+  <p>Исходный код Поляриса доступен на условиях MITNC-1.0, © 2026 Polaris contributors. Лицензия исключает некоторые стороны и не является лицензией open source.</p><p>Почасовые записи взяты из архива GHCNh агентства NOAA, <a href="https://doi.org/10.25921/jp3d-3v19">doi:10.25921/jp3d-3v19</a>. Живая часть читает открытые метеосводки аэропортов. Шрифт Onest, лицензия SIL Open Font License.</p><p>Сайт не ставит cookie и ничего не запрашивает у других сайтов.</p>
+  <fieldset class="theme js-only"><legend>Оформление</legend><label><input type="radio" name="theme" value="">Как на устройстве</label><label><input type="radio" name="theme" value="light">Светлое</label><label><input type="radio" name="theme" value="dark">Тёмное</label></fieldset>
+ </div>
+</footer>
+<div id="tip" role="status" hidden></div>
+<script type="application/json" id="words">{"alaska":"Аляска","hawaii":"Гавайи","life_error":"Не удалось загрузить записанную жизнь. Обновите страницу, чтобы попробовать ещё раз.","life_nogl":"В вашем браузере нет WebGL 2, поэтому вместо 3D здесь снимок. Рассказ, кнопки и шкала времени работают как обычно.","cities":{"New York":"Нью-Йорк","Denver":"Денвер","Miami":"Майами","Seattle":"Сиэтл","Phoenix":"Финикс","Fairbanks":"Фэрбанкс","Honolulu":"Гонолулу","Chicago":"Чикаго","New Orleans":"Новый Орлеан","San Francisco":"Сан-Франциско","Minneapolis":"Миннеаполис","Boston":"Бостон","Anchorage":"Анкоридж","Atlanta":"Атланта","Dallas":"Даллас","Las Vegas":"Лас-Вегас","Salt Lake City":"Солт-Лейк-Сити","Detroit":"Детройт","St Louis":"Сент-Луис","Billings":"Биллингс"},"asks":["Осадки в ближайшие 6 часов","Осадки через 12–24 часа","Пасмурно через 12 часов","Давление выше через 12 часов","Ветер с юга через 12 часов","Ветер сильнее через 6 часов","Теплее через 3 часа","Теплее через сутки"],"what":["Дождь или снег хотя бы в одной почасовой сводке с {from} до {to}.","Дождь или снег хотя бы в одной почасовой сводке с {from} до {to}.","В {to} облака закрывают не меньше шести восьмых неба.","В {to} давление выше, чем в {look}.","В {to} ветер дует с южной половины горизонта.","В {to} ветер сильнее, чем в {look}.","В {to} теплее, чем в {look}.","В {to} теплее, чем сутками раньше."],"due":"Ответ придёт в {to}, {rel}.","past":"Ответ ожидался в {to}, {rel}.","past_next":"Его учтут при следующем взгляде.","sure":["почти наверняка нет","вероятно, нет","скорее нет","может быть и так и так","скорее да","вероятно, да","почти наверняка да"],"bold_now":"Её самый смелый прогноз сейчас","bold_then":"Её самый смелый прогноз при том взгляде","bold_note":"Страница сама берёт прогноз, который ещё ждёт ответа и дальше всех ушёл от обычного.","bold_note_then":"Страница сама берёт прогноз, который дальше всех ушёл от обычного.","she_says":"Она говорит","usual":"Обычно здесь","says_word":"Словами: {word}.","never":"никогда","always":"всегда","fresh":"Данные свежие","late":"Опаздывает","old":"Не в прямом эфире","none":"Живых данных нет","last":"Последний взгляд","next":"Следующий взгляд","written":"записано {time}","at_you":"{time} по вашим часам","soon":"с минуты на минуту","late_p":"Новый взгляд ожидался {rel}, но до страницы не дошёл. Всё ниже относится к последнему.","old_p":"Возраст этих данных: {age}. Прогнозов на сегодня ниже нет. Здесь то, что она сказала при последнем взгляде, {date}.","none_h":"Сейчас живых данных нет","none_p":"Страница не смогла прочитать её последние прогнозы, поэтому не показывает никаких. Она пробует снова каждые десять минут. Записанной жизни, экзаменам и остальному этот файл не нужен.","broken_p":"Файл с живыми данными повреждён или записан в незнакомом виде, поэтому прогнозов здесь нет. Страница пробует снова каждые десять минут.","again":"В {time} перечитать файл не удалось. Здесь копия, прочитанная раньше.","now_h":"Что она говорит сейчас","now_h_old":"Что она сказала {date}","col_city":"Город","col_she":"Она","col_usual":"Обычно","col_question":"Вопрос","col_what":"Что случилось","col_mark":"Ближе","col_answers":"Ответов","col_day":"День","col_error_she":"Её ошибка","col_error_usual":"Ошибка обычной частоты","col_food":"Еда","col_when":"Взгляд","happened":"случилось","not":"не случилось","waiting":"ответа ещё нет","missing":"нет сводки","she_closer":"ближе она","usual_closer":"ближе обычное","same":"поровну","say_row":"{city}: она говорит {p}, обычно {u}","food_of":"Еды в запасе: {food} из {full}","silent":"Запас этого города пуст. Отсюда она больше не смотрит.","before_p":"С {date} до часа ответа записано прогнозов: {written}. Ответ уже есть на {n} из них.","before_none":"Ни на один записанный прогноз ответа пока нет.","closer_big":"{share}","closer_p":"её прогнозов оказались ближе к правде, чем обычная частота: {closer} из {n}.","error_less":"Её ошибка на {share} меньше, чем у обычной частоты.","error_more":"Её ошибка на {share} больше, чем у обычной частоты.","error_note":"Ошибка это квадрат расстояния между названной вероятностью и тем, что случилось, в среднем.","lead_note":"Она смотрит ровно в 0, 6, 12 и 18 часов UTC, а записываются прогнозы на несколько минут позже. Первые были записаны примерно через два часа после взгляда.","less":"меньше","more":"больше","bar":"{ask}: её ошибка на {share} {word}, чем у обычной частоты, ответов {n}","ledger_sum":"Записано {wrote}. Ответов: {n}. Она была ближе в {closer}.","ledger_wait":"Записано {wrote}. Ответов пока нет.","after_sum":"Ответов {n}, дней {days}. Она была ближе в {share} случаев, а её ошибка на {less} меньше обычной.","after_sum_more":"Ответов {n}, дней {days}. Она была ближе в {share} случаев, а её ошибка на {less} больше обычной.","she":"она","usual_line":"обычная частота","sum":["При рождении","Заработано прогнозами","Ушло на жизнь","Ушло на мысли и память","Сейчас в запасах"],"sum_note":"Жизнь стоит каждому городу 0,2 единицы за шесть часов. Сюда же входит еда, которая не поместилась в полный запас.","food_big":"Во всех запасах {have}. С {date} заработано {eaten}, за мысли и память отдано {paid}.","mind":"Она родилась {date}, и с рождения у неё {first} мыслей: их вывели девять прежних поколений из погоды 2017–2025 годов. Сейчас мыслей {thoughts}, а помнит она {looks} взглядов.","kinds":["Температура","Точка росы","Давление","Ветер с востока","Ветер с юга","Скорость ветра","Видимость","Облачность","Осадки","Час по солнцу","День года"],"units":["°C","°C","гПа","м/с","м/с","м/с","км","восьмых","мм","",""],"ago":["сейчас","3 часа назад","6 часов назад","12 часов назад","сутки назад","двое суток назад"],"change":"{kind}: {now} против {then}","reading":"{kind}, {when}","up":"вероятнее","down":"менее вероятно","idea_tip":"от {from} до {to}: {shift} п.","ideas_count":"Мыслей об этом вопросе: {n}. Здесь самые весомые из тех, что стоят на одном показании.","tip_day":"{day}: она {she}, обычная частота {usual}","tip_food":"{time}: {food}"}</script>
+<script type="module" src="../js/site.js"></script>
+</body>
+</html>
