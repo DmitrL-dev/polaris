@@ -3,6 +3,8 @@
 // judged together on nine years, over all she knows already; the one that feeds her most enters her mind, the others are not kept. From an idea that won
 // she thinks on by herself: she changes it, and what stands the same trial stays and may change further. See NATURE_GUESTS_PROTOCOL_RU.md.
 // All that is not about ideas is paid.rs, and without ideas `now` is the same to the last digit.
+// guests_calm.rs is guests.rs with one change in `now`: a city that cannot feel a look, because it has had no wind for twelve hours, sits that look out
+// and the others look without it. Before, one calm city held all twenty.
 //   ./guests DIR now SAGE NEWS BORN        the life in the present; IDEAS=FILE are the ideas that live in her
 //   ./guests DIR judge SAGE LIVING CAME LOOK   the contest after a look, and what she makes herself of the ideas that live in her
 //   ./guests DIR year SAGE OUT             the year 2025 for the page, a file for every city
@@ -804,12 +806,15 @@ fn main() {
                 }
                 let mean: [f32; Q] = sum.map(|s| s.0 / s.1);
                 let season: Vec<[f32; Q]> = season.iter().map(|o| std::array::from_fn(|q| (5.0 * mean[q] + o[q].0) / (5.0 + o[q].1))).collect();
-                (City { name, mean, felt }, season)
+                ((City { name, mean, felt }, (h.len() - 1) / 6 + 1), season)
             }) }).collect(); h.into_iter().map(|h| h.join().unwrap()).collect::<Vec<_>>() })); }
-            let (all, season): (Vec<City>, Vec<Vec<[f32; Q]>>) = found.into_iter().unzip();
+            let (all, season): (Vec<(City, usize)>, Vec<Vec<[f32; Q]>>) = found.into_iter().unzip();
+            let (all, came): (Vec<City>, Vec<usize>) = all.into_iter().unzip();
             let f = Field { from: 2017, dear: knob("DEAR", 13.0), carry: knob("CARRY", 30.0), stake: knob("STAKE", 0.13), bodies: all.len(), seed: 20_261_224 };
             let born = hour_of(&a[5]).unwrap() / 6;
-            let now = all.iter().map(|c| c.felt.iter().rposition(|x| x.is_some()).unwrap()).min().unwrap() + 1;
+            // The last look for which reports have come from every city; a late report is waited for, as before. A look that fewer than half of the cities feel does not count.
+            let mut now = came.into_iter().min().unwrap();
+            while 2 * all.iter().filter(|c| matches!(c.felt.get(now - 1), Some(Some(_)))).count() < all.len() { now -= 1; }
             let mut r = Rng::new("now", f.seed);
             let ideas = std::env::var("IDEAS").ok().map(|f| Arc::new(by_city(&living(&f, &here), all.len()))).filter(|i| i.iter().any(|i| !i.is_empty()));
             let mut twin = None;

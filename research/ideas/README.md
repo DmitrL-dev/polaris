@@ -136,16 +136,21 @@ each began from nothing.
 ## What runs on the page
 
 [`contest/live/guests.rs`](contest/live/guests.rs) judges the letters after every look. It differs from
-the program of the second run in two places. It compares numbers in whole tenths and strictly, as the
+the program of the second run in three places. It compares numbers in whole tenths and strictly, as the
 page shows them, where the scored one compared the unrounded values, and it writes one more field for
-the page. The scored run was not repeated with it. On the page nine years judge, 2016–2024. The last year, 2025, is
+the page. Since 26 December 2026 a city that has had no wind for twelve hours sits a look out, because
+one of her senses needs a wind direction. Before, she waited for that city and one calm place held all
+twenty. A look that fewer than half of the cities can feel does not count. The forecasts already
+written did not change. The scored run was not repeated with it. On the page nine years judge, 2016–2024. The last year, 2025, is
 the one that visitors try their ideas on.
 
 She began there with the experience of the first lineage of the exam Paid,
 [`hers0.tsv`](../weather/paid-thinking/lineages/hers0.tsv), and the contests and the trial above use it too. The airport
 reports that she reads every six hours are not kept in public, so the life on the page cannot be
 repeated from these files. Its forecasts are committed before the weather answers, in
-[polaris-live](https://github.com/DmitrL-dev/polaris-live).
+[polaris-live](https://github.com/DmitrL-dev/polaris-live). A look is sometimes written an hour or more late, for
+instance when an airport report was missing. Part of the six hours of the first question has then passed already. The time of
+writing stands beside every look.
 
 ## Files
 
@@ -161,7 +166,7 @@ before its run. Everything is published at once, so you cannot check that from h
 |---|---|
 | `wishes/` | `data/nature/wishes.rs`, `wishes_run`, `wishes_score.py` |
 | `contest/first/`, `contest/second/` | `data/nature/guests_run`, `guests_run2` |
-| `contest/live/guests.rs` | `data/nature/guests.rs` |
+| `contest/live/guests.rs` | `data/nature/guests.rs`, now `guests_calm.rs` |
 | `trial/` | `ideas.rs` |
 
 The columns of `wishes/exam_*.txt` are: lineage, world, gift she chose or was given, life, gift taken,
